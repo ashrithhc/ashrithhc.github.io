@@ -1,14 +1,14 @@
 {
   "now": [
-    { "id": "nyaya", "name": "Nyaya", "repo": "Nyaya", "private": true, "status": "Active", "started": "2026-10", "stack": ["Go", "GraphQL", "RAG"], "post": "nyaya-citations-you-can-check",
+    { "id": "nyaya", "name": "Nyaya", "repo": "Nyaya", "private": true, "status": "Active", "started": "2026-10", "stack": ["Go", "GraphQL", "RAG"],
       "blurb": "A legal information app that checks every citation against statute text actually retrieved from official sources. Answers follow Issue, Rule, Application and Counter-argument." },
-    { "id": "parrotmail", "name": "ParrotMail", "repo": "ParrotMail", "private": true, "status": "Active", "started": "2026-10", "stack": ["TypeScript"], "featured": true, "post": "parrotmail-fax-and-esign",
+    { "id": "parrotmail", "name": "ParrotMail", "repo": "ParrotMail", "private": true, "status": "Active", "started": "2026-10", "stack": ["TypeScript"],
       "blurb": "Cloud fax and e-signature as equal features. Anyone can get a PDF signed without an account. Signed-in users send and receive faxes and track envelopes." },
-    { "id": "mastersdegree", "name": "MastersDegree", "repo": "MastersDegree", "private": true, "status": "Active", "started": "2026-10", "stack": ["Python"], "featured": true,
+    { "id": "mastersdegree", "name": "MastersDegree", "repo": "MastersDegree", "private": true, "status": "Active", "started": "2026-10", "stack": ["Python"],
       "blurb": "Master's-level reading programs built from curated sources: an engine that ingests books, finds topics and writes primers, and the public site that serves them." },
-    { "id": "bobsconsole", "name": "BobsConsole", "repo": "BobsConsole", "private": true, "status": "Active", "started": "2026-10", "stack": ["TypeScript", "Docker"], "featured": true,
+    { "id": "bobsconsole", "name": "BobsConsole", "repo": "BobsConsole", "private": true, "status": "Active", "started": "2026-10", "stack": ["TypeScript", "Docker"],
       "blurb": "A local ops console for my home server: host metrics, Docker stacks, local LLM models, and a task inbox that coding agents read and write." },
-    { "id": "vedike", "name": "Vedike", "repo": "Vedike", "private": true, "status": "In progress", "started": "2026-10", "stack": ["Go"], "featured": true,
+    { "id": "vedike", "name": "Vedike", "repo": "Vedike", "private": true, "status": "In progress", "started": "2026-10", "stack": ["Go"],
       "blurb": "A public personal site for a travel journal, a blog, photos and video. One small Go binary that renders Markdown, with no accounts and no tracking." },
     { "id": "companion-kit", "name": "companion-kit", "repo": "companion-kit", "private": true, "status": "Active", "started": "2026-11", "stack": ["TypeScript", "React"],
       "blurb": "A small animated guide that sits in a web app's corner, packaged as core and React libraries. Extracted from ParrotMail." },
@@ -30,22 +30,5 @@
       "blurb": "A prototyping hub of design-pattern experiments and deployable server boilerplate, with one independent project per folder." },
     { "id": "nestedlabs", "name": "nestedlabs", "repo": "nestedlabs", "private": true, "status": "Ongoing", "started": "2024-04", "stack": ["TypeScript"],
       "blurb": "A monorepo of smaller experiments, each with its own README and dependencies." }
-  ],
-  "early": [
-    { "name": "IOT-framework", "year": 2018, "lang": "JavaScript", "onMap": true, "blurb": "A web framework for controlling many IoT devices remotely." },
-    { "name": "Avatar-BLE-gimbal", "year": 2018, "lang": "HTML", "blurb": "A Bluetooth Low Energy sniffer." },
-    { "name": "Global-warming", "year": 2018, "lang": "Jupyter", "blurb": "Data science course project, CSE 544 at Stony Brook." },
-    { "name": "lateOS", "year": 2017, "lang": "C", "onMap": true, "blurb": "An x86_64 operating system written for CSE 506 at Stony Brook." },
-    { "name": "Graphical-console", "year": 2017, "lang": "C", "blurb": "A graphical console API for the operating systems course." },
-    { "name": "Network-Programming", "year": 2017, "lang": "C", "blurb": "Protocol-oriented socket programming." },
-    { "name": "TravelRouteRecommendation", "year": 2017, "lang": "HTML", "blurb": "Suggests a route between two places that passes tourist spots." },
-    { "name": "OS-Interrupts-WP2", "year": 2017, "lang": "Forth", "blurb": "Interrupt handling coursework, CSE 506." },
-    { "name": "Artificial-Intelligence", "year": 2017, "lang": "Python", "blurb": "Coursework for CSE 537 at Stony Brook." },
-    { "name": "ChatClient", "year": 2016, "lang": "JavaScript", "onMap": true, "blurb": "A messaging client for the browser, built on Node." },
-    { "name": "Impress_Fibonacci", "year": 2016, "lang": "JavaScript", "blurb": "A presentation built in JavaScript." },
-    { "name": "OldCode", "year": 2016, "lang": "C++", "blurb": "Competitive programming solutions from CodeChef." },
-    { "name": "WSDL_crawler", "year": 2014, "lang": "Python", "blurb": "A web crawler built for a course project." },
-    { "name": "Gesture-recogniser-Ubuntu-12.04", "year": 2014, "lang": "Python", "onMap": true, "short": "Gesture recogniser", "blurb": "A gesture recognition app for Ubuntu." },
-    { "name": "blindfold", "year": 2013, "lang": "C", "onMap": true, "blurb": "Turns options into choices. Written when I was 17." }
   ]
 }
