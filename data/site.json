@@ -1,13 +1,54 @@
 {
   "name": "Ashrith Chinivar",
-  "headline": "Backend and infrastructure engineer",
-  "summary": "Six-plus years building at scale on Google Ads crawl infrastructure and LinkedIn Ads APIs. Now a founding engineer taking agentic AI products from zero to one, and shipping a fleet of side projects in the evenings.",
-  "facts": [
-    { "label": "Now", "value": "Founding team, Nyaya" },
-    { "label": "Focus", "value": "APIs, data pipelines, agentic systems" },
-    { "label": "Writes", "value": "Go, Python, Java, C++, TypeScript" }
-  ],
   "github": "ashrithhc",
+  "hero": {
+    "headline": "I build AI tools and the backends that keep them running.",
+    "intro": "I'm Ashrith Chinivar, a backend and infrastructure engineer. I spent six years at Google and LinkedIn scale and now work as a founding engineer on agentic AI products. I take on freelance builds and partnerships, and I'm open to the right full-time role.",
+    "previously": ["Google", "LinkedIn", "Volley Games", "Revic.AI", "Fidelity"]
+  },
+  "audiences": [
+    { "who": "Founders and teams", "what": "Freelance builds: AI-assisted tools, APIs, data pipelines and MVPs.", "cta": "See what I build", "href": "#services", "c": "var(--pink)" },
+    { "who": "Partners", "what": "Co-build a product with me, or bring me in as your technical partner.", "cta": "Talk partnerships", "href": "#contact", "topic": "partnership", "c": "var(--sky)" },
+    { "who": "Recruiters and hiring managers", "what": "Backend, APIs and AI systems. Google, LinkedIn, then three early-stage teams.", "cta": "Read the résumé in 30 seconds", "href": "#resume", "c": "var(--green)" }
+  ],
+  "services": [
+    { "title": "AI-assisted tools and agents", "c": "var(--pink)",
+      "body": "Assistants and internal tools grounded in your own documents, with retrieval, citations you can check, and multi-agent workflows that hand each task to the right specialist.",
+      "proof": "Built the multi-agent legal system at Nyaya." },
+    { "title": "APIs and backends", "c": "var(--sky)",
+      "body": "GraphQL, gRPC and REST services in Go, Java or TypeScript, including auth, payments, and versioning that doesn't break the people calling you.",
+      "proof": "Identity and payment APIs at Volley, API versioning at LinkedIn." },
+    { "title": "Data pipelines", "c": "var(--green)",
+      "body": "Ingestion that turns messy sources into clean, query-ready tables your product and ML teams can rely on.",
+      "proof": "Medallion data platform on AWS and Databricks at Revic.AI." },
+    { "title": "MVPs, web and mobile", "c": "var(--pink)",
+      "body": "From idea to a working product: web app, Flutter mobile app, backend and deployment, built to be handed over.",
+      "proof": "Marketplaces for parking, local produce and creator sponsorships." },
+    { "title": "Self-hosted and local AI", "c": "var(--sky)",
+      "body": "Private dashboards, Docker stacks and local LLMs on your own hardware, so your data stays with you.",
+      "proof": "My own ops console runs my home server and its agents." },
+    { "title": "Architecture and scaling reviews", "c": "var(--green)",
+      "body": "A second pair of eyes on system design, data stores, on-call and alerting before small problems get expensive.",
+      "proof": "Three years on Google Ads crawl and indexing infrastructure." }
+  ],
+  "process": [
+    { "step": "Intro call", "body": "Thirty minutes on what you need and whether I'm the right fit." },
+    { "step": "Scope", "body": "A short written plan: what we build, in what order, and how we'll know it's done." },
+    { "step": "Build", "body": "Short cycles with a demo every week, in your repo from day one." },
+    { "step": "Handover", "body": "Documentation and a walkthrough so your team can run it without me." }
+  ],
+  "about": [
+    "I'm a backend engineer who likes systems that quietly do their job. I spent three years on Google's Ads crawl infrastructure and two on LinkedIn's Ads APIs. Since then I've joined early-stage teams to build from zero: a data platform for AI sales agents, a payments backend for TV games, and now a legal assistant that backs every citation with retrieved text.",
+    "Outside work I build my own tools. Most of them run on a server at home, talk to local models, and do one job well. I care about AI that shows its sources, APIs that don't break their users, and software small enough to understand."
+  ],
+  "interests": [
+    "Agentic and retrieval-grounded AI",
+    "Self-hosting and local-first software",
+    "Products for India's local markets",
+    "Reading programs and learning tools",
+    "Travel writing and photography",
+    "Vedic astrology as a subject of study"
+  ],
   "links": {
     "linkedin": "https://www.linkedin.com/in/ashrithhc",
     "github": "https://github.com/ashrithhc",
@@ -15,29 +56,32 @@
     "emailReversed": "moc.liamg@schhtihsa"
   },
   "formspreeId": "",
+  "topics": [
+    { "id": "freelance", "label": "A project to build", "hint": "What are you building, roughly when do you need it, and is there a budget range?" },
+    { "id": "partnership", "label": "A partnership", "hint": "Tell me about the idea, where it stands, and what kind of partner you're looking for." },
+    { "id": "hiring", "label": "A role", "hint": "Share the role, the team and a link to the job description if you have one." },
+    { "id": "hello", "label": "Something else", "hint": "Questions, ideas, or just saying hello." }
+  ],
   "career": [
     {
       "id": "nitk", "short": "NITK", "when": "2011–15", "org": "National Institute of Technology Karnataka",
       "role": "BTech, Information Technology", "place": "Surathkal, India",
       "bullets": [
-        "Published in IEEE: a spatial clustering approach for landmark discovery from geo-tagged photos.",
-        "Started writing code in public; the first repo here dates from 2013."
+        "Published in IEEE: a spatial clustering approach for landmark discovery from geo-tagged photos."
       ]
     },
     {
       "id": "fidelity", "short": "Fidelity", "when": "2015–17", "org": "Fidelity Investments",
       "role": "Software Engineer, Platform-as-a-Service", "place": "Bengaluru, India",
       "bullets": [
-        "Evaluated and integrated open-source and commercial frameworks into one stack for enterprise financial apps.",
-        "Worked on single sign-on, cloud onboarding for app teams, a configuration service and multi-format data export."
+        "Integrated open-source and commercial frameworks into one stack for enterprise financial apps: SSO, cloud onboarding, configuration and data export."
       ]
     },
     {
       "id": "sbu", "short": "Stony Brook", "when": "2017–18", "org": "Stony Brook University",
       "role": "MS, Computer Science", "place": "New York, USA",
       "bullets": [
-        "Wrote lateOS, an x86_64 operating system, for CSE 506.",
-        "Coursework in operating systems, network programming, AI and data science. Most of it is public on GitHub."
+        "Wrote lateOS, an x86_64 operating system, plus coursework in networks, AI and data science."
       ]
     },
     {
@@ -45,7 +89,7 @@
       "role": "Software Engineer, Ads crawl infrastructure", "place": "Mountain View, CA",
       "bullets": [
         "Built crawl and indexing pipelines in C++ and Go that keep landing-page data fresh for every active ad on Google.",
-        "Served that data to downstream Ads systems over gRPC from Bigtable and Spanner, and shared the on-call rotation."
+        "Served that data over gRPC from Bigtable and Spanner, and shared the on-call rotation."
       ]
     },
     {
@@ -53,31 +97,29 @@
       "role": "Software Engineer, Ads Core API", "place": "Sunnyvale, CA",
       "bullets": [
         "Built an API front-end service that let consumers move between API versions without breaking changes.",
-        "Owned Rest.li APIs for content, community and insights on the Ads platform, plus Kafka events to downstream teams."
+        "Owned Rest.li APIs and Kafka events for content, community and insights on the Ads platform."
       ]
     },
     {
       "id": "revic", "short": "Revic.AI", "when": "2025", "org": "Revic.AI",
       "role": "Founding Backend Engineer", "place": "San Francisco, CA",
       "bullets": [
-        "Owned the data layer behind AI sales agents: a medallion-architecture ingestion platform on AWS and Databricks.",
-        "Exposed curated tables to product teams through a GraphQL API."
+        "Owned the data layer behind AI sales agents: medallion ingestion on AWS and Databricks, served through GraphQL."
       ]
     },
     {
       "id": "volley", "short": "Volley", "when": "2025", "org": "Volley Games",
       "role": "Senior Software Engineer, Platform", "place": "San Francisco, CA",
       "bullets": [
-        "Owned the multiplatform SDK and APIs for voice-enabled TV games on Roku, Fire TV, Alexa, Samsung and LG.",
-        "Built the identity and payment APIs for Volley's first in-house backend, from schema to AWS deployment."
+        "Owned the multiplatform SDK for voice-enabled TV games, and built identity and payment APIs from schema to AWS."
       ]
     },
     {
       "id": "nyaya", "short": "Nyaya", "when": "2026–", "org": "Nyaya (stealth)",
       "role": "Founding team", "place": "Remote",
       "bullets": [
-        "Designed a multi-agent system in which a planner triages each case and routes it to a specialist agent for traffic, property or tax law.",
-        "Grounds every answer in retrieved statutes and case law. Built the LLM inference layer and GraphQL API in Go."
+        "Designed a multi-agent system in which a planner routes each case to a specialist agent for traffic, property or tax law.",
+        "Every answer is grounded in retrieved statutes and case law. Built the LLM inference layer and GraphQL API in Go."
       ]
     }
   ],
@@ -86,5 +128,9 @@
     { "group": "AI / LLM", "items": "Agentic frameworks, multi-agent orchestration, RAG, LLM inference" },
     { "group": "APIs", "items": "GraphQL, gRPC, REST, Rest.li, NestJS, Gin" },
     { "group": "Data / infra", "items": "AWS, Databricks, PostgreSQL, MySQL, Redis, Kafka, Spanner, Bigtable, Docker" }
+  ],
+  "education": [
+    { "what": "MS, Computer Science", "where": "Stony Brook University", "when": "2017–18" },
+    { "what": "BTech, Information Technology", "where": "NIT Karnataka", "when": "2011–15" }
   ]
 }
