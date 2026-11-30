@@ -1,0 +1,90 @@
+{
+  "name": "Ashrith Chinivar",
+  "headline": "Backend and infrastructure engineer",
+  "summary": "Six-plus years building at scale on Google Ads crawl infrastructure and LinkedIn Ads APIs. Now a founding engineer taking agentic AI products from zero to one, and shipping a fleet of side projects in the evenings.",
+  "facts": [
+    { "label": "Now", "value": "Founding team, Nyaya" },
+    { "label": "Focus", "value": "APIs, data pipelines, agentic systems" },
+    { "label": "Writes", "value": "Go, Python, Java, C++, TypeScript" }
+  ],
+  "github": "ashrithhc",
+  "links": {
+    "linkedin": "https://www.linkedin.com/in/ashrithhc",
+    "github": "https://github.com/ashrithhc",
+    "discord": { "username": "", "userId": "" },
+    "emailReversed": "moc.liamg@schhtihsa"
+  },
+  "formspreeId": "",
+  "career": [
+    {
+      "id": "nitk", "short": "NITK", "when": "2011–15", "org": "National Institute of Technology Karnataka",
+      "role": "BTech, Information Technology", "place": "Surathkal, India",
+      "bullets": [
+        "Published in IEEE: a spatial clustering approach for landmark discovery from geo-tagged photos.",
+        "Started writing code in public; the first repo here dates from 2013."
+      ]
+    },
+    {
+      "id": "fidelity", "short": "Fidelity", "when": "2015–17", "org": "Fidelity Investments",
+      "role": "Software Engineer, Platform-as-a-Service", "place": "Bengaluru, India",
+      "bullets": [
+        "Evaluated and integrated open-source and commercial frameworks into one stack for enterprise financial apps.",
+        "Worked on single sign-on, cloud onboarding for app teams, a configuration service and multi-format data export."
+      ]
+    },
+    {
+      "id": "sbu", "short": "Stony Brook", "when": "2017–18", "org": "Stony Brook University",
+      "role": "MS, Computer Science", "place": "New York, USA",
+      "bullets": [
+        "Wrote lateOS, an x86_64 operating system, for CSE 506.",
+        "Coursework in operating systems, network programming, AI and data science. Most of it is public on GitHub."
+      ]
+    },
+    {
+      "id": "google", "short": "Google", "when": "2019–22", "org": "Google",
+      "role": "Software Engineer, Ads crawl infrastructure", "place": "Mountain View, CA",
+      "bullets": [
+        "Built crawl and indexing pipelines in C++ and Go that keep landing-page data fresh for every active ad on Google.",
+        "Served that data to downstream Ads systems over gRPC from Bigtable and Spanner, and shared the on-call rotation."
+      ]
+    },
+    {
+      "id": "linkedin", "short": "LinkedIn", "when": "2022–24", "org": "LinkedIn",
+      "role": "Software Engineer, Ads Core API", "place": "Sunnyvale, CA",
+      "bullets": [
+        "Built an API front-end service that let consumers move between API versions without breaking changes.",
+        "Owned Rest.li APIs for content, community and insights on the Ads platform, plus Kafka events to downstream teams."
+      ]
+    },
+    {
+      "id": "revic", "short": "Revic.AI", "when": "2025", "org": "Revic.AI",
+      "role": "Founding Backend Engineer", "place": "San Francisco, CA",
+      "bullets": [
+        "Owned the data layer behind AI sales agents: a medallion-architecture ingestion platform on AWS and Databricks.",
+        "Exposed curated tables to product teams through a GraphQL API."
+      ]
+    },
+    {
+      "id": "volley", "short": "Volley", "when": "2025", "org": "Volley Games",
+      "role": "Senior Software Engineer, Platform", "place": "San Francisco, CA",
+      "bullets": [
+        "Owned the multiplatform SDK and APIs for voice-enabled TV games on Roku, Fire TV, Alexa, Samsung and LG.",
+        "Built the identity and payment APIs for Volley's first in-house backend, from schema to AWS deployment."
+      ]
+    },
+    {
+      "id": "nyaya", "short": "Nyaya", "when": "2026–", "org": "Nyaya (stealth)",
+      "role": "Founding team", "place": "Remote",
+      "bullets": [
+        "Designed a multi-agent system in which a planner triages each case and routes it to a specialist agent for traffic, property or tax law.",
+        "Grounds every answer in retrieved statutes and case law. Built the LLM inference layer and GraphQL API in Go."
+      ]
+    }
+  ],
+  "skills": [
+    { "group": "Languages", "items": "Go, Python, Java, C++, TypeScript, SQL" },
+    { "group": "AI / LLM", "items": "Agentic frameworks, multi-agent orchestration, RAG, LLM inference" },
+    { "group": "APIs", "items": "GraphQL, gRPC, REST, Rest.li, NestJS, Gin" },
+    { "group": "Data / infra", "items": "AWS, Databricks, PostgreSQL, MySQL, Redis, Kafka, Spanner, Bigtable, Docker" }
+  ]
+}

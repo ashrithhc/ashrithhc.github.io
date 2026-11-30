@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Ashrith Chinivar</title>
+  <meta name="description" content="Ashrith Chinivar: backend and infrastructure engineer. Career map, projects, writing and contact.">
+  <meta property="og:title" content="Ashrith Chinivar">
+  <meta property="og:description" content="Backend and infrastructure engineer. Career map, projects, writing and contact.">
+  <meta name="theme-color" content="#0a2540">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230a2540' stroke='%238fd3ff' stroke-width='5'/%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,600;1,6..72,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/site.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#top" aria-label="Home"><span class="roundel" aria-hidden="true"></span>Ashrith Chinivar</a>
+    <nav aria-label="Sections">
+      <a href="#map">Map</a><a href="#projects">Projects</a><a href="#dispatch">Dispatch</a><a href="#github">GitHub</a><a href="#contact">Contact</a>
+    </nav>
+  </header>
+
+  <main id="home">
+    <section id="map" class="hero">
+      <div class="wrap hero-head">
+        <div>
+          <h1 id="top">Ashrith Chinivar</h1>
+          <p class="sum" id="summary"></p>
+        </div>
+        <dl class="facts" id="facts"></dl>
+      </div>
+      <div class="wrap"><div class="fig" id="netfig"><svg id="net" role="img" aria-label="Career and projects drawn as a transit map"></svg></div></div>
+      <div class="wrap hero-low">
+        <article class="stop" id="stop" aria-live="polite"></article>
+        <div class="legend">
+          <p class="hint">Select a station to see what happened there.</p>
+          <ul>
+            <li style="--c:var(--sky)">Career line</li>
+            <li style="--c:var(--green)">Early public projects</li>
+            <li style="--c:var(--pink)">Building now</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="band">
+      <div class="wrap">
+        <div class="sec-head">
+          <h2>Building now</h2>
+          <p id="now-count"></p>
+        </div>
+        <ol class="strip" id="now"></ol>
+        <div class="sec-head early-head">
+          <h2>Earlier lines</h2>
+          <p>Public repos from school and the years before Google.</p>
+        </div>
+        <ol class="early" id="early"></ol>
+      </div>
+    </section>
+
+    <section id="dispatch" class="paper band">
+      <div class="wrap">
+        <header class="mast">
+          <h2>The Chinivar Dispatch</h2>
+          <p><span id="mast-date"></span><span>Notes from the projects on the pink line</span></p>
+        </header>
+        <div class="news" id="news"></div>
+      </div>
+    </section>
+
+    <section id="github" class="band">
+      <div class="wrap gh">
+        <div>
+          <h2>On GitHub</h2>
+          <p class="muted">Live from the public GitHub API, plus the private repos listed above.</p>
+          <div class="stats" id="stats"></div>
+          <a class="btn ghost" id="gh-link" href="https://github.com/ashrithhc">github.com/ashrithhc</a>
+        </div>
+        <div>
+          <h3>Languages across all repos</h3>
+          <div class="bars" id="langs"></div>
+          <h3>Toolbox</h3>
+          <dl class="skills" id="skills"></dl>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="band end">
+      <div class="wrap contact">
+        <div>
+          <h2>End of the line</h2>
+          <p class="muted">Send a message here, or reach me wherever suits you.</p>
+          <ul class="links" id="links"></ul>
+        </div>
+        <form id="form" class="form" novalidate>
+          <label for="f-name">Name</label>
+          <input id="f-name" name="name" autocomplete="name" required>
+          <label for="f-email">Email</label>
+          <input id="f-email" name="email" type="email" autocomplete="email" required>
+          <label for="f-msg">Message</label>
+          <textarea id="f-msg" name="message" rows="5" required></textarea>
+          <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+          <button class="btn" type="submit" id="f-send">Send message</button>
+          <p class="form-note" id="f-note" role="status"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <article id="post" class="paper post band" hidden>
+    <div class="wrap narrow">
+      <a class="back" href="#dispatch">← Back to the Dispatch</a>
+      <p class="kicker" id="post-kicker"></p>
+      <h1 id="post-title"></h1>
+      <p class="dek" id="post-dek"></p>
+      <p class="byline" id="post-date"></p>
+      <div class="prose" id="post-body"></div>
+    </div>
+  </article>
+
+  <footer class="foot">
+    <div class="wrap"><p>© <span id="year"></span> Ashrith Chinivar. A static site on GitHub Pages.</p></div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/12.0.2/marked.min.js"></script>
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
