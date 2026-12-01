@@ -17,8 +17,9 @@
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#top"><span class="roundel" aria-hidden="true"></span>Ashrith Chinivar</a>
+    <a class="brand" href="#top"><span class="roundel" aria-hidden="true"></span>Ashrith Chinivar<span class="cp-rail" id="rail-brand" aria-hidden="true"></span></a>
     <nav aria-label="Sections">
+      <span class="cp-rail" id="rail-dragon" aria-hidden="true"></span>
       <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a><a href="#resume">Résumé</a>
       <a class="nav-cta" href="#contact" data-topic="freelance">Work with me</a>
     </nav>
@@ -35,12 +36,13 @@
           <div class="ctas">
             <a class="btn" href="#contact" data-topic="freelance">Get in touch</a>
             <a class="btn ghost" href="#resume">Skim my résumé</a>
+            <span class="cp-rail" id="rail-hero-cta" aria-hidden="true"></span>
           </div>
           <p class="prev"><span>Previously at</span> <span id="previously"></span></p>
         </div>
         <ul class="aud" id="engagements" aria-label="Ways we can work together"></ul>
       </div>
-      <div class="wrap">
+      <div class="wrap process-wrap">
         <h2 class="route-title">How a project runs</h2>
         <ol class="route" id="process"></ol>
       </div>
@@ -52,6 +54,7 @@
           <h2>What I can build for you</h2>
           <p>Each one comes from work I've already shipped.</p>
         </div>
+        <span class="cp-rail" id="rail-services" aria-hidden="true"></span>
         <ul class="services" id="service-list"></ul>
       </div>
     </section>
@@ -62,6 +65,7 @@
           <h2>Recent work</h2>
           <p id="now-count"></p>
         </div>
+        <span class="cp-rail" id="rail-work" aria-hidden="true"></span>
         <ol class="strip" id="now"></ol>
       </div>
     </section>
@@ -76,6 +80,7 @@
           <h3>What I'm into</h3>
           <ul class="interests" id="interests"></ul>
         </div>
+        <span class="cp-rail" id="rail-about" aria-hidden="true"></span>
       </div>
     </section>
 
@@ -86,7 +91,7 @@
           <p>Select a station on the map to jump to that role.</p>
         </div>
       </div>
-      <div class="wrap"><div class="fig" id="netfig"><svg id="net" role="img" aria-label="Career drawn as a transit map"></svg></div></div>
+      <div class="wrap"><div class="fig" id="netfig"><svg id="net" role="img" aria-label="Career drawn as a transit map"></svg><span class="cp-rail" id="rail-resume-map" aria-hidden="true"></span></div></div>
       <div class="wrap cv">
         <ol class="jobs" id="jobs"></ol>
         <aside class="cv-side">
@@ -95,6 +100,7 @@
           <h3>Education</h3>
           <ul class="edu" id="edu"></ul>
           <a class="btn ghost small" id="resume-linkedin" href="#" rel="me">Message me on LinkedIn</a>
+          <span class="cp-rail" id="rail-resume-jobs" aria-hidden="true"></span>
         </aside>
       </div>
     </section>
@@ -105,8 +111,10 @@
           <h2>Let's talk</h2>
           <p class="warm">Freelance help, a fixed-price build, hourly work, or something else entirely — pick a topic and write. I read every message myself and reply personally.</p>
           <ul class="links" id="links"></ul>
+          <span class="cp-rail" id="rail-links" aria-hidden="true"></span>
         </div>
         <form id="form" class="form" novalidate>
+          <span class="cp-rail" id="rail-desk" aria-hidden="true"></span>
           <fieldset class="topics">
             <legend>What's on your mind?</legend>
             <div id="topics"></div>
@@ -128,7 +136,15 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap"><p>© <span id="year"></span> Ashrith Chinivar</p><p><a href="#contact" data-topic="freelance">Available for freelance, contract, or hourly work</a></p></div>
+    <div class="wrap crew-wrap" id="crew-legend" hidden>
+      <div class="crew-head">
+        <h2>The page crew</h2>
+        <p>Each companion looks after one part of the page. Select one to see it at work.</p>
+      </div>
+      <ul class="crew" id="crew"></ul>
+      <button type="button" class="btn ghost small" id="crew-toggle" data-crew-toggle>Hide the crew</button>
+    </div>
+    <div class="wrap foot-row"><p>© <span id="year"></span> Ashrith Chinivar</p><p><a href="#contact" data-topic="freelance">Available for freelance, contract, or hourly work</a></p></div>
   </footer>
 
   <div id="companion-root"></div>

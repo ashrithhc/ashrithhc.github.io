@@ -3,7 +3,7 @@
   "github": "ashrithhc",
   "hero": {
     "welcome": "Hi — I'm Ashrith Chinivar.",
-    "overview": "A bit about my work, some recent projects, a short résumé, and how to reach me. There's a small companion in the corner if you want a guide.",
+    "overview": "A bit about my work, some recent projects, a short résumé, and how to reach me. A small crew of companions helps out, one per section. The spider in the corner is your guide: ask it anything.",
     "headline": "I build software products.",
     "lead": "I also work well with modern workflows and can help you streamline yours. If something here looks useful, I'd like to hear from you.",
     "previously": ["Google", "LinkedIn", "Volley Games", "Revic.AI", "Fidelity"]
@@ -63,6 +63,15 @@
     { "id": "contract", "label": "A fixed-price build", "hint": "What tool do you want built, what's in scope, and what budget or deadline are you working with?" },
     { "id": "hourly", "label": "Hourly work", "hint": "What do you need help with, and roughly how many hours or how open-ended is it?" },
     { "id": "hello", "label": "Something else", "hint": "Questions, ideas, or just saying hello." }
+  ],
+  "crew": [
+    { "id": "spider", "name": "Spider", "job": "Page guide. Ask it anything; it turns questions into a message." },
+    { "id": "dragon", "name": "Dragon", "job": "Page patrol. Nests in the header, roams every section, breathes fire, and roars when a message lands." },
+    { "id": "hummingbird", "name": "Hummingbird", "job": "Scout. Darts along how a project runs." },
+    { "id": "butterfly", "name": "Butterfly", "job": "Services. Rests on whichever card you're reading." },
+    { "id": "peacock", "name": "Peacock", "job": "Showcase. Fans out over recent work." },
+    { "id": "cobra", "name": "Cobra", "job": "Career map. Slithers to the role you pick." },
+    { "id": "bob", "name": "Bob", "job": "Contact desk. Types along while you write and sends your note." }
   ],
   "career": [
     {

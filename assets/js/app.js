@@ -8,6 +8,9 @@
   const fmtMonth = (ym) => new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   const ghUrl = (repo) => 'https://github.com/' + S.site.github + '/' + repo;
   const email = () => S.site.links.emailReversed.split('').reverse().join('');
+  /* Page → companion crew. The crew bundle listens on document; nothing here depends on it. */
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
+  const tell = (name, detail) => document.dispatchEvent(new CustomEvent('site:' + name, { detail }));
 
   function engagementHref(a) {
     if (a.channel === 'email') {
@@ -37,9 +40,9 @@
       <h2>${esc(a.title)}</h2><p>${esc(a.what)}</p>
       <a href="${esc(href)}"${ext}${topicAttr}>${esc(a.cta)} →</a></li>`;
     }).join('');
-    $('process').innerHTML = s.process.map((p) => `<li><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
-    $('service-list').innerHTML = s.services.map((v) => `<li style="--c:${esc(v.c)}">
-      <h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
+    $('process').innerHTML = s.process.map((p, i) => `<li><span class="cp-rail cp-rail-card" id="rail-step-${i}" aria-hidden="true"></span><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
+    $('service-list').innerHTML = s.services.map((v, i) => `<li style="--c:${esc(v.c)}" data-svc="${i}">
+      <span class="cp-rail cp-rail-card" id="rail-svc-${i}" aria-hidden="true"></span><h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
     $('about-text').innerHTML = s.about.map((p) => `<p>${esc(p)}</p>`).join('');
     $('interests').innerHTML = s.interests.map((i) => `<li>${esc(i)}</li>`).join('');
   }
@@ -49,6 +52,7 @@
     const now = S.active;
     $('now-count').textContent = `${now.length} projects. Select one to open its README on GitHub.`;
     $('now').innerHTML = now.map((p) => `<li class="card" id="proj-${esc(p.id)}">
+      <span class="cp-rail cp-rail-card" id="rail-proj-${esc(p.id)}" aria-hidden="true"></span>
       <a class="card-link" href="${esc(ghUrl(p.repo))}" target="_blank" rel="noopener noreferrer">
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb)}</p>
@@ -62,6 +66,7 @@
   function renderResume() {
     const s = S.site;
     $('jobs').innerHTML = s.career.slice().reverse().map((c) => `<li id="job-${esc(c.id)}">
+      <span class="cp-rail cp-rail-card" id="rail-job-${esc(c.id)}" aria-hidden="true"></span>
       <span class="when">${esc(c.when)}</span>
       <div><h3>${esc(c.org)}</h3><p class="role">${esc(c.role)} · ${esc(c.place)}</p>
       <ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></li>`).join('');
@@ -119,7 +124,10 @@
     const el = $('job-' + k.slice(2));
     if (!el) return;
     el.classList.add('on');
-    if (jump) el.scrollIntoView({ block: 'nearest' });
+    if (jump) {
+      el.scrollIntoView({ block: 'nearest', behavior: smooth() });
+      tell('station', { id: k.slice(2) });
+    }
   }
 
   function wireMap() {
@@ -161,9 +169,19 @@
     });
 
     $('topics').innerHTML = S.site.topics.map((t) => `<label><input type="radio" name="topic" value="${esc(t.id)}"><span>${esc(t.label)}</span></label>`).join('');
-    $('topics').addEventListener('change', (e) => setTopic(e.target.value));
+    $('topics').addEventListener('change', (e) => { setTopic(e.target.value); tell('topic', { id: e.target.value }); });
     setTopic('freelance');
     document.addEventListener('click', (e) => { const a = e.target.closest('[data-topic]'); if (a) setTopic(a.dataset.topic); });
+    /* A companion can hand over a draft (topic + text); land the visitor on the form with it filled in. */
+    document.addEventListener('site:draft', (e) => {
+      const d = e.detail || {};
+      const msg = $('f-msg');
+      // Never clobber what the visitor already wrote: append, and keep a topic they picked.
+      if (d.topic && !msg.value.trim()) setTopic(d.topic);
+      if (d.message) msg.value = msg.value.trim() ? msg.value.trimEnd() + '\n\n' + d.message : d.message;
+      $('contact').scrollIntoView({ behavior: smooth() });
+      setTimeout(() => (d.message ? $('f-name') : $('f-msg')).focus({ preventScroll: true }), 650);
+    });
 
     const form = $('form'), note = $('f-note'), btn = $('f-send');
     const say = (t, err) => { note.textContent = t; note.classList.toggle('err', !!err); };
@@ -171,29 +189,42 @@
       e.preventDefault();
       const data = Object.fromEntries(new FormData(form));
       if (data._gotcha) { form.reset(); say('Thanks!'); return; }
-      if (!data.name.trim() || !data.message.trim()) { say('Please add your name and a short message.', true); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { say('Please enter an email address I can reply to.', true); return; }
+      if (!data.name.trim() || !data.message.trim()) { say('Please add your name and a short message.', true); tell('contact', { state: 'invalid' }); return; }
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) { say('Please enter an email address I can reply to.', true); tell('contact', { state: 'invalid' }); return; }
       const topic = (S.site.topics.find((t) => t.id === data.topic) || {}).label || 'Hello';
       const subject = `${topic}: ${data.name}${data.org ? ' (' + data.org + ')' : ''}`;
       if (!S.site.formspreeId) {
         const body = `${data.message}\n\n${data.name}${data.org ? ', ' + data.org : ''} <${data.email}>`;
         window.location.href = `mailto:${email()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         say('Your email app should open with the message filled in. Just press send.');
+        tell('contact', { state: 'mailto' });
         return;
       }
       btn.disabled = true; say('Sending…');
       try {
-        const r = await fetch('https://formspree.io/f/' + encodeURIComponent(S.site.formspreeId), {
+        const sending = fetch('https://formspree.io/f/' + encodeURIComponent(S.site.formspreeId), {
           method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
           body: JSON.stringify({ topic, name: data.name, email: data.email, org: data.org, message: data.message, _subject: subject }),
-        });
-        if (!r.ok) throw new Error(String(r.status));
+        }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r; });
+        tell('contact', { state: 'sending', promise: sending });
+        await sending;
         form.reset(); setTopic('freelance');
         say(`Thanks, ${data.name.split(' ')[0]}! Your message reached me, and I'll get back to you by email.`);
+        tell('contact', { state: 'sent', name: data.name.split(' ')[0] });
       } catch (err) {
         say("Sorry, that didn't go through. Please try again, or email me directly.", true);
+        tell('contact', { state: 'failed' });
       } finally { btn.disabled = false; }
     });
+  }
+
+  /* ---------- the page crew (companion legend) ---------- */
+  function renderCrew() {
+    const crew = S.site.crew || [];
+    const el = $('crew');
+    if (!el || !crew.length) return;
+    el.innerHTML = crew.map((c) => `<li><button type="button" data-crew="${esc(c.id)}">
+      <b>${esc(c.name)}</b><span>${esc(c.job)}</span></button></li>`).join('');
   }
 
   async function boot() {
@@ -202,12 +233,16 @@
       const [site, proj] = await Promise.all([getJSON('data/site.json'), getJSON('data/projects.json')]);
       S.site = site; S.active = proj.now.filter((p) => p.status === 'Active');
       window.__SITE_EMAIL_REVERSED__ = site.links.emailReversed;
+      window.__SITE__ = site; window.__SITE_PROJECTS__ = S.active;
     } catch (e) {
       $('intro').textContent = 'This page could not load its data. If you opened it as a file, serve the folder over HTTP instead.';
       return;
     }
-    renderIntro(); renderWork(); renderResume(); wireMap(); renderContact();
+    renderIntro(); renderWork(); renderResume(); wireMap(); renderContact(); renderCrew();
     select(S.sel, false);
+    /* Perches live inside rendered cards, so the crew mounts only after this. */
+    document.documentElement.dataset.siteReady = '1';
+    tell('ready');
     const id = location.hash.slice(1), el = id && document.getElementById(id);
     if (el) el.scrollIntoView();
   }
