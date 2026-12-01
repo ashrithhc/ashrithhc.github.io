@@ -34,8 +34,8 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.pulse{animation:none!important}}
 
 /* header */
-.top{position:sticky;top:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px max(var(--gut),env(safe-area-inset-right,0px)) 10px max(var(--gut),env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--navy-3)}
-.brand{display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:800}
+.top{position:sticky;top:0;z-index:30;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:10px max(var(--gut),env(safe-area-inset-right,0px)) 10px max(var(--gut),env(safe-area-inset-left,0px));padding-top:calc(10px + env(safe-area-inset-top,0px));background:color-mix(in srgb,var(--navy) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--navy-3)}
+.brand{position:relative;display:flex;align-items:center;gap:10px;color:var(--white);text-decoration:none;font-weight:800}
 .roundel{width:20px;height:20px;border-radius:50%;border:5px solid var(--sky);background:var(--navy)}
 .top nav{display:flex;gap:2px;flex-wrap:wrap;align-items:center}
 .top nav a{color:var(--soft);text-decoration:none;padding:6px 10px;border-radius:999px;font-weight:600;font-size:15px}
@@ -61,36 +61,35 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .aud h2{font-size:19px;margin:0 0 4px}
 .aud p{margin:0 0 8px;color:var(--soft)}
 .aud a{font-weight:600}
-.cp-restore-slot{position:fixed;bottom:12px;left:16px;z-index:40}
-#companion-root{position:relative;z-index:35}
+.cp-restore-slot{position:fixed;bottom:12px;left:16px;z-index:46}
+/* No stacking context here: section helpers must slide *under* the sticky header (z 30)
+   while the guide and the header sentinel stay above it. */
+#companion-root{position:static}
 
-/* Companion cast: invisible landing pads + smaller section helpers */
-.hero,.band,.pitch,.process-wrap,.fig,.cv-side,.about{position:relative}
-.cp-rail{
-  position:absolute;
-  width:44px;height:6px;
-  pointer-events:none;
-  opacity:0;
-  z-index:1;
-}
+/* Companion crew: invisible landing pads. The kit perches on a rail's top edge, centred. */
+.hero,.band,.pitch,.fig,.cv-side,.about,.form,.contact>div,.route li,.services li,.jobs>li{position:relative}
+.cp-rail{position:absolute;width:44px;height:6px;pointer-events:none;opacity:0;z-index:1}
+/* Per-card pads: top edge, right side, clear of titles. */
+.cp-rail-card{top:0;right:14px}
+.route .cp-rail-card{top:10px;right:22%}
+.strip .cp-rail-card{top:6px;right:12%}
+.jobs .cp-rail-card{top:0;right:10px}
 #rail-dragon{right:max(5.5rem,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
-#rail-dragon-visit{right:8%;top:1.25rem}
-#rail-hero-cta{right:12%;top:auto;bottom:4.5rem}
-#rail-process{right:8%;top:2.5rem}
+#rail-brand{left:calc(100% + 18px);top:50%}
+#rail-hero-cta{right:12%;bottom:4.5rem}
 #rail-services{left:4%;top:4.5rem}
-#rail-services-end{right:6%;bottom:1.5rem}
 #rail-work{right:10%;top:3.5rem}
-#rail-work-cards{left:12%;bottom:0.5rem}
 #rail-about{right:8%;bottom:1rem}
 #rail-resume-map{right:6%;top:1.25rem}
 #rail-resume-jobs{left:0.5rem;bottom:0.5rem}
-/* Size comes from kit --cp-size (CompanionHost size prop); only layer z-index here. */
-.cp-cast-guide.cp-companion{z-index:40}
-.cp-cast-dragon.cp-companion{z-index:38}
-.cp-cast-hero.cp-companion{z-index:36}
-.cp-cast-services.cp-companion{z-index:33}
-.cp-cast-work.cp-companion{z-index:33}
-.cp-cast-career.cp-companion{z-index:34}
+#rail-desk{top:0;right:28px}
+#rail-links{left:40%;bottom:-6px}
+
+/* Layering: helpers under the sticky header, guide + sentinel over it, menus (kit z 41) on top. */
+.cp-companion.cp-cast-guide{z-index:45}
+.cp-companion.cp-cast-dragon{z-index:44}
+.cp-companion.cp-cast-hero,.cp-companion.cp-cast-services,.cp-companion.cp-cast-work,
+.cp-companion.cp-cast-career,.cp-companion.cp-cast-desk{z-index:25}
 @media (max-width:640px){
   #rail-dragon{right:1rem;top:auto;bottom:-0.25rem;transform:none}
   #rail-hero-cta{right:4%;bottom:3rem}
@@ -212,5 +211,15 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 @media (max-width:480px){.pair{grid-template-columns:minmax(0,1fr)}}
 
 .foot{border-top:1px solid var(--navy-3);color:var(--dim);font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
-.foot .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding-block:24px}
+.foot .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding-block:24px;border-top:1px solid var(--navy-3)}
+.crew-wrap{padding-block:clamp(36px,4vw,56px) 28px}
+.crew-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:18px}
+.crew-head h2{font-size:clamp(20px,2vw,24px);color:var(--white)}
+.crew-head p{color:var(--dim)}
+.crew{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
+.crew button{width:100%;height:100%;display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--navy-3);background:var(--navy-2);color:var(--soft);font:14px/1.4 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
+.crew button b{color:var(--white);font-size:15px}
+.crew button:hover{border-color:var(--sky);background:var(--navy-3)}
+.crew button[aria-pressed=true]{border-color:var(--pink)}
+.crew-wrap .btn.ghost{min-height:40px;font-size:14px;border-width:1px}
 .foot p{margin:0}
