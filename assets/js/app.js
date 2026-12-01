@@ -9,15 +9,29 @@
   const ghUrl = (repo) => 'https://github.com/' + S.site.github + '/' + repo;
   const email = () => S.site.links.emailReversed.split('').reverse().join('');
 
+  function audienceHref(a) {
+    if (a.channel === 'email') {
+      const topic = a.topic && S.site.topics.find((t) => t.id === a.topic);
+      const q = topic ? `?subject=${encodeURIComponent(topic.label)}` : '';
+      return `mailto:${email()}${q}`;
+    }
+    if (a.channel === 'linkedin') return S.site.links.linkedin;
+    return a.href || '#contact';
+  }
+
   /* ---------- hero, services, about ---------- */
   function renderIntro() {
     const s = S.site;
     $('headline').textContent = s.hero.headline;
     $('intro').textContent = s.hero.intro;
     $('previously').innerHTML = s.hero.previously.map((p) => `<b>${esc(p)}</b>`).join(' · ');
-    $('audiences').innerHTML = s.audiences.map((a) => `<li style="--c:${esc(a.c)}">
-      <h2>${esc(a.who)}</h2><p>${esc(a.what)}</p>
-      <a href="${esc(a.href)}"${a.topic ? ` data-topic="${esc(a.topic)}"` : ''}>${esc(a.cta)} →</a></li>`).join('');
+    $('audiences').innerHTML = s.audiences.map((a) => {
+      const href = audienceHref(a);
+      const ext = a.channel === 'linkedin' ? ' rel="me" target="_blank"' : '';
+      return `<li style="--c:${esc(a.c)}">
+      <h2>${esc(a.title)}</h2><p>${esc(a.what)}</p>
+      <a href="${esc(href)}"${ext}${a.topic && a.channel !== 'email' ? ` data-topic="${esc(a.topic)}"` : ''}>${esc(a.cta)} →</a></li>`;
+    }).join('');
     $('process').innerHTML = s.process.map((p) => `<li><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
     $('service-list').innerHTML = s.services.map((v) => `<li style="--c:${esc(v.c)}">
       <h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
@@ -28,12 +42,14 @@
   /* ---------- work ---------- */
   function renderWork() {
     const now = S.active;
-    $('now-count').textContent = `${now.length} active projects. Most repos are private, and I'm happy to walk you through any of them.`;
+    $('now-count').textContent = `${now.length} projects. Select one to open its README on GitHub.`;
     $('now').innerHTML = now.map((p) => `<li class="card" id="proj-${esc(p.id)}">
-      <h3>${esc(p.name)}</h3>
-      <p>${esc(p.blurb)}</p>
-      <div class="meta"><span>${esc(p.stack.join(' · '))}</span><span>Since ${esc(fmtMonth(p.started))}</span>
-        ${p.private ? '<span>Private repo</span>' : `<a href="${esc(ghUrl(p.repo))}">Repo</a>`}</div>
+      <a class="card-link" href="${esc(ghUrl(p.repo))}" target="_blank" rel="noopener noreferrer">
+        <h3>${esc(p.name)}</h3>
+        <p>${esc(p.blurb)}</p>
+        <div class="meta"><span>${esc(p.stack.join(' · '))}</span><span>Since ${esc(fmtMonth(p.started))}</span>
+          <span>GitHub README</span></div>
+      </a>
     </li>`).join('');
   }
 
@@ -48,27 +64,19 @@
     $('edu').innerHTML = s.education.map((e) => `<li>${esc(e.what)}<small>${esc(e.where)}, ${esc(e.when)}</small></li>`).join('');
   }
 
-  /* ---------- transit map ---------- */
+  /* ---------- transit map (career only) ---------- */
   function layout(W, H) {
     const car = S.site.career;
-    const onCareer = new Set(car.map((c) => c.id));
-    const feat = S.active.filter((p) => !onCareer.has(p.id));
     const st = [], lines = [];
     const last = car.length - 1;
     if (W >= 700) {
-      const mx = 36, ux = (W - 2 * mx) / last, y0 = 104, yDn = H - 62;
+      const mx = 36, ux = (W - 2 * mx) / last, y0 = 104;
       const cx = (i) => mx + i * ux, x0 = cx(0), xn = cx(last);
-      const dd = yDn - y0, sp = Math.min(170, (xn - dd - mx) / Math.max(1, feat.length));
-      const xs = feat.map((_, j) => xn - dd - sp * (j + 0.5));
-      if (feat.length) lines.push({ c: 'var(--pink)', pts: [[xn, y0], [xn - dd, yDn], [xs[xs.length - 1] - sp * 0.35, yDn]] });
-      feat.forEach((p, j) => st.push({ k: 'p:' + p.id, x: xs[j], y: yDn, c: 'var(--pink)', label: p.name, lab: j % 2 ? 'above' : 'below' }));
       lines.push({ c: 'var(--sky)', pts: [[x0, y0], [xn, y0]] });
       car.forEach((c, i) => st.push({ k: 'c:' + c.id, x: cx(i), y: y0, c: 'var(--sky)', label: c.short, sub: c.when, lab: i === last ? 'aboveSub' : 'below', big: i === last }));
     } else {
-      const cx = 30, top = 26, n = car.length + feat.length, uy = (H - 2 * top) / (n - 1);
+      const cx = 30, top = 26, uy = (H - 2 * top) / last;
       const y = (i) => top + i * uy;
-      if (feat.length) lines.push({ c: 'var(--pink)', pts: [[cx, y(last)], [cx, y(n - 1)]] });
-      feat.forEach((p, j) => st.push({ k: 'p:' + p.id, x: cx, y: y(car.length + j), c: 'var(--pink)', label: p.name, sub: p.stack[0], lab: 'right' }));
       lines.push({ c: 'var(--sky)', pts: [[cx, y(0)], [cx, y(last)]] });
       car.forEach((c, i) => st.push({ k: 'c:' + c.id, x: cx, y: y(i), c: 'var(--sky)', label: c.short, sub: c.when, lab: 'right', big: i === last }));
     }
@@ -102,9 +110,8 @@
   function select(k, jump) {
     S.sel = k;
     document.querySelectorAll('#net .stn').forEach((g) => g.classList.toggle('on', g.dataset.k === k));
-    document.querySelectorAll('.jobs>li.on, .strip>li.on').forEach((el) => el.classList.remove('on'));
-    const id = k.slice(2);
-    const el = k[0] === 'c' ? $('job-' + id) : $('proj-' + id);
+    document.querySelectorAll('.jobs>li.on').forEach((el) => el.classList.remove('on'));
+    const el = $('job-' + k.slice(2));
     if (!el) return;
     el.classList.add('on');
     if (jump) el.scrollIntoView({ block: 'nearest' });
@@ -129,6 +136,8 @@
 
   function renderContact() {
     const L = S.site.links, items = [];
+    const resumeLi = $('resume-linkedin');
+    if (resumeLi) resumeLi.href = L.linkedin;
     items.push(`<li style="--c:var(--pink)"><button type="button" id="reveal">Email me directly<small>Select to show the address</small></button></li>`);
     items.push(`<li><a href="${esc(L.linkedin)}" rel="me">Connect on LinkedIn<small>${esc(L.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</small></a></li>`);
     const d = L.discord || {};

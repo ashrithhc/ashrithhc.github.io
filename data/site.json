@@ -7,9 +7,9 @@
     "previously": ["Google", "LinkedIn", "Volley Games", "Revic.AI", "Fidelity"]
   },
   "audiences": [
-    { "who": "Founders and teams", "what": "Freelance builds: AI-assisted tools, APIs, data pipelines and MVPs.", "cta": "See what I build", "href": "#services", "c": "var(--pink)" },
-    { "who": "Partners", "what": "Co-build a product with me, or bring me in as your technical partner.", "cta": "Talk partnerships", "href": "#contact", "topic": "partnership", "c": "var(--sky)" },
-    { "who": "Recruiters and hiring managers", "what": "Backend, APIs and AI systems. Google, LinkedIn, then three early-stage teams.", "cta": "Read the résumé in 30 seconds", "href": "#resume", "c": "var(--green)" }
+    { "title": "Start a project", "what": "AI-assisted tools, APIs, data pipelines and MVPs — from scope to handover.", "cta": "Send an email", "channel": "email", "topic": "freelance", "c": "var(--pink)" },
+    { "title": "Explore a partnership", "what": "Co-build a product, or bring me in as a technical partner.", "cta": "Message on LinkedIn", "channel": "linkedin", "c": "var(--sky)" },
+    { "title": "Share an opportunity", "what": "Backend, APIs and AI systems — from large-scale ads infra to early-stage products.", "cta": "Connect on LinkedIn", "channel": "linkedin", "c": "var(--green)" }
   ],
   "services": [
     { "title": "AI-assisted tools and agents", "c": "var(--pink)",
