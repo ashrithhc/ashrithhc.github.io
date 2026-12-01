@@ -10,7 +10,8 @@ import {
 
 const prefs = createCompanionPrefsStore({
   key: 'ashrithhc.github.io.companion',
-  defaults: { look: 'midnight', motion: 'lively', corner: 'br' },
+  // plum / mint → spider (rappel locomotion); look prop below overrides stale bird prefs
+  defaults: { look: 'plum', motion: 'lively', corner: 'br' },
 });
 
 function emailFromPage() {
@@ -60,6 +61,8 @@ function App() {
       <CompanionHost
         mode="guest"
         prefsStore={prefs}
+        look="plum"
+        avatarChoices={['spider']}
         greeting={speciesGreeting}
         menuOverview="Welcome. I build and manage coding agents — pick how you'd like to work together, or jump to a section."
         getMenuItems={menuItems}
