@@ -55,7 +55,7 @@ Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 | Companion | Job | Driven by |
 |---|---|---|
 | Spider | Page guide (kit corner rails) | Ask-bar menu that follows the section in view; an unmatched question becomes a contact-form draft. One hint bubble per session. |
-| Dragon | Header sentinel | Patrols the header; breathes fire when the hire button is hovered, roars when a message is sent, sleeps after 90 s idle. Hidden under 760 px, where the nav wraps. |
+| Dragon | Page patrol | Nests in the header, ambient-roams section rails page-wide; breathes fire / roars / signature on section entry and hire hover; roars when a message is sent. Hidden under 760 px, where the nav wraps. |
 | Hummingbird | Hero scout | Perches on each process step and darts to the one you hover. |
 | Butterfly | Services | Perches on each service card and flutters to the one you hover. Its menu lists the services. |
 | Peacock | Showcase | Perches on project cards and about; fans over a hovered card. Its menu lists the projects. |

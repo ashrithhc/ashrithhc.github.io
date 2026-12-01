@@ -66,7 +66,7 @@
   ],
   "crew": [
     { "id": "spider", "name": "Spider", "job": "Page guide. Ask it anything; it turns questions into a message." },
-    { "id": "dragon", "name": "Dragon", "job": "Header sentinel. Guards the hire button and roars when a message lands." },
+    { "id": "dragon", "name": "Dragon", "job": "Page patrol. Nests in the header, roams every section, breathes fire, and roars when a message lands." },
     { "id": "hummingbird", "name": "Hummingbird", "job": "Scout. Darts along how a project runs." },
     { "id": "butterfly", "name": "Butterfly", "job": "Services. Rests on whichever card you're reading." },
     { "id": "peacock", "name": "Peacock", "job": "Showcase. Fans out over recent work." },

@@ -4,7 +4,8 @@
    Who does what
    - Spider (guide)        kit corner rails; ask-bar menu that follows the section in view;
                            anything it can't match becomes a draft in the contact form.
-   - Dragon (sentinel)     patrols the sticky header; fire at the hire button; roars on a sent message.
+   - Dragon (sentinel)     nests in the sticky header, roams section rails across the page with
+                           breatheFire/roar/signature on arrival; fire at the hire button; roars on send.
    - Hummingbird (scout)   hero CTA + one perch per process step; darts to the step you hover.
    - Butterfly (services)  one perch per service card; flutters to the card you're reading.
    - Peacock (showcase)    one perch per project card + about; struts over and fans on hover.
@@ -336,17 +337,50 @@ function Guide({ section }) {
   );
 }
 
-/* ---------------------------------------------------------------- dragon (header sentinel) */
+/* ---------------------------------------------------------------- dragon (page patrol) */
+
+/** Section rails the dragon can ambient-wander (home stays `#rail-dragon` in the header). */
+const DRAGON_ROOSTS = [
+  '#rail-brand',
+  '#rail-hero-cta',
+  '#rail-services',
+  '#rail-work',
+  '#rail-about',
+  '#rail-resume-map',
+  '#rail-resume-jobs',
+  '#rail-links',
+  '#rail-desk',
+];
+
+/** When a section enters view, fly there and show a trait. */
+const DRAGON_SECTION_RAILS = [
+  { section: '#top', rail: '#rail-hero-cta', then: 'breatheFire' },
+  { section: '#services', rail: '#rail-services', then: 'signature' },
+  { section: '#work', rail: '#rail-work', then: 'roar' },
+  { section: '#about', rail: '#rail-about', then: 'react' },
+  { section: '#resume', rail: '#rail-resume-map', then: 'breatheFire' },
+  { section: '#contact', rail: '#rail-desk', then: 'roar' },
+];
 
 function Dragon({ small }) {
   const m = CREW.dragon;
-  const perches = useMemo(() => perchesFrom('#rail-dragon', ['#rail-brand'], { min: 5_000, max: 9_000 }), []);
-  const acts = useMemo(() => ({ click: 'menu+signature', select: 'signature', idle: 'sleep', success: 'roar' }), []);
+  // Was limited to header `#rail-dragon` + `#rail-brand` only — kit already allows N perches;
+  // expanding visits is what lets lively ambient roam the whole page.
+  const perches = useMemo(
+    () => perchesFrom('#rail-dragon', DRAGON_ROOSTS, { min: 3_500, max: 7_500 }),
+    [],
+  );
+  const acts = useMemo(
+    () => ({ click: 'menu+signature', select: 'signature', idle: 'sleep', success: 'roar' }),
+    [],
+  );
   const getMenuItems = useCallback(() => [
     { id: 'hire', label: 'Work with me', icon: '★', onSelect: () => draft('freelance'), section: 'page', act: 'breatheFire' },
     { href: '#services', label: 'What I build', section: 'page' },
     { href: '#work', label: 'Recent fire', section: 'page' },
     { href: '#resume', label: 'Résumé', section: 'page' },
+    { href: '#contact', label: 'Contact desk', section: 'page' },
+    { href: '#crew-legend', label: 'Meet the crew', section: 'page' },
   ], []);
 
   // Guards the hire button: a puff of fire when someone lingers on it.
@@ -368,6 +402,38 @@ function Dragon({ small }) {
     };
   }, [m]);
 
+  // Scroll patrol: enter a section → heavy-fly to its rail and play a trait (throttled).
+  useEffect(() => {
+    let lastAt = 0;
+    let lastRail = null;
+    const seen = new Set();
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const e of entries) {
+          if (e.isIntersecting) seen.add(e.target);
+          else seen.delete(e.target);
+        }
+        if (Date.now() - lastAt < 9_000) return;
+        const hit = DRAGON_SECTION_RAILS.find(({ section }) => {
+          const el = document.querySelector(section);
+          return el && seen.has(el);
+        });
+        if (!hit) return;
+        const rail = document.querySelector(hit.rail);
+        if (!rail || rail === lastRail) return;
+        lastAt = Date.now();
+        lastRail = rail;
+        m.ctl.goTo(rail, { then: hit.then, dwellMs: 5_500 });
+      },
+      { rootMargin: '-28% 0px -40% 0px', threshold: 0.05 },
+    );
+    DRAGON_SECTION_RAILS.forEach(({ section }) => {
+      const el = document.querySelector(section);
+      if (el) io.observe(el);
+    });
+    return () => io.disconnect();
+  }, [m]);
+
   return (
     <CompanionHost
       mode="guest"
@@ -384,7 +450,7 @@ function Dragon({ small }) {
       getMenuItems={getMenuItems}
       onNavigate={navigate}
       kitItems={NO_KIT}
-      menuLabel="Header sentinel (dragon)"
+      menuLabel="Page patrol (dragon)"
       acts={acts}
       idleMs={90_000}
       perches={perches}
