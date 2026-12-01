@@ -1,6 +1,6 @@
 # ashrithhc.github.io
 
-Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. A multi-avatar cast from [companion-kit](https://github.com/ashrithhc/companion-kit) shares the page: spider (corner guide), dragon (header sentinel), hummingbird (hero), butterfly (services), peacock (work), and cobra/snake (résumé map).
+Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. A crew of seven [companion-kit](https://github.com/ashrithhc/companion-kit) avatars shares the page, each with one job (see **The page crew** below).
 
 Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Day-to-day copy edits need no build step.
 
@@ -12,7 +12,7 @@ Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored b
 | `assets/css/site.css` | Site styles (+ companion host theme tokens) |
 | `assets/js/app.js` | Renders every section from the JSON, plus the map and the contact form |
 | `assets/vendor/companion/` | Vendored companion CSS + IIFE bundle |
-| `scripts/companion-mount.jsx` | Source entry for the companion bundle |
+| `scripts/companion-mount.jsx` | Source entry for the companion bundle: the crew, its jobs and the stage director |
 | `scripts/rebuild-companion.sh` | Rebuilds the vendor bundle from `~/workspace/companion-kit` |
 | `data/site.json` | Page copy: hero, engagements, services, process, about, interests, topics, career, skills, education, links, Formspree id |
 | `data/projects.json` | `now`: projects shown in Recent work |
@@ -44,12 +44,31 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
 - `services` and `process`: the "What I can build for you" cards and the four steps of "How a project runs".
 - `about` (one string per paragraph) and `interests`.
 - `topics`: the "What's on your mind?" options, and the message placeholder shown for each.
+- `crew`: the footer legend for the page crew (`id` must match a crew member in `scripts/companion-mount.jsx`).
 
 Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 
 **Change a career stop.** Edit `data/site.json` → `career`. Stations are drawn in array order, and the résumé list shows them newest first. The map shows career stops only (no project branch).
 
-**Rebuild the companion** (when companion-kit changes):
+## The page crew
+
+| Companion | Job | Driven by |
+|---|---|---|
+| Spider | Page guide (kit corner rails) | Ask-bar menu that follows the section in view; an unmatched question becomes a contact-form draft. One hint bubble per session. |
+| Dragon | Header sentinel | Patrols the header; breathes fire when the hire button is hovered, roars when a message is sent, sleeps after 90 s idle. Hidden under 640 px. |
+| Hummingbird | Hero scout | Perches on each process step and darts to the one you hover. |
+| Butterfly | Services | Perches on each service card and flutters to the one you hover. Its menu lists the services. |
+| Peacock | Showcase | Perches on project cards and about; fans over a hovered card. Its menu lists the projects. |
+| Cobra | Career map | Slithers to the role picked on the transit map. Its menu lists the stops. |
+| Bob | Contact desk | Types while you type, nods at topic changes, shrugs at errors, works the send and thumbs-up when it lands. |
+
+How it fits together:
+- `app.js` knows nothing about the crew. It renders a `cp-rail cp-rail-card` pad inside each step, service, project and job, then fires DOM events: `site:ready`, `site:station`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
+- The crew mounts after `site:ready`, so card perches exist. Each companion has its own prefs key and controller.
+- **Stage director:** a section helper is `lively` (wanders its perches) only while its section is on screen and `calm` (rests at home) otherwise. Reduced motion keeps everyone still.
+- Section helpers sit under the sticky header (z 25), while the guide and dragon sit above it. The footer legend (`crew` in `site.json`) calls each member up, and one button hides or shows the whole crew.
+
+**Rebuild the companion** (when companion-kit or `scripts/companion-mount.jsx` changes):
 
 ```bash
 ./scripts/rebuild-companion.sh
