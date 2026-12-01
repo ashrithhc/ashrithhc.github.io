@@ -85,9 +85,10 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 #rail-desk{top:0;right:28px}
 #rail-links{left:40%;bottom:-6px}
 
-/* Layering: helpers under the sticky header, guide + sentinel over it, menus (kit z 41) on top. */
-.cp-companion.cp-cast-guide{z-index:45}
-.cp-companion.cp-cast-dragon{z-index:44}
+/* Layering: helpers (25) under the sticky header (30); guide + sentinel over it but under
+   the kit menus (inline z 40), so an open menu is never covered by a companion. */
+.cp-companion.cp-cast-guide{z-index:39}
+.cp-companion.cp-cast-dragon{z-index:38}
 .cp-companion.cp-cast-hero,.cp-companion.cp-cast-services,.cp-companion.cp-cast-work,
 .cp-companion.cp-cast-career,.cp-companion.cp-cast-desk{z-index:25}
 @media (max-width:640px){
@@ -219,6 +220,5 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .crew button{width:100%;height:100%;display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--navy-3);background:var(--navy-2);color:var(--soft);font:14px/1.4 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
 .crew button b{color:var(--white);font-size:15px}
 .crew button:hover{border-color:var(--sky);background:var(--navy-3)}
-.crew button[aria-pressed=true]{border-color:var(--pink)}
 .crew-wrap .btn.ghost{min-height:40px;font-size:14px;border-width:1px}
 .foot p{margin:0}

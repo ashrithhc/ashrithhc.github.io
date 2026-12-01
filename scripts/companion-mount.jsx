@@ -28,8 +28,31 @@ import {
 /* ---------------------------------------------------------------- crew roster */
 
 const KEY = 'ashrithhc.github.io.companion.';
-const store = (id, look, extra) =>
-  createCompanionPrefsStore({ key: KEY + id, defaults: { look, motion: 'lively', corner: 'br', visible: true, ...extra } });
+/**
+ * Prefs for one member. The in-memory copy is the source of truth, so it still works with
+ * storage blocked. Only `visible` is persisted: motion is per-page stage state, so it is never
+ * written (and two open tabs can't override each other's stage).
+ */
+function store(id, look) {
+  const saved = createCompanionPrefsStore({ key: KEY + id, defaults: { look, motion: 'lively', corner: 'br', visible: true } });
+  let mem = { ...saved.get(), look, motion: 'lively' };
+  const listeners = new Set();
+  return {
+    key: saved.key,
+    get: () => mem,
+    set(patch) {
+      mem = { ...mem, ...patch };
+      if ('visible' in patch) saved.set({ visible: mem.visible });
+      listeners.forEach((fn) => fn(mem));
+      return mem;
+    },
+    subscribe(fn) {
+      listeners.add(fn);
+      return () => listeners.delete(fn);
+    },
+  };
+}
+const smooth = () => (window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
 
 /** Section a helper belongs to (null = always on stage). */
 const CREW = {
@@ -56,7 +79,7 @@ function emailAddress() {
 function scrollTo(sel) {
   const el = typeof sel === 'string' ? document.querySelector(sel) : sel;
   if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: sel === '#top' ? 'start' : 'nearest' });
+  el.scrollIntoView({ behavior: smooth(), block: sel === '#top' ? 'start' : 'nearest' });
   if (typeof sel === 'string' && sel.startsWith('#')) history.replaceState(null, '', sel);
 }
 
@@ -127,8 +150,7 @@ function useStage(member) {
     const want = onStage ? 'lively' : 'calm';
     if (member.prefs.get().motion !== want) member.prefs.set({ motion: want });
     if (!onStage || greeted.current) return;
-    greeted.current = true;
-    const t = setTimeout(() => member.ctl.play('react'), 650);
+    const t = setTimeout(() => { greeted.current = true; member.ctl.play('react'); }, 650);
     return () => clearTimeout(t);
   }, [onStage, member]);
   return onStage;
@@ -333,6 +355,7 @@ function Dragon({ small }) {
     let last = 0;
     const over = (e) => {
       if (!e.target.closest?.('.nav-cta') || Date.now() - last < 25_000) return;
+      clearTimeout(timer);
       timer = setTimeout(() => { last = Date.now(); m.ctl.play('breatheFire'); }, 500);
     };
     const out = (e) => { if (e.target.closest?.('.nav-cta')) clearTimeout(timer); };
@@ -408,6 +431,7 @@ function Butterfly() {
       act: 'none',
       onSelect: () => {
         const card = document.querySelector(`#service-list > li[data-svc="${i}"]`);
+        if (!card) return;
         scrollTo(card);
         setTimeout(() => m.ctl.goTo(railIn(card), { then: 'point', dwellMs: 7000 }), 450);
       },
@@ -499,7 +523,8 @@ function Bob() {
   const typing = useRef({ on: false, timer: 0 });
   const perches = useMemo(() => perchesFrom('#rail-desk', ['#rail-links'], { min: 4_000, max: 8_000 }), []);
   // Kit defaults for bob: busy → work (types), success → thumbsUp, error → shrug.
-  const acts = useMemo(() => ({ click: 'menu+react', select: 'nod', idle: 'none' }), []);
+  // cue: 'none' — the bubble must not replace the thumbs-up / shrug it accompanies.
+  const acts = useMemo(() => ({ click: 'menu+react', select: 'nod', idle: 'none', cue: 'none' }), []);
 
   const stopTyping = useCallback(() => {
     clearTimeout(typing.current.timer);
@@ -522,7 +547,7 @@ function Bob() {
 
   useDocEvent('site:topic', () => { if (!typing.current.on) m.ctl.play('nod'); });
   useDocEvent('site:draft', (e) => {
-    setTimeout(() => m.ctl.play('nod'), 900);
+    setTimeout(() => { if (!typing.current.on && !m.ctl.isBusy()) m.ctl.play('nod'); }, 900);
     if (e.detail?.message) say('Your question is in the message box. Add your name and send.');
   });
   useDocEvent('site:contact', (e) => {
@@ -590,8 +615,9 @@ function useLegend(shown) {
     if (toggle) {
       toggle.hidden = false;
       toggle.textContent = shown ? 'Hide the crew' : 'Show the crew';
-      toggle.setAttribute('aria-pressed', String(!shown));
     }
+    const legend = document.getElementById('crew-legend');
+    if (legend) legend.hidden = false;
   }, [shown]);
   useDocEvent('click', (e) => {
     if (e.target.closest?.('[data-crew-toggle]')) {
@@ -608,7 +634,8 @@ function useLegend(shown) {
 }
 
 function Crew() {
-  const small = useMedia('(max-width: 640px)');
+  // The header wraps its nav onto a second row below ~760px; the dragon's perch goes with it.
+  const small = useMedia('(max-width: 760px)');
   const section = useCurrentSection();
   const shown = useCrewShown();
   useLegend(shown);

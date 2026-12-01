@@ -9,6 +9,7 @@
   const ghUrl = (repo) => 'https://github.com/' + S.site.github + '/' + repo;
   const email = () => S.site.links.emailReversed.split('').reverse().join('');
   /* Page → companion crew. The crew bundle listens on document; nothing here depends on it. */
+  const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const tell = (name, detail) => document.dispatchEvent(new CustomEvent('site:' + name, { detail }));
 
   function engagementHref(a) {
@@ -124,7 +125,7 @@
     if (!el) return;
     el.classList.add('on');
     if (jump) {
-      el.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      el.scrollIntoView({ block: 'nearest', behavior: smooth() });
       tell('station', { id: k.slice(2) });
     }
   }
@@ -174,9 +175,11 @@
     /* A companion can hand over a draft (topic + text); land the visitor on the form with it filled in. */
     document.addEventListener('site:draft', (e) => {
       const d = e.detail || {};
-      if (d.topic) setTopic(d.topic);
-      if (d.message) $('f-msg').value = d.message;
-      $('contact').scrollIntoView({ behavior: 'smooth' });
+      const msg = $('f-msg');
+      // Never clobber what the visitor already wrote: append, and keep a topic they picked.
+      if (d.topic && !msg.value.trim()) setTopic(d.topic);
+      if (d.message) msg.value = msg.value.trim() ? msg.value.trimEnd() + '\n\n' + d.message : d.message;
+      $('contact').scrollIntoView({ behavior: smooth() });
       setTimeout(() => (d.message ? $('f-name') : $('f-msg')).focus({ preventScroll: true }), 650);
     });
 
