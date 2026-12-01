@@ -64,7 +64,7 @@ function App() {
         look="plum"
         avatarChoices={['spider']}
         greeting={speciesGreeting}
-        menuOverview="Welcome. I build and manage coding agents — pick how you'd like to work together, or jump to a section."
+        menuOverview="Hi. I build software products — pick a way to reach me, or jump to a section."
         getMenuItems={menuItems}
         onNavigate={navigate}
         kitItems={['avatar', 'quiet', 'home', 'hide']}
