@@ -63,6 +63,36 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .aud a{font-weight:600}
 .cp-restore-slot{position:fixed;bottom:12px;left:16px;z-index:40}
 #companion-root{position:relative;z-index:35}
+
+/* Companion cast: invisible landing pads + smaller section helpers */
+.hero,.band,.pitch,.process-wrap,.fig,.cv-side,.about{position:relative}
+.cp-rail{
+  position:absolute;
+  width:44px;height:6px;
+  pointer-events:none;
+  opacity:0;
+  z-index:1;
+}
+#rail-hero-cta{right:12%;top:auto;bottom:4.5rem}
+#rail-process{right:8%;top:2.5rem}
+#rail-services{left:4%;top:4.5rem}
+#rail-services-end{right:6%;bottom:1.5rem}
+#rail-work{right:10%;top:3.5rem}
+#rail-work-cards{left:12%;bottom:0.5rem}
+#rail-about{right:8%;bottom:1rem}
+#rail-resume-map{right:6%;top:1.25rem}
+#rail-resume-jobs{left:0.5rem;bottom:0.5rem}
+.cp-cast-sm.cp-companion{width:52px;height:62px;z-index:34}
+.cp-cast-guide.cp-companion{z-index:40}
+.cp-cast-hero.cp-companion{z-index:36}
+.cp-cast-services.cp-companion{z-index:33}
+.cp-cast-work.cp-companion{z-index:33}
+.cp-cast-career.cp-companion{z-index:34}
+@media (max-width:640px){
+  .cp-cast-sm.cp-companion{width:44px;height:53px}
+  #rail-hero-cta{right:4%;bottom:3rem}
+}
+
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 
 .route-title{font-size:17px;color:var(--dim);font-weight:600;margin:clamp(40px,5vw,64px) 0 18px}

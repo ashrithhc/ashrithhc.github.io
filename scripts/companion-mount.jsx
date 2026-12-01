@@ -1,5 +1,5 @@
-/* Browser entry: mounts companion-kit on the static portfolio.
-   Rebuild: npm run companion (from repo root) or scripts/rebuild-companion.sh */
+/* Browser entry: mounts companion-kit cast on the static portfolio.
+   Rebuild: ./scripts/rebuild-companion.sh */
 import { createRoot } from 'react-dom/client';
 import {
   CompanionHost,
@@ -8,14 +8,37 @@ import {
   speciesGreeting,
 } from '@ashrithhc/companion-react';
 
-const prefs = createCompanionPrefsStore({
-  key: 'ashrithhc.github.io.companion',
-  // plum / mint → spider (rappel locomotion); look prop below overrides stale bird prefs
+/** Page guide (spider) — kit corner rails + restore chip. */
+const guidePrefs = createCompanionPrefsStore({
+  key: 'ashrithhc.github.io.companion.guide',
   defaults: { look: 'plum', motion: 'lively', corner: 'br' },
 });
 
+/** Hero CTA scout (hummingbird). */
+const heroPrefs = createCompanionPrefsStore({
+  key: 'ashrithhc.github.io.companion.hero',
+  defaults: { look: 'emerald', motion: 'lively', corner: 'br', visible: true },
+});
+
+/** Services scout (butterfly). */
+const servicesPrefs = createCompanionPrefsStore({
+  key: 'ashrithhc.github.io.companion.services',
+  defaults: { look: 'monarch', motion: 'lively', corner: 'br', visible: true },
+});
+
+/** Work showcase (peacock). */
+const workPrefs = createCompanionPrefsStore({
+  key: 'ashrithhc.github.io.companion.work',
+  defaults: { look: 'plume', motion: 'lively', corner: 'br', visible: true },
+});
+
+/** Career map guide (cobra / snake). */
+const careerPrefs = createCompanionPrefsStore({
+  key: 'ashrithhc.github.io.companion.career',
+  defaults: { look: 'olive', motion: 'lively', corner: 'br', visible: true },
+});
+
 function emailFromPage() {
-  // Prefer the reversed address already on the page data when available.
   const reversed = window.__SITE_EMAIL_REVERSED__;
   if (typeof reversed === 'string' && reversed) return reversed.split('').reverse().join('');
   return 'ashrithhc@gmail.com';
@@ -40,7 +63,7 @@ function navigate(href) {
   window.location.href = href;
 }
 
-function menuItems() {
+function guideMenu() {
   const mail = emailFromPage();
   return [
     { href: `mailto:${mail}?subject=${encodeURIComponent('Freelance help')}`, label: 'Freelance — email me' },
@@ -52,24 +75,149 @@ function menuItems() {
   ];
 }
 
+function heroMenu() {
+  return [
+    { href: '#contact', label: 'Get in touch', section: 'page' },
+    { href: '#resume', label: 'Skim the résumé', section: 'page' },
+    { href: '#services', label: 'See services', section: 'page' },
+  ];
+}
+
+function servicesMenu() {
+  return [
+    { href: '#services', label: 'Browse services', section: 'page' },
+    { href: '#contact', label: 'Ask about a build', section: 'page' },
+    { href: '#work', label: 'Proof in recent work', section: 'page' },
+  ];
+}
+
+function workMenu() {
+  return [
+    { href: '#work', label: 'Recent projects', section: 'page' },
+    { href: '#about', label: 'About Ashrith', section: 'page' },
+    { href: '#contact', label: 'Talk about a project', section: 'page' },
+  ];
+}
+
+function careerMenu() {
+  return [
+    { href: '#resume', label: 'Career map', section: 'page' },
+    { href: '#job-google', label: 'Google stop', section: 'page' },
+    { href: '#job-linkedin', label: 'LinkedIn stop', section: 'page' },
+    { href: '#contact', label: 'Hire / message', section: 'page' },
+  ];
+}
+
 function App() {
   return (
     <>
       <div className="cp-restore-slot">
-        <CompanionRestoreChip prefsStore={prefs} />
+        <CompanionRestoreChip prefsStore={guidePrefs} label="Show page guide" />
       </div>
+
+      {/* Spider — main page guide (kit corner rails) */}
       <CompanionHost
         mode="guest"
-        prefsStore={prefs}
+        prefsStore={guidePrefs}
         look="plum"
         avatarChoices={['spider']}
         greeting={speciesGreeting}
         menuOverview="Hi. I build software products — pick a way to reach me, or jump to a section."
-        getMenuItems={menuItems}
+        getMenuItems={guideMenu}
         onNavigate={navigate}
-        kitItems={['avatar', 'quiet', 'home', 'hide']}
-        menuLabel="Open companion guide"
+        kitItems={['quiet', 'home', 'hide']}
+        menuLabel="Open page guide (spider)"
         perches={[{ id: 'hero', target: '#top' }]}
+        className="cp-cast-guide"
+      />
+
+      {/* Hummingbird — hero CTA / process scout */}
+      <CompanionHost
+        mode="guest"
+        prefsStore={heroPrefs}
+        look="emerald"
+        avatarChoices={['hummingbird']}
+        defaultPerches={false}
+        className="cp-cast-sm cp-cast-hero"
+        greeting={speciesGreeting}
+        menuLayout="ring"
+        getMenuItems={heroMenu}
+        onNavigate={navigate}
+        kitItems={[]}
+        menuLabel="Hero shortcuts (hummingbird)"
+        acts={{ click: 'menu+react', idle: 'none' }}
+        idleMs={0}
+        perches={[
+          { id: 'home', target: '#rail-hero-cta', home: true, restMs: { min: 4_000, max: 9_000 } },
+          { id: 'process', target: '#rail-process', restMs: { min: 2_500, max: 5_000 } },
+        ]}
+      />
+
+      {/* Butterfly — services section helper */}
+      <CompanionHost
+        mode="guest"
+        prefsStore={servicesPrefs}
+        look="monarch"
+        avatarChoices={['butterfly']}
+        defaultPerches={false}
+        className="cp-cast-sm cp-cast-services"
+        greeting={speciesGreeting}
+        getMenuItems={servicesMenu}
+        onNavigate={navigate}
+        kitItems={[]}
+        menuLabel="Services helper (butterfly)"
+        menuOverview="Flutter over to a service, or ask about a build."
+        acts={{ click: 'menu+react', idle: 'none' }}
+        idleMs={0}
+        perches={[
+          { id: 'home', target: '#rail-services', home: true, restMs: { min: 5_000, max: 11_000 } },
+          { id: 'cards', target: '#rail-services-end', restMs: { min: 3_000, max: 6_000 } },
+        ]}
+      />
+
+      {/* Peacock — work / about showcase */}
+      <CompanionHost
+        mode="guest"
+        prefsStore={workPrefs}
+        look="plume"
+        avatarChoices={['peacock']}
+        defaultPerches={false}
+        className="cp-cast-sm cp-cast-work"
+        greeting={speciesGreeting}
+        menuLayout="ring"
+        getMenuItems={workMenu}
+        onNavigate={navigate}
+        kitItems={[]}
+        menuLabel="Work showcase (peacock)"
+        acts={{ click: 'menu+react', select: 'cheer', idle: 'none' }}
+        idleMs={0}
+        perches={[
+          { id: 'home', target: '#rail-work', home: true, restMs: { min: 5_000, max: 10_000 } },
+          { id: 'cards', target: '#rail-work-cards', restMs: { min: 3_000, max: 6_000 } },
+          { id: 'about', target: '#rail-about', restMs: { min: 3_500, max: 7_000 } },
+        ]}
+      />
+
+      {/* Cobra (snake) — career map guide */}
+      <CompanionHost
+        mode="guest"
+        prefsStore={careerPrefs}
+        look="olive"
+        avatarChoices={['cobra']}
+        defaultPerches={false}
+        className="cp-cast-sm cp-cast-career"
+        greeting={speciesGreeting}
+        getMenuItems={careerMenu}
+        onNavigate={navigate}
+        kitItems={[]}
+        menuLabel="Career map guide (snake)"
+        menuOverview="Sssslide along the résumé — pick a stop or hiss for attention."
+        acts={{ click: 'menu+hiss', select: 'hiss', idle: 'none' }}
+        idleMs={0}
+        perches={[
+          { id: 'home', target: '#rail-resume-map', home: true, restMs: { min: 6_000, max: 12_000 } },
+          { id: 'jobs', target: '#rail-resume-jobs', restMs: { min: 3_500, max: 7_000 } },
+        ]}
       />
     </>
   );

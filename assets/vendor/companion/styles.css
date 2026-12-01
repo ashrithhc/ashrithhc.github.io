@@ -1063,6 +1063,214 @@
   --cp-line: #4a4f61;
   --cp-pip: #f4f1ea;
 }
+[data-companion-look='plume'] {
+  --cp-body: #0f8f8a;
+  --cp-belly: #f3ebe0;
+  --cp-wing: #0a6e6a;
+  --cp-wing-far: #075552;
+  --cp-accent: #1a5f9e;
+  --cp-tail: #0f8f8a;
+  --cp-crown: #e8b84a;
+  --cp-beak: #2a2f38;
+  --cp-trim: #e8b84a;
+  --cp-glow: #3aa8d8;
+  --cp-eye: #1a1a1a;
+  --cp-line: #064844;
+}
+[data-companion-look='sapphire'] {
+  --cp-body: #1e5a9c;
+  --cp-belly: #e8f0fa;
+  --cp-wing: #164578;
+  --cp-wing-far: #0f3156;
+  --cp-accent: #0f8f8a;
+  --cp-tail: #1e5a9c;
+  --cp-crown: #c9a227;
+  --cp-beak: #2a2f38;
+  --cp-trim: #c9a227;
+  --cp-glow: #7ec8ff;
+  --cp-eye: #1a1a1a;
+  --cp-line: #0d2f54;
+}
+[data-companion-look='bald'] {
+  --cp-body: #4a3428;
+  --cp-belly: #5c4334;
+  --cp-wing: #3a281e;
+  --cp-wing-far: #2a1c14;
+  --cp-tail: #f5f2ea;
+  --cp-crown: #f5f2ea;
+  --cp-beak: #e8b84a;
+  --cp-beak-low: #c9922a;
+  --cp-trim: #e8b84a;
+  --cp-eye: #6b3a1a;
+  --cp-line: #2a1c14;
+}
+[data-companion-look='copper'] {
+  --cp-body: #8a4a28;
+  --cp-belly: #a86238;
+  --cp-wing: #6e3a1e;
+  --cp-wing-far: #522a14;
+  --cp-tail: #f0e6d4;
+  --cp-crown: #f0e6d4;
+  --cp-beak: #d4a03a;
+  --cp-beak-low: #b07a20;
+  --cp-trim: #d4a03a;
+  --cp-eye: #4a2810;
+  --cp-line: #3a2010;
+}
+[data-companion-look='monarch'] {
+  --cp-body: #2a1c14;
+  --cp-belly: #3d2b1f;
+  --cp-wing: #f58220;
+  --cp-wing-far: #d46a12;
+  --cp-accent: #1a1a1b;
+  --cp-trim: #fdf5e6;
+  --cp-face: #1a1a1b;
+  --cp-eye: #3d2b1f;
+  --cp-line: #1a1a1b;
+}
+[data-companion-look='azure'] {
+  --cp-body: #1a2438;
+  --cp-belly: #2a3858;
+  --cp-wing: #3a7fd4;
+  --cp-wing-far: #2a5fa8;
+  --cp-accent: #142038;
+  --cp-trim: #e8f0fa;
+  --cp-face: #0f1828;
+  --cp-eye: #1a2438;
+  --cp-line: #0f1828;
+}
+[data-companion-look='olive'] {
+  --cp-body: #6b7340;
+  --cp-belly: #d4c9a8;
+  --cp-wing: #545a32;
+  --cp-accent: #3a4020;
+  --cp-trim: #c4a86a;
+  --cp-eye: #e8a33a;
+  --cp-face: #3a2a1a;
+  --cp-line: #3a4020;
+}
+[data-companion-look='sand'] {
+  --cp-body: #c4a86a;
+  --cp-belly: #f0e6d0;
+  --cp-wing: #a88a4a;
+  --cp-accent: #8a6e38;
+  --cp-trim: #6b7340;
+  --cp-eye: #d4882a;
+  --cp-face: #4a3820;
+  --cp-line: #6e5828;
+}
+[data-companion-look='ash'] {
+  --cp-body: #2f5c3a;
+  --cp-belly: #f5f2ea;
+  --cp-wing: #1e3e28;
+  --cp-skin: #e0aa80;
+  --cp-hair: #4a3228;
+  --cp-trim: #c8333f;
+  --cp-accent: #1a1a1a;
+  --cp-face: #2a1c14;
+  --cp-line: #1a2e1e;
+}
+[data-companion-look='field'] {
+  --cp-body: #3a6e8a;
+  --cp-belly: #f5f2ea;
+  --cp-wing: #2a4e68;
+  --cp-skin: #d49870;
+  --cp-hair: #3a2820;
+  --cp-trim: #e8b84a;
+  --cp-accent: #1a1a1a;
+  --cp-face: #2a1c14;
+  --cp-line: #1a3040;
+}
+[data-companion-look='soot'] {
+  --cp-body: #1a1a1e;
+  --cp-belly: #e8dcc8;
+  --cp-wing: #c8333f;
+  --cp-wing-far: #8a1e28;
+  --cp-accent: #c8333f;
+  --cp-trim: #c9cde0;
+  --cp-glow: #ff6b4a;
+  --cp-eye: #c8333f;
+  --cp-face: #0a0a0c;
+  --cp-line: #0a0a0c;
+}
+[data-companion-look='crimson'] {
+  --cp-body: #5a1218;
+  --cp-belly: #f0dcc8;
+  --cp-wing: #e03a3a;
+  --cp-wing-far: #a82828;
+  --cp-accent: #e03a3a;
+  --cp-trim: #e8e4dc;
+  --cp-glow: #ff8a5a;
+  --cp-eye: #e03a3a;
+  --cp-face: #1a0808;
+  --cp-line: #2a080c;
+}
+[data-companion-look='shroud'] {
+  --cp-body: #f5f2ea;
+  --cp-belly: #e8e4dc;
+  --cp-wing: #f5f2ea;
+  --cp-accent: #c8333f;
+  --cp-trim: #8a7a5a;
+  --cp-face: #2a2a2e;
+  --cp-line: #3a3a42;
+  --cp-beak: #f5f2ea;
+}
+[data-companion-look='veil'] {
+  --cp-body: #e8e4f0;
+  --cp-belly: #d8d4e4;
+  --cp-wing: #e8e4f0;
+  --cp-accent: #8a2040;
+  --cp-trim: #6a5a7a;
+  --cp-face: #1a1a22;
+  --cp-line: #3a3a4a;
+  --cp-beak: #e8e4f0;
+}
+[data-companion-look='brief'] {
+  --cp-body: #2a2e3a;
+  --cp-belly: #f5f2ea;
+  --cp-wing: #1e2230;
+  --cp-wing-far: #141820;
+  --cp-crown: #f5f2ea;
+  --cp-beak: #e8b84a;
+  --cp-trim: #c9a227;
+  --cp-face: #1a1a1e;
+  --cp-line: #0e1018;
+  --cp-ring: #f5f2ea;
+}
+[data-companion-look='gavel'] {
+  --cp-body: #1a1e28;
+  --cp-belly: #ece8e0;
+  --cp-wing: #12161e;
+  --cp-wing-far: #0a0c12;
+  --cp-crown: #ece8e0;
+  --cp-beak: #d4a03a;
+  --cp-trim: #b8922a;
+  --cp-face: #12141a;
+  --cp-line: #080a10;
+  --cp-ring: #ece8e0;
+}
+[data-companion-look='tuxedo'] {
+  --cp-body: #2a2e38;
+  --cp-belly: #f5f2ea;
+  --cp-wing: #1e222a;
+  --cp-wing-far: #14181e;
+  --cp-beak: #e8722a;
+  --cp-trim: #e8722a;
+  --cp-cheek: rgba(232, 140, 140, 0.45);
+  --cp-eye: #1a1a1a;
+  --cp-line: #0e1016;
+}
+[data-companion-look='iceberg'] {
+  --cp-body: #4a5a72;
+  --cp-belly: #eef2f8;
+  --cp-wing: #3a4a62;
+  --cp-wing-far: #2a3a52;
+  --cp-beak: #d46828;
+  --cp-trim: #d46828;
+  --cp-cheek: rgba(220, 150, 150, 0.4);
+  --cp-eye: #1a1a1a;
+  --cp-line: #1e2a3a;
+}
 
 .cp-c-skin {
   fill: var(--cp-skin);
@@ -1156,7 +1364,9 @@
 .cp-x-wing,
 .cp-x-tail,
 .cp-x-legs,
-.cp-x-tassel {
+.cp-x-tassel,
+.cp-x-hood,
+.cp-x-tongue {
   transform-box: fill-box;
   transform-origin: 50% 50%;
 }
@@ -1559,6 +1769,12 @@
 .cp-companion.cp-act-point .cp-act {
   animation: cp-act-point 1.2s ease-in-out;
 }
+.cp-companion.cp-act-breatheFire .cp-act {
+  animation: cp-act-breatheFire 1.1s ease-out;
+}
+.cp-companion.cp-act-hiss .cp-act {
+  animation: cp-act-hiss 0.9s ease-in-out;
+}
 
 /* Species flavour. */
 .cp-companion.cp-act-dance [data-companion-species='guru'] .cp-act,
@@ -1601,6 +1817,61 @@
 .cp-companion.cp-act-cheer .cp-x-halo {
   animation: cp-glow-react 0.55s ease-out 2;
 }
+.cp-companion.cp-act-breatheFire .cp-x-head {
+  animation: cp-act-nod 0.55s ease-out;
+}
+.cp-companion.cp-act-breatheFire .cp-x-glow {
+  animation: cp-glow-react 0.55s ease-out 2;
+}
+.cp-companion.cp-act-hiss .cp-x-hood {
+  animation: cp-hood-flare 0.9s ease-in-out;
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cp-companion.cp-act-hiss .cp-x-tongue {
+  animation: cp-tongue-flick 0.9s ease-in-out;
+  transform-box: fill-box;
+  transform-origin: 0% 50%;
+}
+.cp-companion.cp-act-hiss .cp-x-head {
+  animation: cp-lean 0.9s ease-in-out;
+}
+
+/* Portal travel (enter / exit swirls). */
+.cp-companion.cp-portal-enter .cp-bird,
+.cp-companion.cp-portal-exit .cp-bird {
+  animation: cp-portal-swirl 0.38s ease-in;
+}
+.cp-companion.cp-portal-exit .cp-bird {
+  animation-name: cp-portal-swirl-out;
+  animation-duration: 0.32s;
+}
+.cp-companion.cp-portal-enter::after,
+.cp-companion.cp-portal-exit::after {
+  content: '';
+  position: absolute;
+  inset: -12%;
+  border-radius: 50%;
+  pointer-events: none;
+  background: radial-gradient(
+    circle,
+    color-mix(in srgb, var(--cp-host-brand, #1a7a43) 35%, transparent) 0%,
+    transparent 70%
+  );
+  animation: cp-portal-ring 0.38s ease-out;
+}
+.cp-companion.cp-portal-exit::after {
+  animation-duration: 0.32s;
+  animation-direction: reverse;
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-companion.cp-portal-enter .cp-bird,
+  .cp-companion.cp-portal-exit .cp-bird,
+  .cp-companion.cp-portal-enter::after,
+  .cp-companion.cp-portal-exit::after {
+    animation: none !important;
+  }
+}
 
 /* Loops. */
 .cp-companion[data-act='sleep'] .cp-lid {
@@ -1640,6 +1911,7 @@
 .cp-companion.cp-act-think .cp-fx-think,
 .cp-companion[data-act='sleep'] .cp-fx-sleep,
 .cp-companion.cp-act-cheer .cp-fx-cheer,
+.cp-companion.cp-act-breatheFire .cp-fx-fire,
 .cp-companion[data-act='listen'] .cp-fx-listen {
   display: inline;
 }
@@ -1667,6 +1939,11 @@
 }
 .cp-fx-cheer path {
   animation: cp-fx-spark 1.1s ease-out;
+}
+.cp-fx-fire path {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation: cp-fx-fire 1.1s ease-out;
 }
 .cp-fx-listen {
   fill: none;
@@ -1846,6 +2123,98 @@
   25%,
   75% {
     transform: rotate(-12deg) translateX(-4px);
+  }
+}
+@keyframes cp-act-breatheFire {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-8deg) translateX(-3px);
+  }
+  45% {
+    transform: rotate(-4deg) translateX(-1px);
+  }
+}
+@keyframes cp-act-hiss {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: scale(1.04, 0.96) translateY(-2px);
+  }
+  60% {
+    transform: scale(1.02, 0.98);
+  }
+}
+@keyframes cp-hood-flare {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  40% {
+    transform: scaleX(1.18);
+  }
+}
+@keyframes cp-tongue-flick {
+  0%,
+  100% {
+    transform: scaleX(0.2);
+    opacity: 0;
+  }
+  25%,
+  55% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  40% {
+    transform: scaleX(1.05) rotate(-8deg);
+  }
+}
+@keyframes cp-portal-swirl {
+  0% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.15) rotate(180deg);
+    opacity: 0;
+  }
+}
+@keyframes cp-portal-swirl-out {
+  0% {
+    transform: scale(0.15) rotate(-180deg);
+    opacity: 0;
+  }
+  100% {
+    transform: scale(1) rotate(0);
+    opacity: 1;
+  }
+}
+@keyframes cp-portal-ring {
+  0% {
+    transform: scale(0.4);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+@keyframes cp-fx-fire {
+  0% {
+    transform: scaleX(0.2) scaleY(0.6);
+    opacity: 0;
+  }
+  25% {
+    transform: scaleX(1) scaleY(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(1.35) scaleY(0.85) translateX(-8px);
+    opacity: 0;
   }
 }
 @keyframes cp-fx-dot {
