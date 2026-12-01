@@ -138,14 +138,15 @@ function App() {
         look="emerald"
         avatarChoices={['hummingbird']}
         defaultPerches={false}
-        className="cp-cast-sm cp-cast-hero"
+        size={0.82}
+        className="cp-cast-hero"
         greeting={speciesGreeting}
         menuLayout="ring"
         getMenuItems={heroMenu}
         onNavigate={navigate}
         kitItems={[]}
         menuLabel="Hero shortcuts (hummingbird)"
-        acts={{ click: 'menu+react', idle: 'none' }}
+        acts={{ click: 'menu+react', select: 'signature', idle: 'none' }}
         idleMs={0}
         perches={[
           { id: 'home', target: '#rail-hero-cta', home: true, restMs: { min: 4_000, max: 9_000 } },
@@ -153,21 +154,22 @@ function App() {
         ]}
       />
 
-      {/* Butterfly — services section helper */}
+      {/* Butterfly — services section helper (flutter locomotion + bask idle from kit) */}
       <CompanionHost
         mode="guest"
         prefsStore={servicesPrefs}
         look="monarch"
         avatarChoices={['butterfly']}
         defaultPerches={false}
-        className="cp-cast-sm cp-cast-services"
+        size={0.82}
+        className="cp-cast-services"
         greeting={speciesGreeting}
         getMenuItems={servicesMenu}
         onNavigate={navigate}
         kitItems={[]}
         menuLabel="Services helper (butterfly)"
         menuOverview="Flutter over to a service, or ask about a build."
-        acts={{ click: 'menu+react', idle: 'none' }}
+        acts={{ click: 'menu+react', select: 'signature', idle: 'none' }}
         idleMs={0}
         perches={[
           { id: 'home', target: '#rail-services', home: true, restMs: { min: 5_000, max: 11_000 } },
@@ -175,21 +177,22 @@ function App() {
         ]}
       />
 
-      {/* Peacock — work / about showcase */}
+      {/* Peacock — work / about showcase (fan signature; strut on short trips) */}
       <CompanionHost
         mode="guest"
         prefsStore={workPrefs}
         look="plume"
         avatarChoices={['peacock']}
         defaultPerches={false}
-        className="cp-cast-sm cp-cast-work"
+        size={0.82}
+        className="cp-cast-work"
         greeting={speciesGreeting}
         menuLayout="ring"
         getMenuItems={workMenu}
         onNavigate={navigate}
         kitItems={[]}
         menuLabel="Work showcase (peacock)"
-        acts={{ click: 'menu+react', select: 'cheer', idle: 'none' }}
+        acts={{ click: 'menu+signature', select: 'signature', idle: 'none' }}
         idleMs={0}
         perches={[
           { id: 'home', target: '#rail-work', home: true, restMs: { min: 5_000, max: 10_000 } },
@@ -198,21 +201,22 @@ function App() {
         ]}
       />
 
-      {/* Cobra (snake) — career map guide */}
+      {/* Cobra (snake) — career map guide (hiss signature; strike on error cue) */}
       <CompanionHost
         mode="guest"
         prefsStore={careerPrefs}
         look="olive"
         avatarChoices={['cobra']}
         defaultPerches={false}
-        className="cp-cast-sm cp-cast-career"
+        size={0.82}
+        className="cp-cast-career"
         greeting={speciesGreeting}
         getMenuItems={careerMenu}
         onNavigate={navigate}
         kitItems={[]}
         menuLabel="Career map guide (snake)"
         menuOverview="Sssslide along the résumé — pick a stop or hiss for attention."
-        acts={{ click: 'menu+hiss', select: 'hiss', idle: 'none' }}
+        acts={{ click: 'menu+signature', select: 'signature', idle: 'none' }}
         idleMs={0}
         perches={[
           { id: 'home', target: '#rail-resume-map', home: true, restMs: { min: 6_000, max: 12_000 } },
