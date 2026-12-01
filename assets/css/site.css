@@ -73,6 +73,8 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
   opacity:0;
   z-index:1;
 }
+#rail-dragon{right:max(5.5rem,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+#rail-dragon-visit{right:8%;top:1.25rem}
 #rail-hero-cta{right:12%;top:auto;bottom:4.5rem}
 #rail-process{right:8%;top:2.5rem}
 #rail-services{left:4%;top:4.5rem}
@@ -84,11 +86,13 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 #rail-resume-jobs{left:0.5rem;bottom:0.5rem}
 /* Size comes from kit --cp-size (CompanionHost size prop); only layer z-index here. */
 .cp-cast-guide.cp-companion{z-index:40}
+.cp-cast-dragon.cp-companion{z-index:38}
 .cp-cast-hero.cp-companion{z-index:36}
 .cp-cast-services.cp-companion{z-index:33}
 .cp-cast-work.cp-companion{z-index:33}
 .cp-cast-career.cp-companion{z-index:34}
 @media (max-width:640px){
+  #rail-dragon{right:1rem;top:auto;bottom:-0.25rem;transform:none}
   #rail-hero-cta{right:4%;bottom:3rem}
 }
 

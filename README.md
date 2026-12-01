@@ -1,6 +1,6 @@
 # ashrithhc.github.io
 
-Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. A multi-avatar cast from [companion-kit](https://github.com/ashrithhc/companion-kit) shares the page: spider (corner guide), hummingbird (hero), butterfly (services), peacock (work), and cobra/snake (résumé map).
+Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. A multi-avatar cast from [companion-kit](https://github.com/ashrithhc/companion-kit) shares the page: spider (corner guide), dragon (header sentinel), hummingbird (hero), butterfly (services), peacock (work), and cobra/snake (résumé map).
 
 Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Day-to-day copy edits need no build step.
 

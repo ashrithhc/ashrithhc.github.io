@@ -14,6 +14,12 @@ const guidePrefs = createCompanionPrefsStore({
   defaults: { look: 'plum', motion: 'lively', corner: 'br' },
 });
 
+/** Hero header sentinel (dragon). */
+const dragonPrefs = createCompanionPrefsStore({
+  key: 'ashrithhc.github.io.companion.dragon',
+  defaults: { look: 'soot', motion: 'lively', corner: 'br', visible: true },
+});
+
 /** Hero CTA scout (hummingbird). */
 const heroPrefs = createCompanionPrefsStore({
   key: 'ashrithhc.github.io.companion.hero',
@@ -75,6 +81,14 @@ function guideMenu() {
   ];
 }
 
+function dragonMenu() {
+  return [
+    { href: '#contact', label: 'Work with me', section: 'page' },
+    { href: '#services', label: 'What I build', section: 'page' },
+    { href: '#work', label: 'Recent fire', section: 'page' },
+  ];
+}
+
 function heroMenu() {
   return [
     { href: '#contact', label: 'Get in touch', section: 'page' },
@@ -129,6 +143,30 @@ function App() {
         menuLabel="Open page guide (spider)"
         perches={[{ id: 'hero', target: '#top' }]}
         className="cp-cast-guide"
+      />
+
+      {/* Dragon — header / hero sentinel (heavy flight; breatheFire signature) */}
+      <CompanionHost
+        mode="guest"
+        prefsStore={dragonPrefs}
+        look="soot"
+        avatarChoices={['dragon']}
+        defaultPerches={false}
+        size={0.85}
+        className="cp-cast-dragon"
+        greeting={speciesGreeting}
+        menuLayout="ring"
+        menuOverview="Name it. I’ll fetch it… carefully."
+        getMenuItems={dragonMenu}
+        onNavigate={navigate}
+        kitItems={[]}
+        menuLabel="Hero sentinel (dragon)"
+        acts={{ click: 'menu+signature', select: 'signature', idle: 'none' }}
+        idleMs={0}
+        perches={[
+          { id: 'home', target: '#rail-dragon', home: true, restMs: { min: 5_500, max: 11_000 } },
+          { id: 'engage', target: '#rail-dragon-visit', restMs: { min: 3_500, max: 7_000 } },
+        ]}
       />
 
       {/* Hummingbird — hero CTA / process scout */}
