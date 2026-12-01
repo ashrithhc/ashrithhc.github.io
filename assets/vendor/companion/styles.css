@@ -1,0 +1,2066 @@
+/*
+ * Companion kit chrome: look tokens, perches, bird dock, and rig keyframes.
+ * Import via `@ashrithhc/companion-core/styles.css`.
+ *
+ * Host theme hooks (optional overrides):
+ *   --cp-host-edge, --cp-host-input-border, --cp-host-brand,
+ *   --cp-host-warn-bg, --cp-host-warn-fg, --cp-host-canvas
+ *
+ * Art is 100×120 user units, facing left, feet at (52, 88).
+ */
+
+[data-companion-look='leaf'] {
+  --cp-body: #1f8a4c;
+  --cp-wing: #17703d;
+  --cp-wing-far: #0f5530;
+  --cp-belly: #48b170;
+  --cp-accent: #1d6fb8;
+  --cp-tail: #d9a21b;
+  --cp-crown: #f2c14e;
+  --cp-beak: #e4553b;
+  --cp-beak-low: #b13a25;
+  --cp-ring: #f6f1e4;
+  --cp-cheek: transparent;
+  --cp-line: rgba(5, 46, 22, 0.35);
+}
+[data-companion-look='midnight'] {
+  --cp-body: #27385f;
+  --cp-wing: #1c2a4c;
+  --cp-wing-far: #131d37;
+  --cp-belly: #ece3d2;
+  --cp-accent: #c8333f;
+  --cp-tail: #c8333f;
+  --cp-crown: #33487a;
+  --cp-beak: #2f3a58;
+  --cp-beak-low: #1b2238;
+  --cp-ring: #ece3d2;
+  --cp-cheek: #c8333f;
+  --cp-line: rgba(236, 227, 210, 0.22);
+}
+
+/*
+ * Owl looks (Bhavishya) — Night default in host prefs. The Owlet rig reads the
+ * shared tokens (body, wing, wing-far, belly, tail, beak, cheek, line) plus the
+ * owl-only ones below: shade, disc/rim/ray (facial disc), socket/iris/glint2
+ * (eyes), tuft, spot (wing spots), star/drop (breast marks), scallop, toe/talon,
+ * wingbar. Set a mark token to `transparent` to hide that layer.
+ */
+[data-companion-look='night'] {
+  --cp-body: #262d60;
+  --cp-wing: #1a1f47;
+  --cp-wing-far: #10142e;
+  --cp-belly: #36407e;
+  --cp-tail: #12162e;
+  --cp-beak: #d2b07a;
+  --cp-cheek: rgba(232, 163, 58, 0.32);
+  --cp-line: rgba(241, 223, 174, 0.26);
+  --cp-shade: rgba(0, 0, 0, 0.3);
+  --cp-disc: #353e7c;
+  --cp-rim: #e8a33a;
+  --cp-ray: rgba(241, 223, 174, 0.3);
+  --cp-socket: #07091a;
+  --cp-iris: #f4b43c;
+  --cp-glint2: #ffe7b0;
+  --cp-tuft: #2b3268;
+  --cp-spot: #f1dfae;
+  --cp-star: #f1dfae;
+  --cp-drop: transparent;
+  --cp-scallop: rgba(241, 223, 174, 0.38);
+  --cp-toe: #3a4380;
+  --cp-talon: #c9cde0;
+  --cp-wingbar: #2b3268;
+}
+[data-companion-look='lapis'] {
+  --cp-body: #2b44a8;
+  --cp-wing: #1f3286;
+  --cp-wing-far: #172665;
+  --cp-belly: #e9edfb;
+  --cp-tail: #1a2a6b;
+  --cp-beak: #39426e;
+  --cp-cheek: rgba(120, 140, 230, 0.35);
+  --cp-line: rgba(233, 237, 251, 0.3);
+  --cp-shade: rgba(8, 12, 40, 0.26);
+  --cp-disc: #dfe5fb;
+  --cp-rim: #1f3286;
+  --cp-ray: rgba(31, 50, 134, 0.28);
+  --cp-socket: #10184a;
+  --cp-iris: #eab637;
+  --cp-glint2: #fff3c4;
+  --cp-tuft: #1f3286;
+  --cp-spot: #e3b443;
+  --cp-star: transparent;
+  --cp-drop: #d4a431;
+  --cp-scallop: rgba(31, 50, 134, 0.34);
+  --cp-toe: #c7cfee;
+  --cp-talon: #39426e;
+  --cp-wingbar: #3d58c4;
+}
+[data-companion-look='lamp'] {
+  --cp-body: #b5742c;
+  --cp-wing: #93561a;
+  --cp-wing-far: #6c3d10;
+  --cp-belly: #f7e8c8;
+  --cp-tail: #93561a;
+  --cp-beak: #e7d2ad;
+  --cp-cheek: rgba(230, 130, 90, 0.32);
+  --cp-line: rgba(92, 52, 16, 0.3);
+  --cp-shade: rgba(60, 25, 0, 0.22);
+  --cp-disc: #fcf3df;
+  --cp-rim: #9a5a17;
+  --cp-ray: rgba(154, 90, 23, 0.25);
+  --cp-socket: #1c0d03;
+  --cp-iris: #3b1d0a;
+  --cp-glint2: #ffd38a;
+  --cp-tuft: #93561a;
+  --cp-spot: #f7e8c8;
+  --cp-star: transparent;
+  --cp-drop: #7a4515;
+  --cp-scallop: rgba(122, 69, 21, 0.34);
+  --cp-toe: #f7e8c8;
+  --cp-talon: #5c3a1e;
+  --cp-wingbar: #c98b3e;
+}
+
+.cp-svg {
+  overflow: visible;
+  --cp-shadow: drop-shadow(0 5px 5px rgba(15, 23, 42, 0.16));
+}
+.dark .cp-svg,
+:root.dark .cp-svg,
+[data-theme='dark'] .cp-svg {
+  --cp-shadow: drop-shadow(0 0 0.6px rgba(236, 253, 245, 0.55)) drop-shadow(0 6px 8px rgba(0, 0, 0, 0.55));
+}
+.cp-c-body {
+  fill: var(--cp-body);
+}
+.cp-c-wing {
+  fill: var(--cp-wing);
+}
+.cp-c-wing-far {
+  fill: var(--cp-wing-far);
+}
+.cp-c-belly {
+  fill: var(--cp-belly);
+}
+.cp-c-accent {
+  fill: var(--cp-accent);
+}
+.cp-c-tail {
+  fill: var(--cp-tail);
+}
+.cp-c-crown {
+  fill: var(--cp-crown);
+}
+.cp-c-beak {
+  fill: var(--cp-beak);
+}
+.cp-c-beak-low {
+  fill: var(--cp-beak-low);
+}
+.cp-c-ring {
+  fill: var(--cp-ring);
+}
+.cp-c-cheek {
+  fill: var(--cp-cheek);
+}
+.cp-c-ink {
+  fill: #0f172a;
+}
+.cp-c-glint {
+  fill: #ffffff;
+}
+.cp-c-feet {
+  fill: none;
+  stroke: #8a94a6;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.cp-c-line {
+  fill: none;
+  stroke: var(--cp-line);
+  stroke-width: 1.2;
+  stroke-linecap: round;
+}
+
+/* Owlet rig paint (owl looks only). */
+.cp-c-shade {
+  fill: var(--cp-shade, transparent);
+}
+.cp-c-disc {
+  fill: var(--cp-disc);
+  stroke: var(--cp-rim);
+  stroke-width: 1.5;
+}
+.cp-c-ray,
+.cp-c-scallop {
+  fill: none;
+  stroke-width: 0.9;
+  stroke-linecap: round;
+}
+.cp-c-ray {
+  stroke: var(--cp-ray);
+  stroke-width: 0.7;
+}
+.cp-c-scallop {
+  stroke: var(--cp-scallop);
+}
+.cp-c-ridge {
+  fill: none;
+  stroke: var(--cp-rim);
+  stroke-width: 0.9;
+  opacity: 0.55;
+}
+.cp-c-socket {
+  fill: var(--cp-socket);
+}
+.cp-c-iris {
+  fill: var(--cp-iris);
+}
+.cp-c-irshade {
+  fill: #000;
+  opacity: 0.24;
+}
+.cp-c-glint2 {
+  fill: var(--cp-glint2);
+}
+.cp-c-hi {
+  fill: #fff;
+  opacity: 0.38;
+}
+.cp-c-tuft {
+  fill: var(--cp-tuft);
+}
+.cp-c-spot {
+  fill: var(--cp-spot);
+}
+.cp-c-star {
+  fill: var(--cp-star);
+}
+.cp-c-drop {
+  fill: var(--cp-drop);
+  opacity: 0.55;
+}
+.cp-c-toe {
+  fill: var(--cp-toe);
+}
+.cp-c-talon {
+  fill: none;
+  stroke: var(--cp-talon);
+  stroke-width: 1.5;
+  stroke-linecap: round;
+}
+.cp-c-wingbar {
+  fill: var(--cp-wingbar);
+}
+
+/* Perches: home in the bottom corner; top fades in only while the bird uses it. */
+.cp-perch {
+  position: fixed;
+  z-index: 39;
+  width: 58px;
+  height: 7px;
+  border-radius: 4px;
+  background: linear-gradient(
+    var(--cp-host-edge, #e2e8f0),
+    var(--cp-host-input-border, #cbd5e1)
+  );
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.12);
+  pointer-events: none;
+}
+.cp-perch::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  top: 7px;
+  width: 3px;
+  height: 10px;
+  transform: translateX(-50%);
+  border-radius: 0 0 2px 2px;
+  background: var(--cp-host-input-border, #cbd5e1);
+}
+.cp-perch-br {
+  right: calc(1.5rem + env(safe-area-inset-right, 0px));
+}
+.cp-perch-bl {
+  left: calc(1.5rem + env(safe-area-inset-left, 0px));
+}
+.cp-perch-home {
+  bottom: calc(1.4rem + env(safe-area-inset-bottom, 0px));
+}
+.cp-perch-top {
+  top: calc(8rem + env(safe-area-inset-top, 0px));
+  opacity: 0;
+  transform: scaleX(0.6);
+  transition:
+    opacity 0.3s,
+    transform 0.3s;
+}
+.cp-perch-top[data-shown='true'] {
+  opacity: 1;
+  transform: none;
+}
+@media (max-width: 640px) {
+  .cp-perch-home {
+    bottom: calc(4.5rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
+/* The bird: fixed at 0,0 and moved by the engine's transform. */
+.cp-companion {
+  position: fixed;
+  z-index: 40;
+  left: 0;
+  top: 0;
+  width: 64px;
+  height: 77px;
+  padding: 0;
+  border: 0;
+  border-radius: 14px;
+  background: transparent;
+  cursor: pointer;
+  will-change: transform;
+  -webkit-tap-highlight-color: transparent;
+}
+.cp-companion:focus-visible {
+  outline: 2px solid var(--cp-host-brand, #1a7a43);
+  outline-offset: 2px;
+}
+.cp-companion .cp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--cp-shadow);
+}
+.cp-halo {
+  position: absolute;
+  left: 50%;
+  top: 58%;
+  width: 62px;
+  height: 62px;
+  border-radius: 50%;
+  transform: translate(-50%, -50%) scale(0.6);
+  background: radial-gradient(
+    closest-side,
+    color-mix(in srgb, var(--cp-host-brand, #1a7a43) 18%, transparent),
+    transparent
+  );
+  opacity: 0;
+  transition:
+    opacity 0.2s,
+    transform 0.25s;
+  pointer-events: none;
+}
+.cp-companion[data-pose='perched']:hover .cp-halo,
+.cp-companion[aria-expanded='true'][data-pose] .cp-halo {
+  opacity: 1;
+  transform: translate(-50%, -50%) scale(1);
+}
+.cp-badge {
+  position: absolute;
+  right: 4px;
+  top: 8px;
+  display: grid;
+  place-items: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 9px;
+  background: var(--cp-host-warn-bg, #fffbeb);
+  color: var(--cp-host-warn-fg, #92400e);
+  font-size: 11px;
+  font-weight: 700;
+  box-shadow: 0 0 0 2px var(--cp-host-canvas, #f8fafc);
+}
+.cp-companion[data-pose='flying'] .cp-badge {
+  display: none;
+}
+
+/* Menu chrome (host can restyle via .cp-menu*) */
+.cp-menu {
+  box-sizing: border-box;
+  padding: 4px;
+  border-radius: 8px;
+  border: 1px solid var(--cp-host-edge, #e2e8f0);
+  background: var(--cp-host-surface, #ffffff);
+  box-shadow: 0 10px 30px rgba(15, 23, 42, 0.12);
+  font-family: inherit;
+  font-size: 14px;
+  color: var(--cp-host-ink, #0f172a);
+}
+.cp-menu-item {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 8px 12px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--cp-host-muted, #475569);
+  font: inherit;
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+}
+.cp-menu-item:hover,
+.cp-menu-item-active {
+  background: var(--cp-host-canvas, #f8fafc);
+  color: var(--cp-host-ink, #0f172a);
+}
+.cp-menu-badge {
+  display: inline-flex;
+  min-width: 20px;
+  justify-content: center;
+  padding: 0 6px;
+  border-radius: 999px;
+  background: var(--cp-host-warn-bg, #fffbeb);
+  color: var(--cp-host-warn-fg, #92400e);
+  font-size: 12px;
+  font-weight: 600;
+}
+.cp-menu-sep {
+  margin: 4px 0;
+  border-top: 1px solid var(--cp-host-edge, #e2e8f0);
+}
+.cp-menu-overview {
+  margin: 0;
+  padding: 8px 12px 6px;
+  color: var(--cp-host-muted, #475569);
+  font-size: 12.5px;
+  line-height: 1.35;
+}
+.cp-cue {
+  position: fixed;
+  z-index: 41;
+  max-width: 220px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--cp-host-edge, #e2e8f0);
+  background: var(--cp-host-surface, #ffffff);
+  color: var(--cp-host-ink, #0f172a);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.14);
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.35;
+}
+.cp-cue-dismiss {
+  position: absolute;
+  top: 2px;
+  right: 4px;
+  border: 0;
+  background: transparent;
+  color: var(--cp-host-muted, #475569);
+  font: inherit;
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 4px;
+}
+.cp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+.cp-restore {
+  font: inherit;
+  font-size: 14px;
+  color: var(--cp-host-muted, #475569);
+  background: none;
+  border: 0;
+  padding: 0;
+  text-decoration: underline;
+  cursor: pointer;
+}
+.cp-restore:hover {
+  color: var(--cp-host-ink, #0f172a);
+}
+
+/* Settings section (unstyled chrome — hosts wrap in their own card) */
+.cp-settings-title {
+  margin: 0 0 4px;
+  font-size: 14px;
+  font-weight: 600;
+}
+.cp-settings-desc {
+  margin: 0 0 16px;
+  font-size: 14px;
+  color: var(--cp-host-muted, #475569);
+}
+.cp-settings-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.cp-settings-switch {
+  position: relative;
+  width: 44px;
+  height: 24px;
+  border: 0;
+  border-radius: 999px;
+  background: var(--cp-host-input-border, #cbd5e1);
+  cursor: pointer;
+  padding: 0;
+}
+.cp-settings-switch-on {
+  background: var(--cp-host-brand, #1a7a43);
+}
+.cp-settings-knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--cp-host-surface, #ffffff);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.2);
+  transition: left 0.15s;
+}
+.cp-settings-switch-on .cp-settings-knob {
+  left: 22px;
+}
+.cp-settings-fieldset {
+  margin: 20px 0 0;
+  padding: 0;
+  border: 0;
+}
+.cp-settings-fieldset legend {
+  margin-bottom: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--cp-host-muted, #475569);
+}
+.cp-settings-looks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.cp-settings-look {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 8px;
+  border-radius: 8px;
+  border: 1px solid var(--cp-host-edge, #e2e8f0);
+  background: transparent;
+  color: var(--cp-host-muted, #475569);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cp-settings-look-on {
+  border-color: var(--cp-host-brand, #1a7a43);
+  background: var(--cp-host-canvas, #f8fafc);
+  color: var(--cp-host-ink, #0f172a);
+}
+.cp-settings-motions {
+  display: inline-flex;
+  padding: 2px;
+  border-radius: 8px;
+  border: 1px solid var(--cp-host-edge, #e2e8f0);
+  background: var(--cp-host-canvas, #f8fafc);
+}
+.cp-settings-motion {
+  border: 0;
+  border-radius: 6px;
+  padding: 4px 12px;
+  background: transparent;
+  color: var(--cp-host-muted, #475569);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+}
+.cp-settings-motion-on {
+  background: var(--cp-host-surface, #ffffff);
+  color: var(--cp-host-ink, #0f172a);
+  font-weight: 500;
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+}
+.cp-settings-hint {
+  margin: 8px 0 0;
+  font-size: 14px;
+  color: var(--cp-host-subtle, #64748b);
+}
+
+/* Poses */
+.cp-flying {
+  display: none;
+}
+.cp-companion[data-pose='flying'] .cp-flying {
+  display: inline;
+}
+.cp-companion[data-pose='flying'] .cp-perched {
+  display: none;
+}
+
+/* Rig pivots (user units) */
+.cp-bird,
+.cp-torso,
+.cp-head-look,
+.cp-head-anim,
+.cp-lid,
+.cp-tail,
+.cp-wing-near,
+.cp-wing-far {
+  transform-box: view-box;
+}
+.cp-bird {
+  transform-origin: 52px 76px;
+}
+.cp-companion:not([data-pose='flying']) .cp-bird {
+  transition: transform 0.32s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-torso {
+  transform-origin: 52px 86px;
+}
+.cp-head-look,
+.cp-head-anim {
+  transform-origin: 50px 42px;
+}
+.cp-head-look {
+  transform: rotate(var(--cp-look, 0deg));
+  transition: transform 0.35s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-pupil {
+  transform: translate(var(--cp-px, 0px), var(--cp-py, 0px));
+  transition: transform 0.18s ease-out;
+}
+.cp-lid {
+  transform-origin: 42px 21px;
+  transform: scaleY(0);
+}
+[data-companion-species='owl'] .cp-lid {
+  transform-origin: 50px 26.4px;
+}
+.cp-tail {
+  transform-origin: 64px 80px;
+}
+.cp-wing-near,
+.cp-wing-far {
+  transform-origin: 56px 55px;
+}
+.cp-wing-far {
+  transform: translate(5px, -2px);
+}
+
+/* Idle life (perched, motion allowed) */
+.cp-companion:not([data-motion='still'])[data-pose='perched'] .cp-torso {
+  animation: cp-breathe 3.6s ease-in-out infinite;
+}
+.cp-companion.cp-blink .cp-lid {
+  animation: cp-blink 0.17s ease-in-out;
+}
+.cp-companion.cp-tilt .cp-head-anim {
+  animation: cp-tilt 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cp-companion.cp-ruffle[data-pose='perched'] .cp-torso {
+  animation: cp-ruffle 0.55s ease-in-out;
+}
+.cp-companion.cp-flick .cp-tail {
+  animation: cp-flick 0.45s ease-out;
+}
+.cp-companion.cp-crouch .cp-bird {
+  animation: cp-crouch 0.15s ease-in forwards;
+}
+.cp-companion.cp-land .cp-bird {
+  animation: cp-land 0.36s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.cp-companion.cp-hop .cp-bird {
+  animation: cp-hop 0.32s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-companion.cp-look-around .cp-head-anim {
+  animation: cp-look-around 1.7s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cp-companion.cp-wing-fidget[data-pose='perched'] .cp-wing-near {
+  animation: cp-wing-fidget 0.65s ease-in-out;
+}
+.cp-companion.cp-wing-fidget[data-pose='perched'] .cp-wing-far {
+  animation: cp-wing-fidget-far 0.65s ease-in-out;
+}
+.cp-companion.cp-startle .cp-bird {
+  animation: cp-startle 0.4s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-companion.cp-wave .cp-wing-near {
+  animation: cp-wave 0.65s ease-in-out;
+}
+.cp-companion.cp-wave .cp-head-anim {
+  animation: cp-wave-head 0.65s ease-in-out;
+}
+.cp-companion.cp-flap-react[data-pose='perched'] .cp-wing-near {
+  animation: cp-flap-react 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.cp-companion.cp-flap-react[data-pose='perched'] .cp-wing-far {
+  animation: cp-flap-react-far 0.5s cubic-bezier(0.45, 0, 0.55, 1);
+}
+.cp-companion.cp-flap-react[data-pose='perched'] .cp-bird {
+  animation: cp-hop 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+
+/* Flight */
+.cp-companion.cp-flapping .cp-wing-near {
+  animation: cp-flap 0.24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.cp-companion.cp-flapping .cp-wing-far {
+  animation: cp-flap-far 0.24s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+}
+.cp-companion.cp-gliding .cp-wing-near {
+  transform: scaleY(0.38);
+  transition: transform 0.15s;
+}
+.cp-companion.cp-gliding .cp-wing-far {
+  transform: translate(5px, -2px) scaleY(0.3);
+  transition: transform 0.15s;
+}
+.cp-companion.cp-flaring .cp-wing-near {
+  transform: scaleY(1.05) rotate(-12deg);
+  transition: transform 0.12s;
+}
+.cp-companion.cp-flaring .cp-wing-far {
+  transform: translate(5px, -2px) scaleY(0.95) rotate(-12deg);
+  transition: transform 0.12s;
+}
+
+@keyframes cp-breathe {
+  0%,
+  100% {
+    transform: scale(1, 1);
+  }
+  50% {
+    transform: scale(1.012, 1.022);
+  }
+}
+@keyframes cp-blink {
+  0%,
+  100% {
+    transform: scaleY(0);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+@keyframes cp-tilt {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  18%,
+  70% {
+    transform: rotate(-14deg) translateY(-1px);
+  }
+}
+@keyframes cp-ruffle {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  20% {
+    transform: scale(1.07, 0.97);
+  }
+  40% {
+    transform: scale(0.97, 1.03) rotate(1.5deg);
+  }
+  60% {
+    transform: scale(1.04, 0.99) rotate(-1.5deg);
+  }
+}
+@keyframes cp-flick {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(9deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+@keyframes cp-crouch {
+  to {
+    transform: scale(1.06, 0.88);
+  }
+}
+@keyframes cp-land {
+  0% {
+    transform: scale(1.08, 0.86);
+  }
+  100% {
+    transform: scale(1, 1);
+  }
+}
+@keyframes cp-hop {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  40% {
+    transform: translateY(-6px) scale(0.98, 1.03);
+  }
+}
+@keyframes cp-look-around {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  22% {
+    transform: rotate(12deg) translateX(-1px);
+  }
+  55% {
+    transform: rotate(-16deg) translateX(1px);
+  }
+  78% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes cp-wing-fidget {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(0);
+  }
+  30% {
+    transform: scaleY(0.55) rotate(-18deg);
+  }
+  55% {
+    transform: scaleY(0.85) rotate(8deg);
+  }
+  75% {
+    transform: scaleY(0.5) rotate(-10deg);
+  }
+}
+@keyframes cp-wing-fidget-far {
+  0%,
+  100% {
+    transform: translate(5px, -2px) scaleY(0.92);
+  }
+  30% {
+    transform: translate(5px, -2px) scaleY(0.45) rotate(-12deg);
+  }
+  55% {
+    transform: translate(5px, -2px) scaleY(0.75) rotate(6deg);
+  }
+  75% {
+    transform: translate(5px, -2px) scaleY(0.4) rotate(-8deg);
+  }
+}
+@keyframes cp-startle {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  25% {
+    transform: translateY(-10px) scale(0.96, 1.06);
+  }
+  55% {
+    transform: translateY(-4px) scale(1.04, 0.96);
+  }
+}
+@keyframes cp-wave {
+  0%,
+  100% {
+    transform: scaleY(1) rotate(0);
+  }
+  20%,
+  60% {
+    transform: scaleY(0.7) rotate(-28deg);
+  }
+  40%,
+  80% {
+    transform: scaleY(0.85) rotate(12deg);
+  }
+}
+@keyframes cp-wave-head {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  40% {
+    transform: rotate(-10deg);
+  }
+  70% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes cp-flap-react {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0);
+  }
+  35% {
+    transform: scaleY(-0.65) skewX(-8deg);
+  }
+  70% {
+    transform: scaleY(0.4) skewX(4deg);
+  }
+}
+@keyframes cp-flap-react-far {
+  0%,
+  100% {
+    transform: translate(5px, -2px) scaleY(0.92);
+  }
+  35% {
+    transform: translate(5px, -2px) scaleY(-0.5) skewX(-6deg);
+  }
+  70% {
+    transform: translate(5px, -2px) scaleY(0.35);
+  }
+}
+@keyframes cp-flap {
+  0%,
+  100% {
+    transform: scaleY(1) skewX(0);
+  }
+  45% {
+    transform: scaleY(-0.72) skewX(-10deg);
+  }
+}
+@keyframes cp-flap-far {
+  0%,
+  100% {
+    transform: translate(5px, -2px) scaleY(0.92);
+  }
+  45% {
+    transform: translate(5px, -2px) scaleY(-0.55) skewX(-8deg);
+  }
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Species rigs: guru, hat, lantern, plane, hummingbird, raven, spider, dice.
+ * Same 100×120 frame with feet at (52, 88). These rigs read the shared tokens
+ * (body, wing, wing-far, belly, accent, tail, beak, line) plus: skin, hair,
+ * trim, glow, eye, pupil, face (drawn features), pip, silk (spider thread).
+ * ---------------------------------------------------------------------------
+ */
+[data-companion-look='saffron'] {
+  --cp-body: #f08a24;
+  --cp-wing: #d9681a;
+  --cp-accent: #c2540f;
+  --cp-skin: #e0aa80;
+  --cp-hair: #3a2a22;
+  --cp-trim: #d23a2a;
+  --cp-glow: #f2b134;
+  --cp-face: #3a2a22;
+}
+[data-companion-look='dusk'] {
+  --cp-body: #46589c;
+  --cp-wing: #2f3d73;
+  --cp-accent: #93406a;
+  --cp-skin: #c48d68;
+  --cp-hair: #1b1b25;
+  --cp-trim: #f2c14e;
+  --cp-glow: #a9bdff;
+  --cp-face: #1b1b25;
+}
+[data-companion-look='tweed'] {
+  --cp-body: #8a5a34;
+  --cp-belly: #b07a47;
+  --cp-wing: #6e4528;
+  --cp-accent: #4a2f1c;
+  --cp-trim: #c49a5e;
+  --cp-face: #2d1c10;
+}
+[data-companion-look='moss'] {
+  --cp-body: #4f6b3a;
+  --cp-belly: #6f8f50;
+  --cp-wing: #3c5229;
+  --cp-accent: #2a3a1c;
+  --cp-trim: #c9a45a;
+  --cp-face: #18220f;
+}
+[data-companion-look='ember'] {
+  --cp-body: #ef5b2b;
+  --cp-belly: #ffa070;
+  --cp-wing: #3b2a1f;
+  --cp-line: #c23d18;
+  --cp-trim: #f2b134;
+  --cp-glow: #ffc163;
+  --cp-face: #3b1a0c;
+}
+[data-companion-look='jade'] {
+  --cp-body: #2fa37a;
+  --cp-belly: #8fe0bf;
+  --cp-wing: #1d2b26;
+  --cp-line: #1d7a58;
+  --cp-trim: #f2d36b;
+  --cp-glow: #b8ffd9;
+  --cp-face: #0b2a1e;
+}
+[data-companion-look='note'] {
+  --cp-body: #ffffff;
+  --cp-belly: #c9d2e3;
+  --cp-line: #8d97ab;
+  --cp-face: #2b3245;
+}
+[data-companion-look='sticky'] {
+  --cp-body: #ffe66b;
+  --cp-belly: #e3c23a;
+  --cp-line: #b0921c;
+  --cp-face: #4a3b07;
+}
+[data-companion-look='emerald'] {
+  --cp-body: #18a06a;
+  --cp-belly: #e8f5ee;
+  --cp-accent: #d6245a;
+  --cp-tail: #0d6b4a;
+  --cp-wing: #8fdcbb;
+  --cp-beak: #2b2b2b;
+}
+[data-companion-look='amethyst'] {
+  --cp-body: #7a4dd6;
+  --cp-belly: #f1ebff;
+  --cp-accent: #f2a93b;
+  --cp-tail: #4f2d99;
+  --cp-wing: #c9b5f5;
+  --cp-beak: #2b2b2b;
+}
+[data-companion-look='ink'] {
+  --cp-body: #262833;
+  --cp-wing: #3a3e4d;
+  --cp-wing-far: #1c1d24;
+  --cp-tail: #1c1d24;
+  --cp-beak: #4b4f5c;
+  --cp-line: #5d6377;
+  --cp-eye: #e9eef7;
+}
+[data-companion-look='frost'] {
+  --cp-body: #d4dae6;
+  --cp-wing: #b3bccd;
+  --cp-wing-far: #949eb3;
+  --cp-tail: #a3acbf;
+  --cp-beak: #4b4f5c;
+  --cp-line: #7f899e;
+  --cp-eye: #ffffff;
+}
+[data-companion-look='plum'] {
+  --cp-body: #4a3b5e;
+  --cp-belly: #7d6a99;
+  --cp-line: #2b2236;
+  --cp-face: #e9d9ff;
+  --cp-silk: #9aa0b4;
+}
+[data-companion-look='mint'] {
+  --cp-body: #3f8f7a;
+  --cp-belly: #7fc9b4;
+  --cp-line: #24564a;
+  --cp-face: #e3fff6;
+  --cp-silk: #9aa0b4;
+}
+[data-companion-look='ivory'] {
+  --cp-body: #fbf7ee;
+  --cp-line: #c9bfa8;
+  --cp-pip: #d23a3a;
+}
+[data-companion-look='onyx'] {
+  --cp-body: #23252e;
+  --cp-line: #4a4f61;
+  --cp-pip: #f4f1ea;
+}
+
+.cp-c-skin {
+  fill: var(--cp-skin);
+}
+.cp-c-hair {
+  fill: var(--cp-hair);
+}
+.cp-c-trim {
+  fill: var(--cp-trim);
+}
+.cp-c-glow {
+  fill: var(--cp-glow);
+}
+.cp-c-eye {
+  fill: var(--cp-eye, #ffffff);
+}
+.cp-c-pupil {
+  fill: var(--cp-pupil, #0f172a);
+}
+.cp-c-face {
+  fill: var(--cp-face);
+}
+.cp-c-pip {
+  fill: var(--cp-pip);
+}
+.cp-c-thread {
+  fill: var(--cp-silk);
+}
+.cp-c-ground {
+  fill: rgba(15, 23, 42, 0.16);
+}
+/* Stroke paints: width comes from the element's stroke-width attribute. */
+.cp-s-face,
+.cp-s-skin,
+.cp-s-line,
+.cp-s-trim,
+.cp-s-glow,
+.cp-s-beak,
+.cp-s-wing {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-s-face {
+  stroke: var(--cp-face);
+}
+.cp-s-skin {
+  stroke: var(--cp-skin);
+}
+.cp-s-line {
+  stroke: var(--cp-line);
+}
+.cp-s-trim {
+  stroke: var(--cp-trim);
+}
+.cp-s-glow {
+  stroke: var(--cp-glow);
+}
+.cp-s-beak {
+  stroke: var(--cp-beak);
+}
+.cp-s-wing {
+  stroke: var(--cp-wing);
+}
+/* Outline that keeps the element's own fill. */
+.cp-edge {
+  stroke: var(--cp-line);
+  stroke-linejoin: round;
+}
+
+/* Rotation pivots for rigs that tumble (engine rotates .cp-bird). */
+[data-companion-species='hat'] .cp-bird {
+  transform-origin: 52px 56px;
+}
+[data-companion-species='plane'] .cp-bird {
+  transform-origin: 52px 70px;
+}
+[data-companion-species='dice'] .cp-bird {
+  transform-origin: 52px 68px;
+}
+
+/* Rig hooks (each pivots on its own box). */
+.cp-x-art,
+.cp-x-breathe,
+.cp-x-float,
+.cp-x-eyes,
+.cp-x-head,
+.cp-x-glow,
+.cp-x-halo,
+.cp-x-brim,
+.cp-x-wing,
+.cp-x-tail,
+.cp-x-legs,
+.cp-x-tassel {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.cp-x-art {
+  transform-origin: 50% 70%;
+}
+.cp-x-breathe {
+  transform-origin: 50% 100%;
+}
+.cp-x-head {
+  transform-origin: 60% 80%;
+}
+.cp-x-wing {
+  transform-origin: 10% 95%;
+}
+.cp-x-wing.cp-x-root-top {
+  transform-origin: 8% 15%;
+}
+.cp-x-tail {
+  transform-origin: 0% 30%;
+}
+.cp-x-tassel {
+  transform-origin: 50% 0%;
+}
+.cp-x-shadow {
+  transition: opacity 0.3s;
+}
+.cp-companion[data-pose='flying'] .cp-x-shadow {
+  opacity: 0;
+}
+
+/* Spider thread: length (viewBox units) from the engine's --cp-thread. */
+.cp-thread {
+  transform-box: view-box;
+  transform-origin: 52px 58px;
+  transform: scaleY(var(--cp-thread, 0));
+}
+
+/* Dice faces: 5 until the engine sets data-face. */
+.cp-face {
+  display: none;
+}
+.cp-face-5 {
+  display: inline;
+}
+.cp-companion[data-face] .cp-face-5 {
+  display: none;
+}
+.cp-companion[data-face='1'] .cp-face-1,
+.cp-companion[data-face='2'] .cp-face-2,
+.cp-companion[data-face='3'] .cp-face-3,
+.cp-companion[data-face='4'] .cp-face-4,
+.cp-companion[data-face='5'] .cp-face-5,
+.cp-companion[data-face='6'] .cp-face-6 {
+  display: inline;
+}
+
+/* Continuous life (any motion but still). */
+.cp-companion:not([data-motion='still'])[data-pose='perched'] .cp-x-breathe {
+  animation: cp-breathe 3.6s ease-in-out infinite;
+}
+.cp-companion:not([data-motion='still']) .cp-x-float {
+  animation: cp-float 3.2s ease-in-out infinite;
+}
+.cp-companion:not([data-motion='still']) .cp-x-glow {
+  animation: cp-glow 2.8s ease-in-out infinite;
+}
+.cp-companion:not([data-motion='still']) .cp-x-tassel {
+  animation: cp-sway-soft 2.6s ease-in-out infinite;
+}
+
+/* Idle pulses. */
+.cp-companion.cp-blink .cp-x-eyes {
+  animation: cp-eyes-blink 0.2s ease-in-out;
+}
+.cp-companion.cp-glow-pulse .cp-x-glow,
+.cp-companion.cp-glow-pulse .cp-x-halo {
+  animation: cp-glow-pulse 1.6s ease-in-out;
+}
+.cp-companion.cp-sway .cp-x-art {
+  animation: cp-sway 1.8s ease-in-out;
+}
+.cp-companion.cp-lean .cp-x-art {
+  animation: cp-lean 1.5s ease-in-out;
+}
+.cp-companion.cp-wobble .cp-x-art {
+  animation: cp-wobble 0.7s ease-in-out;
+}
+.cp-companion.cp-tilt .cp-x-head {
+  animation: cp-tilt 1.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.cp-companion.cp-brim-twitch .cp-x-brim {
+  animation: cp-brim-twitch 0.5s ease-in-out;
+}
+.cp-companion.cp-wing-fidget[data-pose='perched'] .cp-x-wing {
+  animation: cp-x-wing-fidget 0.7s ease-in-out;
+}
+.cp-companion.cp-flick .cp-x-tail {
+  animation: cp-flick 0.45s ease-out;
+}
+.cp-companion.cp-leg-tap .cp-x-legs {
+  animation: cp-leg-tap 0.64s ease-in-out;
+}
+
+/* Click reactions. */
+.cp-companion.cp-spin .cp-x-art {
+  animation: cp-spin 0.9s cubic-bezier(0.45, 0, 0.3, 1);
+}
+.cp-companion.cp-glow-react .cp-x-glow,
+.cp-companion.cp-glow-react .cp-x-halo {
+  animation: cp-glow-react 0.9s ease-out;
+}
+.cp-companion.cp-glow-react .cp-x-art {
+  animation: cp-hop 0.5s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-companion.cp-brim-react .cp-x-art {
+  animation: cp-lean 0.7s ease-in-out;
+}
+.cp-companion.cp-brim-react .cp-x-brim {
+  animation: cp-brim-flutter 0.12s ease-in-out 6 alternate;
+}
+.cp-companion.cp-bounce .cp-x-art {
+  animation: cp-bounce 0.64s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-companion.cp-reroll .cp-x-art {
+  animation: cp-reroll 0.62s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-companion.cp-unfold .cp-x-wing {
+  animation: cp-unfold 0.7s ease-in-out;
+}
+.cp-companion.cp-flap-react[data-pose='perched'] .cp-x-wing {
+  animation: cp-x-flap 0.25s ease-in-out 2;
+}
+
+/* Trips. */
+.cp-companion.cp-flapping .cp-x-wing {
+  animation: cp-x-flap 0.24s ease-in-out infinite;
+}
+.cp-companion.cp-flapping [data-companion-species='hummingbird'] .cp-x-wing {
+  animation-duration: 0.07s;
+}
+.cp-companion.cp-gliding .cp-x-wing {
+  transform: scaleY(0.5);
+  transition: transform 0.15s;
+}
+.cp-companion[data-phase='whip'] .cp-x-brim,
+.cp-companion[data-phase='tumble'] .cp-x-brim {
+  animation: cp-brim-flutter 0.18s ease-in-out infinite alternate;
+}
+.cp-companion[data-phase='stall'] [data-companion-species='plane'] .cp-x-wing {
+  animation: cp-brim-flutter 0.1s ease-in-out infinite alternate;
+}
+.cp-companion[data-phase='crawl'] .cp-x-legs,
+.cp-companion[data-phase='climb'] .cp-x-legs {
+  animation: cp-scuttle 0.16s linear infinite alternate;
+}
+
+@keyframes cp-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes cp-glow {
+  0%,
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.6;
+    transform: scale(1.05);
+  }
+}
+@keyframes cp-sway-soft {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+@keyframes cp-eyes-blink {
+  0%,
+  100% {
+    transform: scaleY(1);
+  }
+  50% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes cp-glow-pulse {
+  0%,
+  100% {
+    opacity: 0.6;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+}
+@keyframes cp-sway {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-4deg);
+  }
+  70% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes cp-lean {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  25%,
+  65% {
+    transform: rotate(-9deg) translateX(-1px);
+  }
+}
+@keyframes cp-wobble {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  20% {
+    transform: rotate(-6deg);
+  }
+  45% {
+    transform: rotate(4deg);
+  }
+  70% {
+    transform: rotate(-2deg);
+  }
+}
+@keyframes cp-brim-twitch {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: skewX(-8deg) scaleY(0.9);
+  }
+  60% {
+    transform: skewX(6deg);
+  }
+}
+@keyframes cp-brim-flutter {
+  from {
+    transform: skewX(-10deg) scaleY(0.85);
+  }
+  to {
+    transform: skewX(12deg) scaleY(1.12);
+  }
+}
+@keyframes cp-x-wing-fidget {
+  0%,
+  100% {
+    transform: rotate(0);
+  }
+  30% {
+    transform: rotate(-14deg);
+  }
+  60% {
+    transform: rotate(6deg);
+  }
+}
+@keyframes cp-x-flap {
+  0%,
+  100% {
+    transform: rotate(0) scaleY(1);
+  }
+  50% {
+    transform: rotate(-30deg) scaleY(0.7);
+  }
+}
+@keyframes cp-leg-tap {
+  0%,
+  100% {
+    transform: scaleX(1);
+  }
+  25% {
+    transform: scaleX(1.06);
+  }
+  50% {
+    transform: scaleX(0.96);
+  }
+  75% {
+    transform: scaleX(1.04);
+  }
+}
+@keyframes cp-scuttle {
+  from {
+    transform: scaleX(0.94) rotate(-3deg);
+  }
+  to {
+    transform: scaleX(1.05) rotate(3deg);
+  }
+}
+@keyframes cp-spin {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes cp-glow-react {
+  0%,
+  100% {
+    opacity: 0.8;
+    transform: scale(1);
+  }
+  35% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+@keyframes cp-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  30% {
+    transform: translateY(-10px);
+  }
+  55% {
+    transform: translateY(3px) scaleY(0.92);
+  }
+  75% {
+    transform: translateY(-3px);
+  }
+}
+@keyframes cp-reroll {
+  0% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-8px) rotate(-90deg);
+  }
+  70% {
+    transform: translateY(-3px) rotate(-180deg);
+  }
+  100% {
+    transform: rotate(-180deg);
+  }
+}
+@keyframes cp-unfold {
+  0%,
+  100% {
+    transform: none;
+  }
+  40% {
+    transform: scaleY(1.35) rotate(-6deg);
+  }
+}
+
+/*
+ * ---------------------------------------------------------------------------
+ * Acts. One-shots pulse `cp-act-<name>` on the companion and animate `.cp-act`
+ * (inside the rig, so they follow its facing). Loops set `data-act`.
+ * Effects (`.cp-fx-*`) sit outside the rig so they never mirror.
+ * ---------------------------------------------------------------------------
+ */
+.cp-act {
+  transform-box: view-box;
+  transform-origin: 52px 88px;
+  transition: transform 0.4s ease;
+}
+.cp-companion.cp-act-dance .cp-act {
+  animation: cp-act-dance 1.6s ease-in-out;
+}
+.cp-companion.cp-act-flip .cp-act {
+  transform-origin: 52px 60px;
+  animation: cp-act-flip 0.9s cubic-bezier(0.3, 0.7, 0.3, 1);
+}
+.cp-companion.cp-act-nod .cp-act {
+  animation: cp-act-nod 0.7s ease-in-out;
+}
+.cp-companion.cp-act-shake .cp-act {
+  animation: cp-act-shake 0.65s ease-in-out;
+}
+.cp-companion.cp-act-cheer .cp-act {
+  animation: cp-act-cheer 1.1s ease-in-out;
+}
+.cp-companion.cp-act-bow .cp-act {
+  animation: cp-act-bow 1.3s ease-in-out;
+}
+.cp-companion.cp-act-think .cp-act {
+  animation: cp-act-think 1.8s ease-in-out;
+}
+.cp-companion.cp-act-point .cp-act {
+  animation: cp-act-point 1.2s ease-in-out;
+}
+
+/* Species flavour. */
+.cp-companion.cp-act-dance [data-companion-species='guru'] .cp-act,
+.cp-companion.cp-act-dance [data-companion-species='lantern'] .cp-act {
+  animation-name: cp-act-dance-float;
+}
+.cp-companion.cp-act-flip [data-companion-species='guru'] .cp-act,
+.cp-companion.cp-act-flip [data-companion-species='lantern'] .cp-act {
+  animation-name: cp-act-flip-float;
+}
+.cp-companion.cp-act-dance [data-companion-species='dice'] .cp-act {
+  transform-origin: 52px 68px;
+  animation-name: cp-act-wobble;
+}
+.cp-companion.cp-act-flip [data-companion-species='dice'] .cp-act {
+  transform-origin: 52px 68px;
+}
+.cp-companion.cp-act-dance [data-companion-species='spider'] .cp-act {
+  animation-name: cp-act-tap;
+}
+.cp-companion.cp-act-flip [data-companion-species='plane'] .cp-act {
+  transform-origin: 52px 14px;
+  animation-name: cp-act-loop;
+}
+.cp-companion.cp-act-dance .cp-x-wing,
+.cp-companion.cp-act-cheer .cp-x-wing,
+.cp-companion.cp-act-flip .cp-x-wing {
+  animation: cp-x-flap 0.24s ease-in-out infinite;
+}
+.cp-companion.cp-act-point .cp-x-wing {
+  animation: cp-x-wing-fidget 0.6s ease-in-out 2;
+}
+.cp-companion.cp-act-dance .cp-x-brim {
+  animation: cp-brim-flutter 0.16s ease-in-out infinite alternate;
+}
+.cp-companion.cp-act-dance .cp-x-legs {
+  animation: cp-scuttle 0.16s linear infinite alternate;
+}
+.cp-companion.cp-act-cheer .cp-x-glow,
+.cp-companion.cp-act-cheer .cp-x-halo {
+  animation: cp-glow-react 0.55s ease-out 2;
+}
+
+/* Loops. */
+.cp-companion[data-act='sleep'] .cp-lid {
+  transform: scaleY(1);
+}
+.cp-companion[data-act='sleep'] .cp-x-eyes {
+  transform: scaleY(0.12);
+}
+.cp-companion[data-act='sleep'] .cp-act {
+  transform: rotate(3deg) translateY(1px);
+  transition-duration: 0.8s;
+}
+.cp-companion[data-act='sleep'][data-pose='perched'] .cp-torso,
+.cp-companion[data-act='sleep'][data-pose='perched'] .cp-x-breathe {
+  animation-duration: 6s;
+}
+.cp-companion[data-act='listen'] .cp-act {
+  transform: rotate(-6deg);
+}
+
+/* Effects. */
+.cp-fx {
+  pointer-events: none;
+}
+.cp-fx > * {
+  display: none;
+}
+.cp-fx-think circle,
+.cp-fx-sleep text {
+  fill: var(--cp-host-muted, #64748b);
+}
+.cp-fx-sleep text {
+  font: 800 20px system-ui, sans-serif;
+  fill: var(--cp-host-ink, #0f172a);
+  opacity: 0.7;
+}
+.cp-companion.cp-act-think .cp-fx-think,
+.cp-companion[data-act='sleep'] .cp-fx-sleep,
+.cp-companion.cp-act-cheer .cp-fx-cheer,
+.cp-companion[data-act='listen'] .cp-fx-listen {
+  display: inline;
+}
+.cp-fx-think circle,
+.cp-fx-sleep text,
+.cp-fx-cheer path,
+.cp-fx-listen {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+.cp-fx-think circle {
+  animation: cp-fx-dot 0.9s ease-in-out infinite;
+}
+.cp-fx-think circle:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.cp-fx-think circle:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.cp-fx-sleep text {
+  animation: cp-fx-z 2.4s ease-in-out infinite;
+}
+.cp-fx-sleep text:nth-child(2) {
+  animation-delay: 1.2s;
+}
+.cp-fx-cheer path {
+  animation: cp-fx-spark 1.1s ease-out;
+}
+.cp-fx-listen {
+  fill: none;
+  stroke: var(--cp-host-brand, #1a7a43);
+  stroke-width: 2;
+  animation: cp-fx-ring 1.4s ease-in-out infinite;
+}
+
+@keyframes cp-act-dance {
+  0%,
+  25%,
+  50%,
+  75%,
+  100% {
+    transform: none;
+  }
+  12.5%,
+  62.5% {
+    transform: translate(-6px, -10px) rotate(-9deg);
+  }
+  37.5%,
+  87.5% {
+    transform: translate(6px, -10px) rotate(9deg);
+  }
+}
+@keyframes cp-act-dance-float {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-20px) rotate(-12deg);
+  }
+  65% {
+    transform: translateY(-24px) rotate(12deg);
+  }
+}
+@keyframes cp-act-wobble {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: rotate(-14deg);
+  }
+  40% {
+    transform: rotate(14deg);
+  }
+  60% {
+    transform: rotate(-10deg);
+  }
+  80% {
+    transform: rotate(10deg);
+  }
+}
+@keyframes cp-act-tap {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translateY(-4px) scaleX(1.08);
+  }
+}
+@keyframes cp-act-flip {
+  0% {
+    transform: none;
+  }
+  12% {
+    transform: scale(1.06, 0.88);
+  }
+  50% {
+    transform: translateY(-40px) rotate(-180deg);
+  }
+  85% {
+    transform: rotate(-360deg);
+  }
+  92% {
+    transform: scale(1.08, 0.9) rotate(-360deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes cp-act-flip-float {
+  0% {
+    transform: none;
+  }
+  25% {
+    transform: translateY(-30px);
+  }
+  80% {
+    transform: translateY(-34px) rotate(-360deg);
+  }
+  100% {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes cp-act-loop {
+  from {
+    transform: rotate(0);
+  }
+  to {
+    transform: rotate(-360deg);
+  }
+}
+@keyframes cp-act-nod {
+  0%,
+  50%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: rotate(7deg);
+  }
+}
+@keyframes cp-act-shake {
+  0%,
+  100% {
+    transform: none;
+  }
+  20% {
+    transform: translateX(-5px) rotate(-5deg);
+  }
+  40% {
+    transform: translateX(5px) rotate(5deg);
+  }
+  60% {
+    transform: translateX(-4px) rotate(-4deg);
+  }
+  80% {
+    transform: translateX(3px) rotate(3deg);
+  }
+}
+@keyframes cp-act-cheer {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  62% {
+    transform: translateY(-22px) scale(0.96, 1.06);
+  }
+  40%,
+  82% {
+    transform: scale(1.06, 0.92);
+  }
+}
+@keyframes cp-act-bow {
+  0%,
+  100% {
+    transform: none;
+  }
+  35%,
+  70% {
+    transform: rotate(-20deg) translateY(2px);
+  }
+}
+@keyframes cp-act-think {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  85% {
+    transform: rotate(-7deg);
+  }
+}
+@keyframes cp-act-point {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: rotate(-12deg) translateX(-4px);
+  }
+}
+@keyframes cp-fx-dot {
+  0%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  50% {
+    transform: translateY(-3px);
+    opacity: 1;
+  }
+}
+@keyframes cp-fx-z {
+  0% {
+    transform: translate(0, 4px);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translate(6px, -10px);
+    opacity: 0;
+  }
+}
+@keyframes cp-fx-spark {
+  0% {
+    transform: scale(0.3);
+    opacity: 0;
+  }
+  30% {
+    transform: scale(1.1);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(0.6) translateY(-6px);
+    opacity: 0;
+  }
+}
+@keyframes cp-fx-ring {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.6;
+  }
+  50% {
+    transform: scale(1.1);
+    opacity: 0.15;
+  }
+}
+
+/* ---- Menu: sections, rich items, kit footer, ask bar, quick ring ---- */
+.cp-menu-greeting {
+  margin: 0;
+  padding: 8px 12px 4px;
+  color: var(--cp-host-ink, #0f172a);
+  font-size: 13.5px;
+  line-height: 1.35;
+}
+.cp-menu-heading {
+  margin: 0;
+  padding: 8px 12px 2px;
+  color: var(--cp-host-subtle, #64748b);
+  font-size: 11.5px;
+  font-weight: 600;
+}
+.cp-menu-item-main {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  align-items: center;
+  gap: 10px;
+}
+.cp-menu-icon {
+  display: inline-grid;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  place-items: center;
+  border-radius: 6px;
+  background: var(--cp-host-canvas, #f1f5f9);
+  color: var(--cp-host-brand, #1a7a43);
+  font-size: 12px;
+  font-weight: 700;
+}
+.cp-menu-text {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+}
+.cp-menu-hint {
+  color: var(--cp-host-subtle, #64748b);
+  font-size: 12px;
+  line-height: 1.3;
+}
+.cp-menu-shortcut {
+  color: var(--cp-host-subtle, #64748b);
+  font: 12px ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+.cp-menu-check {
+  color: var(--cp-host-brand, #1a7a43);
+  font-weight: 700;
+}
+.cp-menu-item[aria-disabled='true'] {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+.cp-menu-loading {
+  margin: 0;
+  padding: 8px 12px;
+  color: var(--cp-host-subtle, #64748b);
+  font-size: 13px;
+}
+.cp-menu-kit {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 4px;
+}
+.cp-menu-kit .cp-menu-item {
+  width: auto;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--cp-host-canvas, #f8fafc);
+  font-size: 12.5px;
+}
+.cp-menu-ask {
+  display: block;
+  box-sizing: border-box;
+  width: calc(100% - 8px);
+  margin: 4px;
+  padding: 8px 10px;
+  border: 1px solid var(--cp-host-input-border, var(--cp-host-edge, #e2e8f0));
+  border-radius: 8px;
+  background: var(--cp-host-surface, #ffffff);
+  color: var(--cp-host-ink, #0f172a);
+  font: inherit;
+  font-size: 16px;
+}
+.cp-menu-avatars {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+}
+.cp-menu-avatars .cp-menu-item {
+  flex-direction: column;
+  justify-content: center;
+  gap: 2px;
+  padding: 6px 4px;
+  font-size: 12px;
+}
+.cp-menu-avatars .cp-menu-item[aria-checked='true'] {
+  outline: 2px solid var(--cp-host-brand, #1a7a43);
+  outline-offset: -2px;
+}
+.cp-ring {
+  position: fixed;
+  z-index: 40;
+  inset: 0;
+  pointer-events: none;
+}
+.cp-ring-item {
+  position: fixed;
+  display: flex;
+  width: 72px;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--cp-host-ink, #0f172a);
+  font: inherit;
+  font-size: 12px;
+  line-height: 1.2;
+  text-align: center;
+  cursor: pointer;
+  pointer-events: auto;
+  animation: cp-ring-in 0.22s cubic-bezier(0.3, 0.7, 0.3, 1) both;
+}
+.cp-ring-dot {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--cp-host-edge, #e2e8f0);
+  border-radius: 50%;
+  background: var(--cp-host-surface, #ffffff);
+  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.14);
+  color: var(--cp-host-brand, #1a7a43);
+  font-weight: 700;
+}
+.cp-ring-label {
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--cp-host-surface, #ffffff);
+}
+.cp-ring-item:hover .cp-ring-dot,
+.cp-ring-item:focus-visible .cp-ring-dot {
+  border-color: var(--cp-host-brand, #1a7a43);
+}
+.cp-ring-item:focus-visible {
+  outline: none;
+}
+@keyframes cp-ring-in {
+  from {
+    opacity: 0;
+    transform: translate(var(--cp-ring-dx, 0), var(--cp-ring-dy, 0)) scale(0.6);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-ring-item {
+    animation: none;
+  }
+}

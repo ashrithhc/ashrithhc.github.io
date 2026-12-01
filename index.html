@@ -3,16 +3,17 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ashrith Chinivar · AI tools and backend engineering</title>
-  <meta name="description" content="Ashrith Chinivar builds AI-assisted tools, APIs and data pipelines. Formerly at Google and LinkedIn. Available for freelance projects, partnerships and full-time roles.">
+  <title>Ashrith Chinivar · Coding agents and software builds</title>
+  <meta name="description" content="Ashrith Chinivar builds and manages coding agents. Freelance, contract builds, and hourly help. Formerly at Google and LinkedIn.">
   <meta property="og:title" content="Ashrith Chinivar">
-  <meta property="og:description" content="AI tools and the backends that keep them running. Freelance, partnerships and full-time roles.">
+  <meta property="og:description" content="I build and manage coding agents effectively — freelance, contract, or hourly.">
   <meta name="theme-color" content="#0a2540">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230a2540' stroke='%238fd3ff' stroke-width='5'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
+  <link rel="stylesheet" href="assets/vendor/companion/styles.css">
 </head>
 <body>
   <header class="top">
@@ -27,16 +28,17 @@
     <section class="hero" id="top">
       <div class="wrap hero-grid">
         <div class="pitch">
-          <p class="avail"><span class="pulse" aria-hidden="true"></span>Taking on new projects</p>
+          <p class="welcome" id="welcome"></p>
+          <p class="overview" id="overview"></p>
           <h1 id="headline"></h1>
           <p class="intro" id="intro"></p>
           <div class="ctas">
-            <a class="btn" href="#contact" data-topic="freelance">Start a project</a>
+            <a class="btn" href="#contact" data-topic="freelance">Get in touch</a>
             <a class="btn ghost" href="#resume">Skim my résumé</a>
           </div>
           <p class="prev"><span>Previously at</span> <span id="previously"></span></p>
         </div>
-        <ul class="aud" id="audiences" aria-label="Who this page is for"></ul>
+        <ul class="aud" id="engagements" aria-label="Ways we can work together"></ul>
       </div>
       <div class="wrap">
         <h2 class="route-title">How a project runs</h2>
@@ -84,7 +86,7 @@
           <p>Select a station on the map to jump to that role.</p>
         </div>
       </div>
-      <div class="wrap"><div class="fig" id="netfig"><svg id="net" role="img" aria-label="Career drawn as a transit map, with active projects branching off the latest stop"></svg></div></div>
+      <div class="wrap"><div class="fig" id="netfig"><svg id="net" role="img" aria-label="Career drawn as a transit map"></svg></div></div>
       <div class="wrap cv">
         <ol class="jobs" id="jobs"></ol>
         <aside class="cv-side">
@@ -92,7 +94,7 @@
           <dl class="skills" id="skills"></dl>
           <h3>Education</h3>
           <ul class="edu" id="edu"></ul>
-          <a class="btn ghost small" href="#contact" data-topic="hiring">Talk to me about a role</a>
+          <a class="btn ghost small" id="resume-linkedin" href="#" rel="me">Message me on LinkedIn</a>
         </aside>
       </div>
     </section>
@@ -101,7 +103,7 @@
       <div class="wrap contact">
         <div>
           <h2>Let's talk</h2>
-          <p class="warm">Whether you have a tool you'd like built, an idea you want a partner on, or a role you think I'd be good for, I'd love to hear about it. I read every message myself and reply personally.</p>
+          <p class="warm">Freelance help, a fixed-price build, hourly work, or something else entirely — pick a topic and write. I read every message myself and reply personally.</p>
           <ul class="links" id="links"></ul>
         </div>
         <form id="form" class="form" novalidate>
@@ -126,9 +128,11 @@
   </main>
 
   <footer class="foot">
-    <div class="wrap"><p>© <span id="year"></span> Ashrith Chinivar</p><p><a href="#contact" data-topic="freelance">Available for freelance work</a></p></div>
+    <div class="wrap"><p>© <span id="year"></span> Ashrith Chinivar</p><p><a href="#contact" data-topic="freelance">Available for freelance, contract, or hourly work</a></p></div>
   </footer>
 
+  <div id="companion-root"></div>
   <script src="assets/js/app.js"></script>
+  <script src="assets/vendor/companion/companion.bundle.js" defer></script>
 </body>
 </html>
