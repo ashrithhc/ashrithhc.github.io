@@ -55,7 +55,7 @@ Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 | Companion | Job | Driven by |
 |---|---|---|
 | Spider | Page guide (kit corner rails) | Ask-bar menu that follows the section in view; an unmatched question becomes a contact-form draft. One hint bubble per session. |
-| Dragon | Header sentinel | Patrols the header; breathes fire when the hire button is hovered, roars when a message is sent, sleeps after 90 s idle. Hidden under 640 px. |
+| Dragon | Header sentinel | Patrols the header; breathes fire when the hire button is hovered, roars when a message is sent, sleeps after 90 s idle. Hidden under 760 px, where the nav wraps. |
 | Hummingbird | Hero scout | Perches on each process step and darts to the one you hover. |
 | Butterfly | Services | Perches on each service card and flutters to the one you hover. Its menu lists the services. |
 | Peacock | Showcase | Perches on project cards and about; fans over a hovered card. Its menu lists the projects. |
@@ -66,7 +66,7 @@ How it fits together:
 - `app.js` knows nothing about the crew. It renders a `cp-rail cp-rail-card` pad inside each step, service, project and job, then fires DOM events: `site:ready`, `site:station`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
 - The crew mounts after `site:ready`, so card perches exist. Each companion has its own prefs key and controller.
 - **Stage director:** a section helper is `lively` (wanders its perches) only while its section is on screen and `calm` (rests at home) otherwise. Reduced motion keeps everyone still.
-- Section helpers sit under the sticky header (z 25), while the guide and dragon sit above it. The footer legend (`crew` in `site.json`) calls each member up, and one button hides or shows the whole crew.
+- Section helpers sit under the sticky header (z 25); the guide and dragon sit above it but below kit menus. Only crew visibility is persisted; motion is per-page. The footer legend (`crew` in `site.json`) calls each member up, and one button hides or shows the whole crew.
 
 **Rebuild the companion** (when companion-kit or `scripts/companion-mount.jsx` changes):
 
