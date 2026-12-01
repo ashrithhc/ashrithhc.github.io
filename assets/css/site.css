@@ -67,16 +67,16 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 #companion-root{position:static}
 
 /* Companion crew: invisible landing pads. The kit perches on a rail's top edge, centred. */
-.hero,.band,.pitch,.fig,.cv-side,.about,.form,.contact>div,.route li,.services li,.jobs>li{position:relative}
+.top nav,.ctas,.hero,.band,.pitch,.fig,.cv-side,.about,.form,.contact>div,.route li,.services li,.jobs>li{position:relative}
 .cp-rail{position:absolute;width:44px;height:6px;pointer-events:none;opacity:0;z-index:1}
 /* Per-card pads: top edge, right side, clear of titles. */
 .cp-rail-card{top:0;right:14px}
 .route .cp-rail-card{top:10px;right:22%}
 .strip .cp-rail-card{top:6px;right:12%}
 .jobs .cp-rail-card{top:0;right:10px}
-#rail-dragon{right:max(5.5rem,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%)}
+#rail-dragon{right:calc(100% + 28px);top:50%}
 #rail-brand{left:calc(100% + 18px);top:50%}
-#rail-hero-cta{right:12%;bottom:4.5rem}
+#rail-hero-cta{left:350px;bottom:-30px}
 #rail-services{left:4%;top:4.5rem}
 #rail-work{right:10%;top:3.5rem}
 #rail-about{right:8%;bottom:1rem}
@@ -91,8 +91,7 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .cp-companion.cp-cast-hero,.cp-companion.cp-cast-services,.cp-companion.cp-cast-work,
 .cp-companion.cp-cast-career,.cp-companion.cp-cast-desk{z-index:25}
 @media (max-width:640px){
-  #rail-dragon{right:1rem;top:auto;bottom:-0.25rem;transform:none}
-  #rail-hero-cta{right:4%;bottom:3rem}
+  #rail-hero-cta{left:auto;right:-8px}
 }
 
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
