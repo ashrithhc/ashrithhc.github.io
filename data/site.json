@@ -2,14 +2,16 @@
   "name": "Ashrith Chinivar",
   "github": "ashrithhc",
   "hero": {
-    "headline": "I build AI tools and the backends that keep them running.",
-    "intro": "I'm Ashrith Chinivar, a backend and infrastructure engineer. I spent six years at Google and LinkedIn scale and now work as a founding engineer on agentic AI products. I take on freelance builds and partnerships, and I'm open to the right full-time role.",
+    "welcome": "Welcome — I'm Ashrith Chinivar.",
+    "overview": "This page is a short tour: what I can do for you, recent projects, a 30-second résumé, and clear ways to reach me. A small companion in the corner can guide you around.",
+    "headline": "I build and manage coding agents effectively.",
+    "lead": "Here's what I can do for you:",
     "previously": ["Google", "LinkedIn", "Volley Games", "Revic.AI", "Fidelity"]
   },
-  "audiences": [
-    { "title": "Start a project", "what": "AI-assisted tools, APIs, data pipelines and MVPs — from scope to handover.", "cta": "Send an email", "channel": "email", "topic": "freelance", "c": "var(--pink)" },
-    { "title": "Explore a partnership", "what": "Co-build a product, or bring me in as a technical partner.", "cta": "Message on LinkedIn", "channel": "linkedin", "c": "var(--sky)" },
-    { "title": "Share an opportunity", "what": "Backend, APIs and AI systems — from large-scale ads infra to early-stage products.", "cta": "Connect on LinkedIn", "channel": "linkedin", "c": "var(--green)" }
+  "engagements": [
+    { "title": "Freelance", "what": "Solve your software use case — agents, backends, pipelines, or an MVP.", "cta": "Email me", "channel": "email", "topic": "freelance", "c": "var(--pink)" },
+    { "title": "Contract build", "what": "I'll build a tool for you for an agreed price, scoped and handed over.", "cta": "Email a brief", "channel": "email", "topic": "contract", "c": "var(--sky)" },
+    { "title": "Hourly or anything else", "what": "Case by case — hourly help, a quick consult, or contact me for whatever reason.", "cta": "Open contact", "channel": "contact", "topic": "hello", "href": "#contact", "c": "var(--green)" }
   ],
   "services": [
     { "title": "AI-assisted tools and agents", "c": "var(--pink)",
@@ -57,9 +59,9 @@
   },
   "formspreeId": "",
   "topics": [
-    { "id": "freelance", "label": "A project to build", "hint": "What are you building, roughly when do you need it, and is there a budget range?" },
-    { "id": "partnership", "label": "A partnership", "hint": "Tell me about the idea, where it stands, and what kind of partner you're looking for." },
-    { "id": "hiring", "label": "A role", "hint": "Share the role, the team and a link to the job description if you have one." },
+    { "id": "freelance", "label": "Freelance help", "hint": "What software use case should we solve, roughly when do you need it, and any constraints I should know?" },
+    { "id": "contract", "label": "A fixed-price build", "hint": "What tool do you want built, what's in scope, and what budget or deadline are you working with?" },
+    { "id": "hourly", "label": "Hourly work", "hint": "What do you need help with, and roughly how many hours or how open-ended is it?" },
     { "id": "hello", "label": "Something else", "hint": "Questions, ideas, or just saying hello." }
   ],
   "career": [

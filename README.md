@@ -1,17 +1,20 @@
 # ashrithhc.github.io
 
-Personal portfolio: a one-page site on GitHub Pages. Sections: hero pitch, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact.
+Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. A corner companion (from [companion-kit](https://github.com/ashrithhc/companion-kit)) guides visitors around the page.
 
-Plain HTML, CSS and JavaScript. No build step and no framework.
+Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Day-to-day copy edits need no build step.
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
 | `index.html` | Page shell and section markup |
-| `assets/css/site.css` | All styles |
+| `assets/css/site.css` | Site styles (+ companion host theme tokens) |
 | `assets/js/app.js` | Renders every section from the JSON, plus the map and the contact form |
-| `data/site.json` | All page copy: hero, audiences, services, process, about, interests, contact topics, career, skills, education, links, Formspree id |
+| `assets/vendor/companion/` | Vendored companion CSS + IIFE bundle |
+| `scripts/companion-mount.jsx` | Source entry for the companion bundle |
+| `scripts/rebuild-companion.sh` | Rebuilds the vendor bundle from `~/workspace/companion-kit` |
+| `data/site.json` | Page copy: hero, engagements, services, process, about, interests, topics, career, skills, education, links, Formspree id |
 | `data/projects.json` | `now`: projects shown in Recent work |
 
 ## Preview locally
@@ -36,8 +39,8 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
 - Change the status to anything else (`Paused`, `Shipped`…) to hide a project without deleting it.
 
 **Change the copy.** Every sentence on the page lives in `data/site.json`:
-- `hero`: the headline, the intro paragraph and the "Previously at" list.
-- `audiences`: intent-based CTAs beside the hero. `channel` is `email` (mailto), `linkedin`, or omit and use `href`. Optional `topic` pre-fills a mailto subject or the contact form.
+- `hero`: `welcome`, `overview`, `headline`, `lead`, and the "Previously at" list.
+- `engagements`: ways to work together. `channel` is `email` (mailto), `linkedin`, `contact` (in-page), or omit and use `href`. Optional `topic` pre-fills a mailto subject or the contact form.
 - `services` and `process`: the "What I can build for you" cards and the four steps of "How a project runs".
 - `about` (one string per paragraph) and `interests`.
 - `topics`: the "What's on your mind?" options, and the message placeholder shown for each.
@@ -45,6 +48,13 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
 Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 
 **Change a career stop.** Edit `data/site.json` → `career`. Stations are drawn in array order, and the résumé list shows them newest first. The map shows career stops only (no project branch).
+
+**Rebuild the companion** (when companion-kit changes):
+
+```bash
+./scripts/rebuild-companion.sh
+# or: COMPANION_KIT=/path/to/companion-kit ./scripts/rebuild-companion.sh
+```
 
 **Contact settings** (`data/site.json` → `links` / `formspreeId`):
 - `formspreeId`: create a free form at formspree.io and paste the id (the part after `/f/`). While it's empty, the form opens the visitor's email app instead.

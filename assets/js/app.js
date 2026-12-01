@@ -9,7 +9,7 @@
   const ghUrl = (repo) => 'https://github.com/' + S.site.github + '/' + repo;
   const email = () => S.site.links.emailReversed.split('').reverse().join('');
 
-  function audienceHref(a) {
+  function engagementHref(a) {
     if (a.channel === 'email') {
       const topic = a.topic && S.site.topics.find((t) => t.id === a.topic);
       const q = topic ? `?subject=${encodeURIComponent(topic.label)}` : '';
@@ -22,15 +22,20 @@
   /* ---------- hero, services, about ---------- */
   function renderIntro() {
     const s = S.site;
+    const welcome = $('welcome'), overview = $('overview');
+    if (welcome) welcome.textContent = s.hero.welcome || '';
+    if (overview) overview.textContent = s.hero.overview || '';
     $('headline').textContent = s.hero.headline;
-    $('intro').textContent = s.hero.intro;
+    $('intro').textContent = s.hero.lead || s.hero.intro || '';
     $('previously').innerHTML = s.hero.previously.map((p) => `<b>${esc(p)}</b>`).join(' · ');
-    $('audiences').innerHTML = s.audiences.map((a) => {
-      const href = audienceHref(a);
+    const list = s.engagements || s.audiences || [];
+    $('engagements').innerHTML = list.map((a) => {
+      const href = engagementHref(a);
       const ext = a.channel === 'linkedin' ? ' rel="me" target="_blank"' : '';
+      const topicAttr = a.topic && a.channel !== 'email' ? ` data-topic="${esc(a.topic)}"` : '';
       return `<li style="--c:${esc(a.c)}">
       <h2>${esc(a.title)}</h2><p>${esc(a.what)}</p>
-      <a href="${esc(href)}"${ext}${a.topic && a.channel !== 'email' ? ` data-topic="${esc(a.topic)}"` : ''}>${esc(a.cta)} →</a></li>`;
+      <a href="${esc(href)}"${ext}${topicAttr}>${esc(a.cta)} →</a></li>`;
     }).join('');
     $('process').innerHTML = s.process.map((p) => `<li><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
     $('service-list').innerHTML = s.services.map((v) => `<li style="--c:${esc(v.c)}">
@@ -196,6 +201,7 @@
     try {
       const [site, proj] = await Promise.all([getJSON('data/site.json'), getJSON('data/projects.json')]);
       S.site = site; S.active = proj.now.filter((p) => p.status === 'Active');
+      window.__SITE_EMAIL_REVERSED__ = site.links.emailReversed;
     } catch (e) {
       $('intro').textContent = 'This page could not load its data. If you opened it as a file, serve the folder over HTTP instead.';
       return;
