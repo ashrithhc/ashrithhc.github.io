@@ -1,14 +1,14 @@
 /* Portfolio app: renders data/*.json into index.html.
    No build step. Serve the folder over HTTP (GitHub Pages, or `python3 -m http.server`). */
 {
-  const S = { site: null, active: [], sel: 'c:nyaya' };
+  const S = { site: null, active: [] };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const getJSON = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
   const fmtMonth = (ym) => new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   const ghUrl = (repo) => 'https://github.com/' + S.site.github + '/' + repo;
   const email = () => S.site.links.emailReversed.split('').reverse().join('');
-  /* Page → companion crew. The crew bundle listens on document; nothing here depends on it. */
+  /* Page → companion. The companion bundle listens on document; nothing here depends on it. */
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const tell = (name, detail) => document.dispatchEvent(new CustomEvent('site:' + name, { detail }));
 
@@ -40,9 +40,9 @@
       <h2>${esc(a.title)}</h2><p>${esc(a.what)}</p>
       <a href="${esc(href)}"${ext}${topicAttr}>${esc(a.cta)} →</a></li>`;
     }).join('');
-    $('process').innerHTML = s.process.map((p, i) => `<li><span class="cp-rail cp-rail-card" id="rail-step-${i}" aria-hidden="true"></span><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
+    $('process').innerHTML = s.process.map((p) => `<li><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
     $('service-list').innerHTML = s.services.map((v, i) => `<li style="--c:${esc(v.c)}" data-svc="${i}">
-      <span class="cp-rail cp-rail-card" id="rail-svc-${i}" aria-hidden="true"></span><h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
+      <h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
     $('about-text').innerHTML = s.about.map((p) => `<p>${esc(p)}</p>`).join('');
     $('interests').innerHTML = s.interests.map((i) => `<li>${esc(i)}</li>`).join('');
   }
@@ -52,7 +52,6 @@
     const now = S.active;
     $('now-count').textContent = `${now.length} projects. Select one to open its README on GitHub.`;
     $('now').innerHTML = now.map((p) => `<li class="card" id="proj-${esc(p.id)}">
-      <span class="cp-rail cp-rail-card" id="rail-proj-${esc(p.id)}" aria-hidden="true"></span>
       <a class="card-link" href="${esc(ghUrl(p.repo))}" target="_blank" rel="noopener noreferrer">
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb)}</p>
@@ -60,83 +59,6 @@
           <span>GitHub README</span></div>
       </a>
     </li>`).join('');
-  }
-
-  /* ---------- résumé ---------- */
-  function renderResume() {
-    const s = S.site;
-    $('jobs').innerHTML = s.career.slice().reverse().map((c) => `<li id="job-${esc(c.id)}">
-      <span class="cp-rail cp-rail-card" id="rail-job-${esc(c.id)}" aria-hidden="true"></span>
-      <span class="when">${esc(c.when)}</span>
-      <div><h3>${esc(c.org)}</h3><p class="role">${esc(c.role)} · ${esc(c.place)}</p>
-      <ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></li>`).join('');
-    $('skills').innerHTML = s.skills.map((k) => `<div><dt>${esc(k.group)}</dt><dd>${esc(k.items)}</dd></div>`).join('');
-    $('edu').innerHTML = s.education.map((e) => `<li>${esc(e.what)}<small>${esc(e.where)}, ${esc(e.when)}</small></li>`).join('');
-  }
-
-  /* ---------- transit map (career only) ---------- */
-  function layout(W, H) {
-    const car = S.site.career;
-    const st = [], lines = [];
-    const last = car.length - 1;
-    if (W >= 700) {
-      const mx = 36, ux = (W - 2 * mx) / last, y0 = 104;
-      const cx = (i) => mx + i * ux, x0 = cx(0), xn = cx(last);
-      lines.push({ c: 'var(--sky)', pts: [[x0, y0], [xn, y0]] });
-      car.forEach((c, i) => st.push({ k: 'c:' + c.id, x: cx(i), y: y0, c: 'var(--sky)', label: c.short, sub: c.when, lab: i === last ? 'aboveSub' : 'below', big: i === last }));
-    } else {
-      const cx = 30, top = 26, uy = (H - 2 * top) / last;
-      const y = (i) => top + i * uy;
-      lines.push({ c: 'var(--sky)', pts: [[cx, y(0)], [cx, y(last)]] });
-      car.forEach((c, i) => st.push({ k: 'c:' + c.id, x: cx, y: y(i), c: 'var(--sky)', label: c.short, sub: c.when, lab: 'right', big: i === last }));
-    }
-    return { st, lines };
-  }
-
-  function label(s) {
-    const n = (x, y, t, extra = '') => `<text class="n" x="${x}" y="${y}" fill="var(--soft)" font-size="15" font-weight="600" ${extra}>${esc(t)}</text>`;
-    const sub = (x, y, t, extra = '') => t ? `<text x="${x}" y="${y}" fill="var(--dim)" font-size="13" ${extra}>${esc(t)}</text>` : '';
-    const mid = 'text-anchor="middle"';
-    switch (s.lab) {
-      case 'below': return n(s.x, s.y + 32, s.label, mid) + sub(s.x, s.y + 50, s.sub, mid);
-      case 'aboveSub': return n(s.x, s.y - 40, s.label, mid) + sub(s.x, s.y - 22, s.sub, mid);
-      case 'above': return n(s.x, s.y - 20, s.label, mid);
-      case 'right': return n(s.x + 24, s.y + 1, s.label) + sub(s.x + 24, s.y + 18, s.sub);
-      default: return '';
-    }
-  }
-
-  function drawMap() {
-    const svg = $('net'), W = svg.clientWidth, H = svg.clientHeight;
-    if (!W || !H || !S.site) return;
-    const { st, lines } = layout(W, H);
-    const path = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-    svg.innerHTML =
-      lines.map((l) => `<path d="${path(l.pts)}" stroke="${l.c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('') +
-      st.map((s) => `<g class="stn${s.k === S.sel ? ' on' : ''}" data-k="${esc(s.k)}" tabindex="0" role="button" aria-label="${esc(s.label + (s.sub ? ', ' + s.sub : ''))}">` +
-        `<title>${esc(s.label)}</title><circle cx="${s.x}" cy="${s.y}" r="${s.big ? 10 : 8}" fill="${s.big ? 'var(--white)' : 'var(--navy)'}" stroke="${s.c}" stroke-width="4"/>${label(s)}</g>`).join('');
-  }
-
-  function select(k, jump) {
-    S.sel = k;
-    document.querySelectorAll('#net .stn').forEach((g) => g.classList.toggle('on', g.dataset.k === k));
-    document.querySelectorAll('.jobs>li.on').forEach((el) => el.classList.remove('on'));
-    const el = $('job-' + k.slice(2));
-    if (!el) return;
-    el.classList.add('on');
-    if (jump) {
-      el.scrollIntoView({ block: 'nearest', behavior: smooth() });
-      tell('station', { id: k.slice(2) });
-    }
-  }
-
-  function wireMap() {
-    const svg = $('net');
-    const pick = (e) => { const g = e.target.closest('.stn'); if (g) select(g.dataset.k, true); };
-    svg.addEventListener('click', pick);
-    svg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
-    const ro = new ResizeObserver(drawMap);
-    ro.observe(svg);
   }
 
   /* ---------- contact ---------- */
@@ -149,8 +71,6 @@
 
   function renderContact() {
     const L = S.site.links, items = [];
-    const resumeLi = $('resume-linkedin');
-    if (resumeLi) resumeLi.href = L.linkedin;
     items.push(`<li style="--c:var(--pink)"><button type="button" id="reveal">Email me directly<small>Select to show the address</small></button></li>`);
     items.push(`<li><a href="${esc(L.linkedin)}" rel="me">Connect on LinkedIn<small>${esc(L.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</small></a></li>`);
     const d = L.discord || {};
@@ -218,15 +138,6 @@
     });
   }
 
-  /* ---------- the page crew (companion legend) ---------- */
-  function renderCrew() {
-    const crew = S.site.crew || [];
-    const el = $('crew');
-    if (!el || !crew.length) return;
-    el.innerHTML = crew.map((c) => `<li><button type="button" data-crew="${esc(c.id)}">
-      <b>${esc(c.name)}</b><span>${esc(c.job)}</span></button></li>`).join('');
-  }
-
   async function boot() {
     $('year').textContent = new Date().getFullYear();
     try {
@@ -238,9 +149,8 @@
       $('intro').textContent = 'This page could not load its data. If you opened it as a file, serve the folder over HTTP instead.';
       return;
     }
-    renderIntro(); renderWork(); renderResume(); wireMap(); renderContact(); renderCrew();
-    select(S.sel, false);
-    /* Perches live inside rendered cards, so the crew mounts only after this. */
+    renderIntro(); renderWork(); renderContact();
+    /* Desk rail is in the static form markup; companion mounts after the page data is ready. */
     document.documentElement.dataset.siteReady = '1';
     tell('ready');
     const id = location.hash.slice(1), el = id && document.getElementById(id);

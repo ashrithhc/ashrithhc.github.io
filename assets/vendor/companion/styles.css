@@ -1201,13 +1201,56 @@
   --cp-wing: #2a4e68;
   --cp-skin: #d49870;
   --cp-hair: #3a2820;
-  --cp-trim: #e8b84a;
+  --cp-trim: #c45a2a;
   --cp-accent: #1a1a1a;
   --cp-face: #2a1c14;
   --cp-line: #1a3040;
   --cp-eye: #ffffff;
   --cp-pupil: #2a1c14;
   --cp-cheek: rgba(230, 120, 110, 0.4);
+}
+[data-companion-look='bob'] {
+  --cp-body: #2a3a5a;
+  --cp-belly: #f5f2ea;
+  --cp-wing: #1e2a42;
+  --cp-skin: #e0aa80;
+  --cp-hair: #2a221c;
+  --cp-trim: #c8333f;
+  --cp-accent: #1a1a1a;
+  --cp-face: #2a1c14;
+  --cp-line: #1a2438;
+  --cp-eye: #ffffff;
+  --cp-pupil: #2a1c14;
+  --cp-cheek: rgba(230, 120, 110, 0.35);
+}
+[data-companion-look='carl'] {
+  --cp-body: #6b4a28;
+  --cp-belly: #e8dcc0;
+  --cp-wing: #4a3218;
+  --cp-skin: #e0aa80;
+  --cp-hair: #5a3a18;
+  --cp-trim: #2f7a4a;
+  --cp-accent: #c8333f;
+  --cp-face: #2a1c14;
+  --cp-line: #3a2810;
+  --cp-eye: #ffffff;
+  --cp-pupil: #2a1c14;
+  --cp-cheek: rgba(230, 120, 110, 0.4);
+}
+[data-companion-look='max'] {
+  --cp-body: #3a5a78;
+  --cp-belly: #f5f2ea;
+  --cp-wing: #2a4460;
+  --cp-skin: #d8a078;
+  --cp-hair: #1e1e28;
+  --cp-trim: #c9a227;
+  --cp-accent: #1a1a1a;
+  --cp-face: #2a1c14;
+  --cp-line: #1a3048;
+  --cp-eye: #ffffff;
+  --cp-pupil: #2a1c14;
+  --cp-cheek: rgba(230, 120, 110, 0.3);
+  --cp-laptop: #9aa3b2;
 }
 [data-companion-look='soot'] {
   --cp-body: #1a1a1e;
@@ -2650,6 +2693,37 @@
   transform-origin: 90% 5%;
 }
 
+/* Bob looks: attire / hair / accessories swap by look id. Ash keeps the
+   blazer + short hair defaults; other looks hide those and show their own. */
+.cp-x-attire-field,
+.cp-x-attire-hippie,
+.cp-x-attire-polo,
+.cp-x-hair-field,
+.cp-x-hair-neat,
+.cp-x-hair-long,
+.cp-x-beard,
+[data-companion-species='bob'] .cp-x-specs {
+  display: none;
+}
+[data-companion-look='field'] .cp-x-attire-blazer,
+[data-companion-look='carl'] .cp-x-attire-blazer,
+[data-companion-look='max'] .cp-x-attire-blazer,
+[data-companion-look='field'] .cp-x-hair-short,
+[data-companion-look='carl'] .cp-x-hair-short,
+[data-companion-look='max'] .cp-x-hair-short {
+  display: none;
+}
+[data-companion-look='field'] .cp-x-attire-field,
+[data-companion-look='field'] .cp-x-hair-field,
+[data-companion-look='carl'] .cp-x-attire-hippie,
+[data-companion-look='carl'] .cp-x-hair-long,
+[data-companion-look='max'] .cp-x-attire-polo,
+[data-companion-look='max'] .cp-x-hair-neat,
+[data-companion-look='bob'] .cp-x-beard,
+[data-companion-look='bob'] .cp-x-specs {
+  display: inline;
+}
+
 /* Trait poses: the trip sets data-trait-pose (penguin belly slide). */
 .cp-companion[data-trait-pose='slide'] .cp-pose-slide {
   display: inline;
@@ -2742,6 +2816,16 @@
 /* Dragon: heavy wingbeats, nostril smoke, chest embers while busy. */
 .cp-companion[data-trip='heavy'].cp-flapping .cp-x-wing {
   animation-duration: 0.5s;
+}
+/* Glide phase: big slow flaps + snout fire layered on the glide pose (not a
+   static scaleY hold). Reduced-motion / still snaps trips, so this never runs. */
+.cp-companion[data-companion-species='dragon'].cp-gliding .cp-x-wing {
+  transform: none;
+  animation: cp-dragon-glide-flap 0.95s ease-in-out infinite;
+}
+.cp-companion[data-companion-species='dragon'].cp-gliding .cp-x-fire {
+  display: inline;
+  animation: cp-fx-fire 1.35s ease-out infinite;
 }
 .cp-companion.cp-smoke .cp-x-smoke {
   opacity: 1;
@@ -3223,11 +3307,1042 @@
   }
 }
 
+@keyframes cp-dragon-glide-flap {
+  0%,
+  100% {
+    transform: rotate(0) scaleY(0.92);
+  }
+  40% {
+    transform: rotate(-38deg) scaleY(0.55);
+  }
+  70% {
+    transform: rotate(-12deg) scaleY(0.78);
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .cp-x-type,
   .cp-x-tail,
   .cp-x-glow,
   .cp-x-art {
+    animation: none !important;
+  }
+  .cp-companion[data-companion-species='dragon'].cp-gliding .cp-x-wing {
+    animation: none !important;
+    transform: scaleY(0.5);
+  }
+  .cp-companion[data-companion-species='dragon'].cp-gliding .cp-x-fire {
+    display: none !important;
+    animation: none !important;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/* Wizard, bat and elephant: looks, rest forms, follower, page touch.  */
+/* ------------------------------------------------------------------ */
+
+[data-companion-look='grey'] {
+  --cp-body: #8f939b;
+  --cp-wing: #7d818a;
+  --cp-accent: #868a93;
+  --cp-trim: #5d5048;
+  --cp-skin: #efcfb3;
+  --cp-hair: #e3e3e6;
+  --cp-glow: #fff3c0;
+  --cp-smoke: #c6c9cf;
+  --cp-wood: #6b4a2b;
+  --cp-face: #2a2730;
+  --cp-line: #4a4d55;
+  --cp-paper: #fbf4e2;
+}
+[data-companion-look='headmaster'] {
+  --cp-body: #4a2f74;
+  --cp-wing: #3d2563;
+  --cp-accent: #4f3279;
+  --cp-trim: #e0b94a;
+  --cp-skin: #efcfb3;
+  --cp-hair: #eef0f4;
+  --cp-glow: #fff3b0;
+  --cp-smoke: #d6c8ee;
+  --cp-wood: #3b2a20;
+  --cp-face: #2a2730;
+  --cp-line: #2a1c40;
+  --cp-paper: #fbf4e2;
+}
+[data-companion-look='cave'] {
+  --cp-body: #54496a;
+  --cp-wing: #3a3248;
+  --cp-belly: #6d6189;
+  --cp-accent: #d98aa0;
+  --cp-eye: #ffd54a;
+  --cp-pupil: #2a2730;
+  --cp-face: #2a2730;
+  --cp-line: #2a2340;
+  --cp-skin: #efcfb3;
+  --cp-cape: #1f1b2b;
+  --cp-suit: #6f7180;
+  --cp-suit-dark: #3c3a46;
+  --cp-suit-light: #7d8090;
+  --cp-trim: #d7b34a;
+  --cp-trim-dark: #a88828;
+}
+[data-companion-look='fruit'] {
+  --cp-body: #7a4b2e;
+  --cp-wing: #4a2c1c;
+  --cp-belly: #c98a4a;
+  --cp-accent: #f0a87a;
+  --cp-eye: #ffcf5a;
+  --cp-pupil: #2a1a10;
+  --cp-face: #2a1a10;
+  --cp-line: #2c1a12;
+  --cp-skin: #e0aa80;
+  --cp-cape: #2c1a12;
+  --cp-suit: #8a7360;
+  --cp-suit-dark: #4a3a2c;
+  --cp-suit-light: #9e8670;
+  --cp-trim: #e0a63a;
+  --cp-trim-dark: #b07a20;
+}
+[data-companion-look='dusty'] {
+  --cp-body: #9aa6b7;
+  --cp-wing: #8592a3;
+  --cp-ear: #b3bdcb;
+  --cp-face: #2a2730;
+  --cp-eye: #ffffff;
+  --cp-line: #6c7788;
+  --cp-cheek: rgba(240, 140, 140, 0.45);
+}
+[data-companion-look='rosy'] {
+  --cp-body: #d9a3a8;
+  --cp-wing: #c48c92;
+  --cp-ear: #ecbcc0;
+  --cp-face: #3a2228;
+  --cp-eye: #ffffff;
+  --cp-line: #8a5a60;
+  --cp-cheek: rgba(230, 100, 120, 0.5);
+}
+[data-companion-look='festival'] {
+  --cp-body: #8f9aac;
+  --cp-wing: #7b8698;
+  --cp-ear: #a8b2c2;
+  --cp-accent: #b8283a;
+  --cp-trim: #e6b93a;
+  --cp-paint: #f4efe3;
+  --cp-face: #2a2730;
+  --cp-eye: #ffffff;
+  --cp-line: #5c6678;
+  --cp-cheek: rgba(240, 140, 140, 0.45);
+}
+
+.cp-c-paper {
+  fill: var(--cp-paper, #fffdf6);
+}
+.cp-c-cape {
+  fill: var(--cp-cape, #1f1b2b);
+}
+.cp-c-suit {
+  fill: var(--cp-suit, #6f7180);
+}
+.cp-c-suit-dark {
+  fill: var(--cp-suit-dark, #3c3a46);
+}
+.cp-c-suit-light {
+  fill: var(--cp-suit-light, #7d8090);
+}
+.cp-c-trim-dark {
+  fill: var(--cp-trim-dark, #a88828);
+}
+.cp-c-eyeslit {
+  fill: var(--cp-eyeslit, #f4f4f8);
+}
+.cp-c-fang {
+  fill: #ffffff;
+}
+.cp-c-water {
+  fill: var(--cp-water, #7cc2f0);
+}
+.cp-c-dust {
+  fill: var(--cp-dust, #cbbfa8);
+}
+.cp-c-nail {
+  fill: var(--cp-nail, #e8e1d4);
+}
+.cp-c-ear {
+  fill: var(--cp-ear, var(--cp-belly));
+}
+.cp-c-paint {
+  fill: var(--cp-paint, #d8443a);
+}
+.cp-s-wood,
+.cp-s-smoke,
+.cp-s-eye,
+.cp-s-tusk,
+.cp-s-water,
+.cp-s-dust {
+  fill: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.cp-s-wood {
+  stroke: var(--cp-wood, #6b4a2b);
+}
+.cp-s-smoke {
+  stroke: var(--cp-smoke, #a9aeb9);
+}
+.cp-s-eye {
+  stroke: var(--cp-eye, #ffd54a);
+}
+.cp-s-tusk {
+  stroke: var(--cp-tusk, #fbf6ea);
+}
+.cp-s-water {
+  stroke: var(--cp-water, #7cc2f0);
+}
+.cp-s-dust {
+  stroke: var(--cp-dust, #a89a82);
+}
+/* Outline only: keeps the element's own fill (the elephant's ear). */
+.cp-s-wing-thin {
+  stroke: var(--cp-wing);
+  stroke-width: 0.8px;
+}
+
+/* Trait art and look extras stay hidden until something shows them. */
+.cp-x-cloud,
+.cp-x-rings,
+.cp-x-burst,
+.cp-x-sparks,
+.cp-x-book,
+.cp-x-wand,
+.cp-x-stars,
+.cp-x-hat-slump,
+.cp-x-beard-long,
+[data-companion-species='wizard'] .cp-x-specs,
+.cp-form-hang,
+.cp-form-caped,
+.cp-x-swarm,
+.cp-x-trunk-up,
+.cp-x-card,
+.cp-x-spray,
+.cp-x-splash,
+.cp-x-dust,
+.cp-x-ripple,
+.cp-x-festival {
+  display: none;
+}
+.cp-x-peek,
+.cp-x-stretch {
+  opacity: 0;
+}
+.cp-x-orb,
+.cp-x-staff,
+.cp-x-beard-tip,
+.cp-x-cloud,
+.cp-x-mist circle,
+.cp-x-rings circle,
+.cp-x-burst circle,
+.cp-x-sparks circle,
+.cp-x-book,
+.cp-x-page,
+.cp-x-cape,
+.cp-x-batwing-l,
+.cp-x-batwing-r,
+.cp-x-stretch,
+.cp-x-swarm path,
+.cp-x-ear,
+.cp-x-trunk,
+.cp-x-trunk-up,
+.cp-x-card,
+.cp-x-spray circle,
+.cp-x-splash,
+.cp-x-dust circle,
+.cp-x-ripple,
+.cp-x-legs-a,
+.cp-x-legs-b {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+/* Wizard: look swaps (Headmaster: wand, stars, slumped hat, long beard, spectacles). */
+[data-companion-look='headmaster'] .cp-x-wand,
+[data-companion-look='headmaster'] .cp-x-stars,
+[data-companion-look='headmaster'] .cp-x-hat-slump,
+[data-companion-look='headmaster'] .cp-x-beard-long,
+[data-companion-look='headmaster'] .cp-x-specs {
+  display: inline;
+}
+[data-companion-look='headmaster'] .cp-x-staff,
+[data-companion-look='headmaster'] .cp-x-pipe,
+[data-companion-look='headmaster'] .cp-x-hat-tall {
+  display: none;
+}
+
+/* Wizard: smoke always curls round his feet. */
+.cp-x-mist circle {
+  opacity: 0.75;
+}
+.cp-companion:not([data-motion='still']) .cp-x-mist circle {
+  animation: cp-mist 4.2s ease-in-out infinite;
+}
+.cp-companion:not([data-motion='still']) .cp-x-mist circle:nth-child(2n) {
+  animation-duration: 5.2s;
+  animation-delay: -1.3s;
+}
+.cp-companion:not([data-motion='still']) .cp-x-mist circle:nth-child(3n) {
+  animation-duration: 4.7s;
+  animation-delay: -2.6s;
+}
+
+/* Wizard: rides his cloud between perches. */
+.cp-x-cloud {
+  transform-origin: 50% 80%;
+}
+.cp-companion[data-trip='cloud'] .cp-x-cloud {
+  display: inline;
+  animation: cp-cloud-bob 1.6s ease-in-out infinite;
+}
+.cp-companion[data-trip='cloud'][data-phase='gather'] .cp-x-cloud {
+  animation: cp-cloud-in 0.5s ease-out both;
+}
+.cp-companion[data-trip='cloud'][data-phase='disperse'] .cp-x-cloud {
+  animation: cp-cloud-out 0.45s ease-in both;
+}
+
+/* Wizard idle: pipe smoke rings (Headmaster: wand twinkles), staff tap, beard stroke. */
+.cp-companion.cp-pipe .cp-x-rings {
+  display: inline;
+}
+.cp-companion.cp-pipe .cp-x-rings circle {
+  animation: cp-ring 2.2s ease-out both;
+}
+.cp-companion.cp-pipe .cp-x-rings circle:nth-child(2) {
+  animation-delay: 0.5s;
+}
+.cp-companion.cp-pipe .cp-x-rings circle:nth-child(3) {
+  animation-delay: 1s;
+}
+.cp-companion.cp-pipe [data-companion-look='headmaster'] .cp-x-rings {
+  display: none;
+}
+.cp-companion.cp-pipe [data-companion-look='headmaster'] .cp-x-sparks {
+  display: inline;
+}
+.cp-companion.cp-staff-tap .cp-x-staff {
+  animation: cp-staff-tap 0.8s ease-in-out;
+}
+.cp-companion.cp-staff-tap .cp-x-orb {
+  animation: cp-orb-flash 0.8s ease-out;
+}
+.cp-x-beard-tip {
+  transform-origin: 50% 0%;
+}
+.cp-companion.cp-beard .cp-x-beard-tip {
+  animation: cp-beard 1.6s ease-in-out;
+}
+
+/* Wizard signature: staff raised, knot blazes, smoke bursts; Headmaster raises the wand. */
+.cp-companion.cp-act-staffFlare .cp-act {
+  animation: cp-act-puff 1.3s ease-in-out;
+}
+.cp-companion.cp-act-staffFlare .cp-x-staff {
+  animation: cp-staff-raise 1.3s ease-in-out;
+}
+.cp-companion.cp-act-staffFlare .cp-x-orb {
+  animation: cp-orb-blaze 1.3s ease-out;
+}
+.cp-companion.cp-act-staffFlare .cp-x-burst,
+.cp-companion.cp-act-staffFlare .cp-x-sparks {
+  display: inline;
+}
+.cp-companion.cp-act-staffFlare .cp-x-burst circle {
+  animation: cp-burst 1s ease-out 0.25s both;
+}
+.cp-x-sparks circle {
+  animation: cp-twinkle 0.45s ease-in-out infinite alternate;
+}
+.cp-x-sparks circle:nth-child(2n) {
+  animation-delay: -0.2s;
+}
+[data-companion-look='grey'] .cp-x-sparks circle:nth-child(n + 4),
+[data-companion-look='headmaster'] .cp-x-sparks circle:nth-child(-n + 3) {
+  display: none;
+}
+[data-companion-species='wizard'] .cp-x-arm {
+  transform-box: view-box;
+  transform-origin: 62px 56px;
+}
+.cp-companion.cp-act-staffFlare [data-companion-look='headmaster'] .cp-x-arm {
+  animation: cp-wand-raise 1.3s ease-in-out;
+}
+
+/* Wizard while busy: reads a floating book (no thinking dots). */
+.cp-companion[data-act='work'] .cp-x-book {
+  display: inline;
+  animation: cp-book-float 2.4s ease-in-out infinite;
+}
+.cp-companion[data-act='work'] .cp-x-page {
+  transform-origin: 0% 50%;
+  animation: cp-page-turn 2.4s ease-in-out infinite;
+}
+.cp-companion[data-act='work'] [data-companion-species='wizard'] .cp-fx-think {
+  display: none;
+}
+
+/* Bat: rest forms replace the base art; a swirl of bats hides each swap. */
+.cp-companion[data-form] .cp-pose-base {
+  display: none;
+}
+.cp-companion[data-form='hang'] .cp-form-hang,
+.cp-companion[data-form='caped'] .cp-form-caped {
+  display: inline;
+}
+.cp-companion.cp-form-swap .cp-x-swarm {
+  display: inline;
+}
+.cp-companion.cp-form-swap .cp-x-swarm path {
+  animation: cp-swarm 0.65s ease-out both;
+}
+.cp-companion.cp-form-swap .cp-x-swarm path:nth-child(2n) {
+  --cp-swarm-dx: -7px;
+  animation-delay: 0.06s;
+}
+.cp-companion.cp-form-swap .cp-x-swarm path:nth-child(3n) {
+  --cp-swarm-dx: 9px;
+  animation-delay: 0.12s;
+}
+.cp-companion.cp-form-swap .cp-x-art {
+  animation: cp-form-pop 0.65s ease-in-out;
+}
+.cp-x-batwing-l {
+  transform-origin: 100% 30%;
+}
+.cp-x-batwing-r {
+  transform-origin: 0% 30%;
+}
+.cp-companion.cp-flapping .cp-x-batwing-l {
+  animation: cp-batwing-l 0.2s ease-in-out infinite alternate;
+}
+.cp-companion.cp-flapping .cp-x-batwing-r {
+  animation: cp-batwing-r 0.2s ease-in-out infinite alternate;
+}
+.cp-x-swing {
+  transform-box: view-box;
+  transform-origin: 52px 30px;
+}
+.cp-companion:not([data-motion='still']) .cp-x-swing {
+  animation: cp-hang-swing 3.2s ease-in-out infinite;
+}
+.cp-x-cape {
+  transform-origin: 50% 0%;
+}
+.cp-companion:not([data-motion='still']) .cp-x-cape {
+  animation: cp-cape-stir 2.8s ease-in-out infinite;
+}
+.cp-companion.cp-peek .cp-x-peek {
+  animation: cp-peek 1.4s ease-in-out;
+}
+.cp-companion.cp-peek[data-form='caped'] .cp-x-head {
+  animation: cp-tilt 1.4s ease-in-out;
+}
+.cp-x-stretch {
+  transform-origin: 100% 0%;
+}
+.cp-companion.cp-stretch .cp-x-stretch {
+  animation: cp-stretch 1.3s ease-in-out;
+}
+.cp-companion.cp-stretch .cp-x-batwing-l {
+  animation: cp-batwing-l 0.65s ease-in-out 2 alternate;
+}
+.cp-companion.cp-stretch .cp-x-batwing-r {
+  animation: cp-batwing-r 0.65s ease-in-out 2 alternate;
+}
+.cp-companion.cp-shiver .cp-x-art {
+  animation: cp-shiver 0.6s linear;
+}
+.cp-companion.cp-act-capeFlare .cp-act {
+  animation: cp-act-puff 1s ease-in-out;
+}
+.cp-companion.cp-act-capeFlare .cp-x-cape {
+  animation: cp-cape-flare 1s ease-out;
+}
+.cp-companion.cp-act-capeFlare .cp-x-glare {
+  animation: cp-glare 1s ease-out;
+}
+
+/* Elephant: ear fan, trunk sway, shuffle; lumbering legs and dust. */
+.cp-x-ear {
+  transform-origin: 10% 25%;
+}
+.cp-companion.cp-ear-fan .cp-x-ear {
+  animation: cp-ear-fan 1.4s ease-in-out;
+}
+.cp-x-trunk {
+  transform-origin: 70% 5%;
+}
+.cp-companion.cp-trunk-sway .cp-x-trunk {
+  animation: cp-trunk-sway 1.8s ease-in-out;
+}
+.cp-companion.cp-shuffle .cp-x-art {
+  animation: cp-shuffle 0.9s ease-in-out;
+}
+.cp-x-legs-a,
+.cp-x-legs-b {
+  transform-origin: 50% 0%;
+}
+.cp-companion[data-phase='lumber'] .cp-x-legs-a {
+  animation: cp-legs 0.52s ease-in-out infinite alternate;
+}
+.cp-companion[data-phase='lumber'] .cp-x-legs-b {
+  animation: cp-legs 0.52s ease-in-out infinite alternate-reverse;
+}
+.cp-companion[data-phase='trot'] .cp-x-legs-a {
+  animation: cp-legs 0.24s ease-in-out infinite alternate;
+}
+.cp-companion[data-phase='trot'] .cp-x-legs-b {
+  animation: cp-legs 0.24s ease-in-out infinite alternate-reverse;
+}
+.cp-companion[data-phase='lumber'] .cp-x-trunk {
+  animation: cp-trunk-sway 1.04s ease-in-out infinite;
+}
+.cp-companion[data-phase='lumber'] .cp-x-dust {
+  display: inline;
+}
+.cp-x-dust circle {
+  transform-origin: 50% 100%;
+  opacity: 0;
+}
+.cp-companion[data-phase='lumber'] .cp-x-dust circle {
+  animation: cp-dust 0.52s ease-out infinite;
+}
+.cp-companion[data-phase='lumber'] .cp-x-dust circle:nth-child(2) {
+  animation-delay: 0.26s;
+}
+[data-companion-look='festival'] .cp-x-festival {
+  display: inline;
+}
+
+/* Elephant acts: raised trunk for spray / trumpet / recall. */
+.cp-companion.cp-act-spray .cp-x-trunk,
+.cp-companion.cp-act-trumpet .cp-x-trunk,
+.cp-companion.cp-act-recall .cp-x-trunk {
+  display: none;
+}
+.cp-companion.cp-act-spray .cp-x-trunk-up,
+.cp-companion.cp-act-trumpet .cp-x-trunk-up,
+.cp-companion.cp-act-recall .cp-x-trunk-up {
+  display: inline;
+  transform-origin: 85% 95%;
+  animation: cp-trunk-lift 0.3s ease-out;
+}
+.cp-companion.cp-act-spray .cp-act {
+  animation: cp-act-nod 1.6s ease-in-out;
+}
+.cp-companion.cp-act-spray .cp-x-spray,
+.cp-companion.cp-act-spray .cp-x-splash {
+  display: inline;
+}
+.cp-x-spray circle {
+  opacity: 0;
+}
+.cp-companion.cp-act-spray .cp-x-spray circle {
+  animation: cp-spray 1.1s ease-in 0.3s both;
+}
+.cp-companion.cp-act-spray .cp-x-spray circle:nth-child(2n) {
+  animation-delay: 0.38s;
+}
+.cp-companion.cp-act-spray .cp-x-spray circle:nth-child(3n) {
+  animation-delay: 0.46s;
+}
+.cp-companion.cp-act-spray .cp-x-splash {
+  animation: cp-splash 0.5s ease-out 1.15s both;
+}
+.cp-companion.cp-act-trumpet .cp-act {
+  animation: cp-act-roar 1.3s ease-out;
+}
+.cp-companion.cp-act-trumpet .cp-fx-roar {
+  display: inline;
+}
+.cp-companion.cp-act-trumpet .cp-x-ear {
+  animation: cp-ear-flare 1.3s ease-in-out;
+}
+.cp-companion.cp-act-stomp .cp-act {
+  animation: cp-act-stomp 0.9s cubic-bezier(0.3, 0, 0.3, 1);
+}
+.cp-companion.cp-act-stomp .cp-x-ripple,
+.cp-companion.cp-act-stomp .cp-x-dust {
+  display: inline;
+}
+.cp-companion.cp-act-stomp .cp-x-ripple {
+  animation: cp-ripple 0.5s ease-out 0.4s both;
+}
+.cp-companion.cp-act-stomp .cp-x-dust circle {
+  animation: cp-dust 0.5s ease-out 0.4s both;
+}
+.cp-companion.cp-act-recall .cp-act {
+  animation: cp-act-nod 0.9s ease-in-out;
+}
+.cp-companion.cp-act-recall .cp-x-card {
+  display: inline;
+  transform-origin: 55% 100%;
+  animation: cp-card 2.6s ease-in-out both;
+}
+
+/* stomp with touchPage: the perch element jiggles (`translate` keeps its own transform). */
+.cp-perch-jiggle {
+  animation: cp-perch-jiggle 0.45s ease-out;
+}
+
+/* Follower (the elephant's calf): its own box, trailing the companion. */
+.cp-follower {
+  position: fixed;
+  z-index: 39;
+  left: 0;
+  top: 0;
+  width: calc(64px * var(--cp-size, 1));
+  height: calc(77px * var(--cp-size, 1));
+  pointer-events: none;
+  will-change: transform;
+}
+.cp-follower .cp-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--cp-shadow);
+  transition: transform 0.25s ease;
+}
+.cp-follower[data-facing='right'] .cp-svg {
+  transform: scaleX(-1);
+}
+.cp-calf-body {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+.cp-follower:not([data-motion='still']) .cp-calf-body {
+  animation: cp-breathe 3s ease-in-out infinite;
+}
+.cp-follower[data-moving]:not([data-motion='still']) .cp-calf-body {
+  animation: cp-calf-trot 0.22s ease-in-out infinite alternate;
+}
+
+/* Recall bubble link. */
+.cp-recall-link {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+@keyframes cp-mist {
+  0%,
+  100% {
+    transform: translate(0, 0) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(3px, -4px) scale(1.18);
+    opacity: 0.85;
+  }
+}
+@keyframes cp-cloud-in {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+@keyframes cp-cloud-out {
+  to {
+    opacity: 0;
+    transform: scale(1.4);
+  }
+}
+@keyframes cp-cloud-bob {
+  50% {
+    transform: scaleX(1.06) translateY(1px);
+  }
+}
+@keyframes cp-ring {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0) scale(0.4);
+  }
+  15% {
+    opacity: 0.85;
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-10px, -26px) scale(1.7);
+  }
+}
+@keyframes cp-staff-tap {
+  0%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-3px);
+  }
+  45% {
+    transform: translateY(0.5px);
+  }
+}
+@keyframes cp-orb-flash {
+  40% {
+    transform: scale(1.6);
+    opacity: 0.7;
+  }
+}
+@keyframes cp-beard {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: rotate(4deg);
+  }
+  70% {
+    transform: rotate(-3deg);
+  }
+}
+@keyframes cp-staff-raise {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: translateY(-8px);
+  }
+}
+@keyframes cp-orb-blaze {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  60% {
+    transform: scale(2.4);
+    filter: drop-shadow(0 0 3px var(--cp-glow));
+  }
+}
+@keyframes cp-burst {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 0.9;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.9);
+  }
+}
+@keyframes cp-twinkle {
+  from {
+    opacity: 0.2;
+    transform: scale(0.6);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1.3);
+  }
+}
+@keyframes cp-wand-raise {
+  0%,
+  100% {
+    transform: none;
+  }
+  25%,
+  75% {
+    transform: rotate(-70deg);
+  }
+}
+@keyframes cp-book-float {
+  50% {
+    transform: translateY(-2px);
+  }
+}
+@keyframes cp-page-turn {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  80% {
+    transform: scaleX(-1);
+  }
+}
+@keyframes cp-swarm {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  30% {
+    opacity: 1;
+    transform: scale(1.15) rotate(-15deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--cp-swarm-dx, 6px), -12px) scale(0.8) rotate(20deg);
+  }
+}
+@keyframes cp-form-pop {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  40%,
+  55% {
+    opacity: 0.15;
+  }
+}
+@keyframes cp-batwing-l {
+  from {
+    transform: rotate(-18deg);
+  }
+  to {
+    transform: rotate(22deg) scaleY(0.55);
+  }
+}
+@keyframes cp-batwing-r {
+  from {
+    transform: rotate(18deg);
+  }
+  to {
+    transform: rotate(-22deg) scaleY(0.55);
+  }
+}
+@keyframes cp-hang-swing {
+  0%,
+  100% {
+    transform: rotate(-4deg);
+  }
+  50% {
+    transform: rotate(4deg);
+  }
+}
+@keyframes cp-cape-stir {
+  50% {
+    transform: skewX(-4deg) scaleX(1.03);
+  }
+}
+@keyframes cp-cape-flare {
+  0%,
+  100% {
+    transform: none;
+  }
+  30%,
+  70% {
+    transform: scaleX(1.45) scaleY(1.04);
+  }
+}
+@keyframes cp-glare {
+  30%,
+  70% {
+    filter: drop-shadow(0 0 2px #ffffff);
+  }
+}
+@keyframes cp-peek {
+  20%,
+  70% {
+    opacity: 1;
+  }
+}
+@keyframes cp-stretch {
+  0%,
+  100% {
+    opacity: 0;
+    transform: none;
+  }
+  30%,
+  70% {
+    opacity: 1;
+    transform: rotate(-20deg);
+  }
+}
+@keyframes cp-shiver {
+  20%,
+  60% {
+    transform: translateX(-0.8px);
+  }
+  40%,
+  80% {
+    transform: translateX(0.8px);
+  }
+}
+@keyframes cp-ear-fan {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  60% {
+    transform: scaleX(1.18) rotate(-8deg);
+  }
+  40%,
+  80% {
+    transform: scaleX(0.94) rotate(3deg);
+  }
+}
+@keyframes cp-ear-flare {
+  0%,
+  100% {
+    transform: none;
+  }
+  20%,
+  80% {
+    transform: scaleX(1.3) rotate(-14deg);
+  }
+}
+@keyframes cp-trunk-sway {
+  30% {
+    transform: rotate(12deg);
+  }
+  70% {
+    transform: rotate(-6deg);
+  }
+}
+@keyframes cp-trunk-lift {
+  from {
+    transform: rotate(40deg) scaleY(0.6);
+  }
+}
+@keyframes cp-shuffle {
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+@keyframes cp-legs {
+  from {
+    transform: skewX(10deg);
+  }
+  to {
+    transform: skewX(-10deg);
+  }
+}
+@keyframes cp-dust {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  20% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.6) translateY(-3px);
+  }
+}
+@keyframes cp-spray {
+  0% {
+    opacity: 0;
+    transform: translate(0, 0);
+  }
+  10% {
+    opacity: 1;
+  }
+  40% {
+    transform: translate(-14px, -12px);
+  }
+  100% {
+    opacity: 0.85;
+    transform: translate(-28px, 55px);
+  }
+}
+@keyframes cp-splash {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.3);
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.6);
+  }
+}
+@keyframes cp-act-stomp {
+  0%,
+  100% {
+    transform: none;
+  }
+  35% {
+    transform: translateY(-7px) rotate(6deg);
+  }
+  48% {
+    transform: translateY(0) scale(1.04, 0.95);
+  }
+  60% {
+    transform: none;
+  }
+}
+@keyframes cp-ripple {
+  0% {
+    opacity: 0;
+    transform: scaleX(0.4);
+  }
+  15% {
+    opacity: 0.7;
+  }
+  100% {
+    opacity: 0;
+    transform: scaleX(1.9);
+  }
+}
+@keyframes cp-card {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  12%,
+  88% {
+    opacity: 1;
+    transform: none;
+  }
+  50% {
+    transform: rotate(3deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+}
+@keyframes cp-perch-jiggle {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+  20% {
+    translate: 0 3px;
+  }
+  45% {
+    translate: -1px -1px;
+  }
+  70% {
+    translate: 1px 1px;
+  }
+}
+@keyframes cp-calf-trot {
+  to {
+    transform: translateY(-4%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cp-x-mist circle,
+  .cp-x-cloud,
+  .cp-x-cape,
+  .cp-x-swing,
+  .cp-x-legs-a,
+  .cp-x-legs-b,
+  .cp-x-dust circle,
+  .cp-x-sparks circle,
+  .cp-calf-body,
+  .cp-perch-jiggle {
     animation: none !important;
   }
 }

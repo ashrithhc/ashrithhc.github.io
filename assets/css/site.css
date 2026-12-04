@@ -1,4 +1,4 @@
-/* Transit map at night: navy ground, sky career line, pink line for projects, green for the hiring track. */
+/* Night palette: navy ground, sky accents, pink CTAs, green highlights. */
 :root{
   --navy:#0a2540;--navy-2:#0f2f52;--navy-3:#1f4470;
   --sky:#8fd3ff;--pink:#ff5c8a;--green:#7ee0b5;
@@ -62,38 +62,16 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .aud p{margin:0 0 8px;color:var(--soft)}
 .aud a{font-weight:600}
 .cp-restore-slot{position:fixed;bottom:12px;left:16px;z-index:46}
-/* No stacking context here: section helpers must slide *under* the sticky header (z 30)
-   while the guide and the header sentinel stay above it. */
 #companion-root{position:static}
 
-/* Companion crew: invisible landing pads. The kit perches on a rail's top edge, centred. */
-.top nav,.ctas,.hero,.band,.pitch,.fig,.cv-side,.about,.form,.contact>div,.route li,.services li,.jobs>li{position:relative}
+/* Bob desk pads: invisible landing spots. The kit perches on a rail's top edge, centred. */
+.form,.contact>div{position:relative}
 .cp-rail{position:absolute;width:44px;height:6px;pointer-events:none;opacity:0;z-index:1}
-/* Per-card pads: top edge, right side, clear of titles. */
-.cp-rail-card{top:0;right:14px}
-.route .cp-rail-card{top:10px;right:22%}
-.strip .cp-rail-card{top:6px;right:12%}
-.jobs .cp-rail-card{top:0;right:10px}
-#rail-dragon{right:calc(100% + 28px);top:50%}
-#rail-brand{left:calc(100% + 18px);top:50%}
-#rail-hero-cta{left:350px;bottom:-30px}
-#rail-services{left:4%;top:4.5rem}
-#rail-work{right:10%;top:3.5rem}
-#rail-about{right:8%;bottom:1rem}
-#rail-resume-map{right:6%;top:1.25rem}
-#rail-resume-jobs{left:0.5rem;bottom:0.5rem}
 #rail-desk{top:0;right:28px}
 #rail-links{left:40%;bottom:-6px}
 
-/* Layering: helpers (25) under the sticky header (30); guide + sentinel over it but under
-   the kit menus (inline z 40), so an open menu is never covered by a companion. */
-.cp-companion.cp-cast-guide{z-index:39}
-.cp-companion.cp-cast-dragon{z-index:38}
-.cp-companion.cp-cast-hero,.cp-companion.cp-cast-services,.cp-companion.cp-cast-work,
-.cp-companion.cp-cast-career,.cp-companion.cp-cast-desk{z-index:25}
-@media (max-width:640px){
-  #rail-hero-cta{left:auto;right:-8px}
-}
+/* Desk companion under sticky header (30), under kit menus (inline z 40). */
+.cp-companion.cp-cast-desk{z-index:25}
 
 @media (max-width:860px){.hero-grid{grid-template-columns:minmax(0,1fr)}}
 
@@ -140,37 +118,6 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .interests li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:10px;border-radius:50%;border:3px solid var(--sky)}
 @media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
 
-/* resume */
-.fig{position:relative;height:220px;margin-bottom:24px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-@media (max-width:699px){.fig{height:480px}}
-#net text{font-family:var(--sans);paint-order:stroke;stroke:var(--navy);stroke-width:5px;stroke-linejoin:round}
-#net .stn{cursor:pointer}
-#net .stn circle{transition:r .15s}
-#net .stn:hover circle,#net .stn.on circle{r:11}
-#net .stn.on text.n{fill:var(--white)}
-#net .stn:focus{outline:none}
-#net .stn:focus-visible circle{stroke:var(--white)}
-.cv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-.jobs{list-style:none;margin:0;padding:0}
-.jobs>li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:16px 12px;border-top:1px solid var(--navy-3);border-radius:8px;transition:background .3s}
-.jobs>li.on{background:var(--navy-2)}
-.jobs .when{color:var(--sky);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.jobs h3{margin:0;font-size:19px}
-.jobs .role{margin:2px 0 6px;color:var(--soft);font-weight:600}
-.jobs ul{margin:0;padding-left:18px;color:var(--soft)}
-.jobs ul li{margin-bottom:4px}
-.cv-side h3:first-child{margin-top:0}
-.skills{margin:0;display:grid;gap:8px}
-.skills div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-top:1px solid var(--navy-3);padding-top:8px}
-.skills dt{color:var(--dim);font-size:15px}
-.skills dd{margin:0}
-.edu{list-style:none;margin:0 0 24px;padding:0}
-.edu li{border-top:1px solid var(--navy-3);padding:8px 0}
-.edu small{display:block;color:var(--dim);font-size:14px}
-@media (max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:480px){.jobs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
-
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--pink);color:var(--navy);font:700 16px var(--sans);text-decoration:none;cursor:pointer}
 .btn:hover{filter:brightness(1.08)}
@@ -212,13 +159,10 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 
 .foot{border-top:1px solid var(--navy-3);color:var(--dim);font-size:14px;padding-bottom:env(safe-area-inset-bottom,0px)}
 .foot .foot-row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 20px;padding-block:24px;border-top:1px solid var(--navy-3)}
-.crew-wrap{padding-block:clamp(36px,4vw,56px) 28px}
-.crew-head{display:flex;justify-content:space-between;align-items:baseline;gap:6px 24px;flex-wrap:wrap;margin-bottom:18px}
-.crew-head h2{font-size:clamp(20px,2vw,24px);color:var(--white)}
-.crew-head p{color:var(--dim)}
-.crew{list-style:none;margin:0 0 18px;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px}
-.crew button{width:100%;height:100%;display:grid;gap:2px;text-align:left;padding:12px 14px;border-radius:10px;border:1px solid var(--navy-3);background:var(--navy-2);color:var(--soft);font:14px/1.4 var(--sans);cursor:pointer;transition:border-color .2s,background .2s}
-.crew button b{color:var(--white);font-size:15px}
-.crew button:hover{border-color:var(--sky);background:var(--navy-3)}
-.crew-wrap .btn.ghost{min-height:40px;font-size:14px;border-width:1px}
+.companion-wrap{padding-block:clamp(36px,4vw,56px) 28px;display:grid;gap:14px}
+.companion-head h2{font-size:clamp(20px,2vw,24px);color:var(--white);margin:0 0 6px}
+.companion-head p{color:var(--dim);margin:0;max-width:62ch;line-height:1.5}
+.companion-head a{color:var(--sky)}
+.companion-head code{font-size:0.95em}
+.companion-wrap .btn.ghost{justify-self:start;min-height:40px;font-size:14px;border-width:1px}
 .foot p{margin:0}
