@@ -7,6 +7,7 @@
     { "id": "bobsconsole", "name": "BobsConsole", "repo": "BobsConsole", "status": "Active", "started": "2026-10", "stack": ["TypeScript", "Docker"],
       "blurb": "A local ops console for my home server: host metrics, Docker stacks, local LLM models, and a task inbox that coding agents read and write." },
     { "id": "companion-kit", "name": "companion-kit", "repo": "companion-kit", "status": "Active", "started": "2026-11", "stack": ["TypeScript", "React"],
-      "blurb": "A small animated guide that sits in a web app's corner, packaged as core and React libraries. Extracted from ParrotMail." }
+      "demo": "https://ashrithhc.github.io/companion-kit/demo/",
+      "blurb": "A small animated guide that sits in a web app's corner, packaged as core and React libraries. Bob on this page is one of them." }
   ]
 }
