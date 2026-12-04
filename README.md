@@ -1,8 +1,19 @@
 # ashrithhc.github.io
 
-Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. A crew of seven [companion-kit](https://github.com/ashrithhc/companion-kit) avatars shares the page, each with one job (see **The page crew** below).
+Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. One [companion-kit](https://github.com/ashrithhc/companion-kit) avatar — **Bob** in the **ash** look — runs the contact desk.
 
 Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Day-to-day copy edits need no build step.
+
+## Companion kit demo / docs (`site/`)
+
+The kit’s showcase and docs live in that repo’s [`site/`](https://github.com/ashrithhc/companion-kit/tree/main/site) package (Vite app).
+
+| Link | What it is |
+|---|---|
+| [github.com/ashrithhc/companion-kit/tree/main/site](https://github.com/ashrithhc/companion-kit/tree/main/site) | Source for the demo/docs pages (openable when you have repo access) |
+| [ashrithhc.github.io/companion-kit](https://ashrithhc.github.io/companion-kit/) | Intended public GitHub Pages URL for `site/` (Vite `base: '/companion-kit/'`; deploy via `.github/workflows/pages.yml` on `main`) |
+
+As of this note the companion-kit repo is private and Pages is not enabled yet (`has_pages: false`), so the Pages URL may 404 until Settings → Pages → Source: GitHub Actions is turned on and a deploy runs. Prefer the `site/` tree link until then; local preview in the kit checkout: `npm run build:site` then `npm run preview -w companion-kit-site`.
 
 ## Layout
 
@@ -12,7 +23,7 @@ Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored b
 | `assets/css/site.css` | Site styles (+ companion host theme tokens) |
 | `assets/js/app.js` | Renders every section from the JSON, plus the map and the contact form |
 | `assets/vendor/companion/` | Vendored companion CSS + IIFE bundle |
-| `scripts/companion-mount.jsx` | Source entry for the companion bundle: the crew, its jobs and the stage director |
+| `scripts/companion-mount.jsx` | Source entry for the companion bundle: Ash-look Bob at the contact desk |
 | `scripts/rebuild-companion.sh` | Rebuilds the vendor bundle from `~/workspace/companion-kit` |
 | `data/site.json` | Page copy: hero, engagements, services, process, about, interests, topics, career, skills, education, links, Formspree id |
 | `data/projects.json` | `now`: projects shown in Recent work |
@@ -44,29 +55,18 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
 - `services` and `process`: the "What I can build for you" cards and the four steps of "How a project runs".
 - `about` (one string per paragraph) and `interests`.
 - `topics`: the "What's on your mind?" options, and the message placeholder shown for each.
-- `crew`: the footer legend for the page crew (`id` must match a crew member in `scripts/companion-mount.jsx`).
 
 Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 
 **Change a career stop.** Edit `data/site.json` → `career`. Stations are drawn in array order, and the résumé list shows them newest first. The map shows career stops only (no project branch).
 
-## The page crew
+## The companion (Bob)
 
-| Companion | Job | Driven by |
-|---|---|---|
-| Spider | Page guide (kit corner rails) | Ask-bar menu that follows the section in view; an unmatched question becomes a contact-form draft. One hint bubble per session. |
-| Dragon | Page patrol | Nests in the header, ambient-roams section rails page-wide; breathes fire / roars / signature on section entry and hire hover; roars when a message is sent. Hidden under 760 px, where the nav wraps. |
-| Hummingbird | Hero scout | Perches on each process step and darts to the one you hover. |
-| Butterfly | Services | Perches on each service card and flutters to the one you hover. Its menu lists the services. |
-| Peacock | Showcase | Perches on project cards and about; fans over a hovered card. Its menu lists the projects. |
-| Cobra | Career map | Slithers to the role picked on the transit map. Its menu lists the stops. |
-| Bob | Contact desk | Types while you type, nods at topic changes, shrugs at errors, works the send and thumbs-up when it lands. |
+Ash-look Bob sits on the contact desk (`#rail-desk`, with a visit to `#rail-links`). He types while you type, nods at topic changes, shrugs at errors, works the send, and thumbs-up when it lands. Footer copy links to companion-kit and its `site/` demo; a button hides or shows him.
 
 How it fits together:
-- `app.js` knows nothing about the crew. It renders a `cp-rail cp-rail-card` pad inside each step, service, project and job, then fires DOM events: `site:ready`, `site:station`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
-- The crew mounts after `site:ready`, so card perches exist. Each companion has its own prefs key and controller.
-- **Stage director:** a section helper is `lively` (wanders its perches) only while its section is on screen and `calm` (rests at home) otherwise. Reduced motion keeps everyone still.
-- Section helpers sit under the sticky header (z 25); the guide and dragon sit above it but below kit menus. Only crew visibility is persisted; motion is per-page. The footer legend (`crew` in `site.json`) calls each member up, and one button hides or shows the whole crew.
+- `app.js` knows nothing about the companion. It fires DOM events: `site:ready`, `site:station`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
+- The companion mounts after `site:ready`. Only visibility is persisted; motion stays lively (kit still forces `still` under reduced motion).
 
 **Rebuild the companion** (when companion-kit or `scripts/companion-mount.jsx` changes):
 

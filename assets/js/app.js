@@ -8,7 +8,7 @@
   const fmtMonth = (ym) => new Date(ym + '-15T12:00:00').toLocaleDateString('en-GB', { month: 'short', year: 'numeric' });
   const ghUrl = (repo) => 'https://github.com/' + S.site.github + '/' + repo;
   const email = () => S.site.links.emailReversed.split('').reverse().join('');
-  /* Page → companion crew. The crew bundle listens on document; nothing here depends on it. */
+  /* Page → companion. The companion bundle listens on document; nothing here depends on it. */
   const smooth = () => (matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth');
   const tell = (name, detail) => document.dispatchEvent(new CustomEvent('site:' + name, { detail }));
 
@@ -40,9 +40,9 @@
       <h2>${esc(a.title)}</h2><p>${esc(a.what)}</p>
       <a href="${esc(href)}"${ext}${topicAttr}>${esc(a.cta)} →</a></li>`;
     }).join('');
-    $('process').innerHTML = s.process.map((p, i) => `<li><span class="cp-rail cp-rail-card" id="rail-step-${i}" aria-hidden="true"></span><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
+    $('process').innerHTML = s.process.map((p) => `<li><h3>${esc(p.step)}</h3><p>${esc(p.body)}</p></li>`).join('');
     $('service-list').innerHTML = s.services.map((v, i) => `<li style="--c:${esc(v.c)}" data-svc="${i}">
-      <span class="cp-rail cp-rail-card" id="rail-svc-${i}" aria-hidden="true"></span><h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
+      <h3>${esc(v.title)}</h3><p>${esc(v.body)}</p><p class="proof">${esc(v.proof)}</p></li>`).join('');
     $('about-text').innerHTML = s.about.map((p) => `<p>${esc(p)}</p>`).join('');
     $('interests').innerHTML = s.interests.map((i) => `<li>${esc(i)}</li>`).join('');
   }
@@ -52,7 +52,6 @@
     const now = S.active;
     $('now-count').textContent = `${now.length} projects. Select one to open its README on GitHub.`;
     $('now').innerHTML = now.map((p) => `<li class="card" id="proj-${esc(p.id)}">
-      <span class="cp-rail cp-rail-card" id="rail-proj-${esc(p.id)}" aria-hidden="true"></span>
       <a class="card-link" href="${esc(ghUrl(p.repo))}" target="_blank" rel="noopener noreferrer">
         <h3>${esc(p.name)}</h3>
         <p>${esc(p.blurb)}</p>
@@ -66,7 +65,6 @@
   function renderResume() {
     const s = S.site;
     $('jobs').innerHTML = s.career.slice().reverse().map((c) => `<li id="job-${esc(c.id)}">
-      <span class="cp-rail cp-rail-card" id="rail-job-${esc(c.id)}" aria-hidden="true"></span>
       <span class="when">${esc(c.when)}</span>
       <div><h3>${esc(c.org)}</h3><p class="role">${esc(c.role)} · ${esc(c.place)}</p>
       <ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></li>`).join('');
@@ -218,15 +216,6 @@
     });
   }
 
-  /* ---------- the page crew (companion legend) ---------- */
-  function renderCrew() {
-    const crew = S.site.crew || [];
-    const el = $('crew');
-    if (!el || !crew.length) return;
-    el.innerHTML = crew.map((c) => `<li><button type="button" data-crew="${esc(c.id)}">
-      <b>${esc(c.name)}</b><span>${esc(c.job)}</span></button></li>`).join('');
-  }
-
   async function boot() {
     $('year').textContent = new Date().getFullYear();
     try {
@@ -238,9 +227,9 @@
       $('intro').textContent = 'This page could not load its data. If you opened it as a file, serve the folder over HTTP instead.';
       return;
     }
-    renderIntro(); renderWork(); renderResume(); wireMap(); renderContact(); renderCrew();
+    renderIntro(); renderWork(); renderResume(); wireMap(); renderContact();
     select(S.sel, false);
-    /* Perches live inside rendered cards, so the crew mounts only after this. */
+    /* Desk rail is in the static form markup; companion mounts after the page data is ready. */
     document.documentElement.dataset.siteReady = '1';
     tell('ready');
     const id = location.hash.slice(1), el = id && document.getElementById(id);
