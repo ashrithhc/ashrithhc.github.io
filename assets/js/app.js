@@ -31,7 +31,7 @@
     $('now').innerHTML = S.active.map((p) => `<li id="proj-${esc(p.id)}">
       <a href="${esc(ghUrl(p.repo))}" target="_blank" rel="noopener noreferrer"><h3>${esc(p.name)}</h3></a>
       <p>${esc(p.blurb)}</p>
-      <p class="meta">${esc(p.stack.join(' · '))} — since ${esc(fmtMonth(p.started))}</p>
+      <p class="meta">${esc(p.stack.join(' · '))} — since ${esc(fmtMonth(p.started))} · <a href="${esc(ghUrl(p.repo))}" target="_blank" rel="noopener noreferrer">code</a>${p.demo ? ` · <a href="${esc(p.demo)}" target="_blank" rel="noopener noreferrer">live demo</a>` : ''}</p>
     </li>`).join('');
   }
 

@@ -1,19 +1,18 @@
 # ashrithhc.github.io
 
-Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, and contact. One [companion-kit](https://github.com/ashrithhc/companion-kit) avatar — **Bob** in the **ash** look — runs the contact desk.
+Personal site: a one-page site on GitHub Pages with a library/garage look (paper, pegboard, shelf planks, index cards). Four shelves: About, Freelance, Workbench (current projects) and Contact. One [companion-kit](https://github.com/ashrithhc/companion-kit) avatar, **Bob** in the **ash** look, keeps the shelves.
 
-Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Day-to-day copy edits need no build step.
+Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Copy edits need no build step.
 
-## Companion kit demo / docs (`site/`)
-
-The kit’s showcase and docs live in that repo’s [`site/`](https://github.com/ashrithhc/companion-kit/tree/main/site) package (Vite app).
+## companion-kit links
 
 | Link | What it is |
 |---|---|
-| [github.com/ashrithhc/companion-kit/tree/main/site](https://github.com/ashrithhc/companion-kit/tree/main/site) | Source for the demo/docs pages (openable when you have repo access) |
-| [ashrithhc.github.io/companion-kit](https://ashrithhc.github.io/companion-kit/) | Intended public GitHub Pages URL for `site/` (Vite `base: '/companion-kit/'`; deploy via `.github/workflows/pages.yml` on `main`) |
+| [ashrithhc.github.io/companion-kit/demo/](https://ashrithhc.github.io/companion-kit/demo/) | Live demo of the companion cast (linked from the footer, the Workbench entry and Bob's menu) |
+| [github.com/ashrithhc/companion-kit](https://github.com/ashrithhc/companion-kit#readme) | Repo README and docs |
+| [ashrithhc.github.io/companion-kit](https://ashrithhc.github.io/companion-kit/) | Docs site root |
 
-As of this note the companion-kit repo is private and Pages is not enabled yet (`has_pages: false`), so the Pages URL may 404 until Settings → Pages → Source: GitHub Actions is turned on and a deploy runs. Prefer the `site/` tree link until then; local preview in the kit checkout: `npm run build:site` then `npm run preview -w companion-kit-site`.
+The `/demo/` path comes from the kit's dual Pages layout (docs at the root, cast at `/demo`). It 404s until that change is merged to the kit's `main` and Pages redeploys.
 
 ## Layout
 
@@ -23,10 +22,10 @@ As of this note the companion-kit repo is private and Pages is not enabled yet (
 | `assets/css/site.css` | Site styles (+ companion host theme tokens) |
 | `assets/js/app.js` | Renders every section from the JSON, plus the contact form |
 | `assets/vendor/companion/` | Vendored companion CSS + IIFE bundle |
-| `scripts/companion-mount.jsx` | Source entry for the companion bundle: Ash-look Bob at the contact desk |
+| `scripts/companion-mount.jsx` | Source entry for the companion bundle: Bob, the shelf keeper |
 | `scripts/rebuild-companion.sh` | Rebuilds the vendor bundle from `~/workspace/companion-kit` |
-| `data/site.json` | Page copy: hero, engagements, services, process, about, interests, topics, links, Formspree id |
-| `data/projects.json` | `now`: projects shown in Recent work |
+| `data/site.json` | Page copy: hero, about, interests, freelance options and toolbox, topics, links, Formspree id |
+| `data/projects.json` | `now`: projects shown on the Workbench |
 
 ## Preview locally
 
@@ -46,25 +45,32 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
   "blurb": "One or two sentences." }
 ```
 
-- Only projects with `"status": "Active"` appear as cards. Each card links to that repo’s GitHub page (README).
+- Only projects with `"status": "Active"` appear. Each links to its GitHub repo; add `"demo": "<url>"` for a live-demo link too.
 - Change the status to anything else (`Paused`, `Shipped`…) to hide a project without deleting it.
 
 **Change the copy.** Every sentence on the page lives in `data/site.json`:
-- `hero`: `welcome`, `overview`, `headline`, `lead`, and the "Previously at" list.
-- `engagements`: ways to work together. `channel` is `email` (mailto), `linkedin`, `contact` (in-page), or omit and use `href`. Optional `topic` pre-fills a mailto subject or the contact form.
-- `services` and `process`: the "What I can build for you" cards and the four steps of "How a project runs".
-- `about` (one string per paragraph) and `interests`.
-- `topics`: the "What's on your mind?" options, and the message placeholder shown for each.
+- `hero`: `headline` and `lead`.
+- `about` (one string per paragraph) and `interests` ("On the shelf").
+- `freelance`: `intro`, the three `options` (each `topic` must match a `topics` id) and the `tools` chips.
+- `topics`: the contact form's topic chips, and the message placeholder shown for each.
 
 Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 
 ## The companion (Bob)
 
-Ash-look Bob sits on the contact desk (`#rail-desk`, with a visit to `#rail-links`). He types while you type, nods at topic changes, shrugs at errors, works the send, and thumbs-up when it lands. Footer copy links to companion-kit and its `site/` demo; a button hides or shows him.
+Bob is the shelf keeper. His home is the About plank (`#rail-about`); he visits the Freelance and Workbench planks and the contact desk (`#rail-desk`). Click him or press ⌘/Ctrl+Shift+M for his menu:
+
+- **Ask bar**: type a question and he puts it in the contact form, with a topic guessed from the words.
+- **Show me around**: he walks each shelf in turn and says what it holds.
+- **Freelance options**: each one picks the topic and drafts opening lines (only into an empty message box).
+- **Contact**: copy the email address, LinkedIn, GitHub, and the companion-kit demo and docs.
+
+He also types while you type, nods at topics, shrugs at errors, works the send and gives a thumbs-up when it lands. "Ask about this" on a card walks him to the desk with a tip. Kit memory recalls the last place picked from his menu, and he points out an unsent draft on return.
 
 How it fits together:
-- `app.js` knows nothing about the companion. It fires DOM events: `site:ready`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
-- The companion mounts after `site:ready`. Only visibility is persisted; motion stays lively (kit still forces `still` under reduced motion).
+- `app.js` knows nothing about the companion. It fires DOM events: `site:ready`, `site:topic` (`{ id, from }`), `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It listens for `site:draft` (`{ topic, message }`).
+- `app.js` keeps an unsent draft in localStorage (`ashrithhc.github.io.draft`) and clears it after sending.
+- Only Bob's visibility is persisted; motion stays lively (the kit still forces `still` under reduced motion).
 
 **Rebuild the companion** (when companion-kit or `scripts/companion-mount.jsx` changes):
 
