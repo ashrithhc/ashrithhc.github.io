@@ -65,7 +65,7 @@
     $('topics').innerHTML = S.site.topics.map((t) => `<label><input type="radio" name="topic" value="${esc(t.id)}"><span>${esc(t.label)}</span></label>`).join('');
     $('topics').addEventListener('change', (e) => { setTopic(e.target.value); tell('topic', { id: e.target.value }); });
     setTopic(S.site.topics[0].id);
-    document.addEventListener('click', (e) => { const a = e.target.closest('[data-topic]'); if (a) setTopic(a.dataset.topic); });
+    document.addEventListener('click', (e) => { const a = e.target.closest('[data-topic]'); if (a) { setTopic(a.dataset.topic); tell('topic', { id: a.dataset.topic, from: 'link' }); } });
     /* A companion can hand over a draft (topic + text); land the visitor on the form with it filled in. */
     document.addEventListener('site:draft', (e) => {
       const d = e.detail || {};
@@ -78,6 +78,23 @@
     });
 
     const form = $('form'), note = $('f-note'), btn = $('f-send');
+    /* Keep an unsent draft in this browser so a reload or a later visit doesn't lose it. */
+    const DRAFT = 'ashrithhc.github.io.draft';
+    const saveDraft = () => {
+      const d = Object.fromEntries(new FormData(form)); delete d._gotcha;
+      try { d.message.trim() ? localStorage.setItem(DRAFT, JSON.stringify(d)) : localStorage.removeItem(DRAFT); } catch (e) { /* storage blocked */ }
+    };
+    const clearDraft = () => { try { localStorage.removeItem(DRAFT); } catch (e) { /* storage blocked */ } };
+    try {
+      const d = JSON.parse(localStorage.getItem(DRAFT) || 'null');
+      if (d && d.message) {
+        setTopic(d.topic); $('f-name').value = d.name || ''; $('f-email').value = d.email || ''; $('f-msg').value = d.message;
+        S.restored = true;
+      }
+    } catch (e) { /* ignore a bad or blocked draft */ }
+    form.addEventListener('input', saveDraft);
+    form.addEventListener('change', saveDraft);
+    document.addEventListener('site:draft', () => setTimeout(saveDraft, 0));
     const say = (t, err) => { note.textContent = t; note.classList.toggle('err', !!err); };
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
@@ -91,6 +108,7 @@
         const body = `${data.message}\n\n${data.name} <${data.email}>`;
         window.location.href = `mailto:${email()}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
         say('Your email app should open with the message filled in. Just press send.');
+        clearDraft();
         tell('contact', { state: 'mailto' });
         return;
       }
@@ -102,7 +120,7 @@
         }).then((r) => { if (!r.ok) throw new Error(String(r.status)); return r; });
         tell('contact', { state: 'sending', promise: sending });
         await sending;
-        form.reset(); setTopic(S.site.topics[0].id);
+        form.reset(); clearDraft(); setTopic(S.site.topics[0].id);
         say(`Thanks, ${data.name.split(' ')[0]}! Your message reached me, and I'll get back to you by email.`);
         tell('contact', { state: 'sent', name: data.name.split(' ')[0] });
       } catch (err) {
@@ -126,7 +144,7 @@
     renderIntro(); renderWork(); renderContact();
     /* Desk rail is in the static form markup; companion mounts after the page data is ready. */
     document.documentElement.dataset.siteReady = '1';
-    tell('ready');
+    tell('ready', { restored: !!S.restored });
     const id = location.hash.slice(1), el = id && document.getElementById(id);
     if (el) el.scrollIntoView();
   }
