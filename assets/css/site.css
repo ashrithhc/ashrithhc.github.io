@@ -1,4 +1,4 @@
-/* Transit map at night: navy ground, sky career line, pink line for projects, green for the hiring track. */
+/* Night palette: navy ground, sky accents, pink CTAs, green highlights. */
 :root{
   --navy:#0a2540;--navy-2:#0f2f52;--navy-3:#1f4470;
   --sky:#8fd3ff;--pink:#ff5c8a;--green:#7ee0b5;
@@ -117,37 +117,6 @@ h3{font-size:17px;font-weight:600;margin:28px 0 10px}
 .interests li{padding:10px 0 10px 26px;border-top:1px solid var(--navy-3);position:relative}
 .interests li::before{content:"";position:absolute;left:2px;top:17px;width:10px;height:10px;border-radius:50%;border:3px solid var(--sky)}
 @media (max-width:760px){.about{grid-template-columns:minmax(0,1fr)}}
-
-/* resume */
-.fig{position:relative;height:220px;margin-bottom:24px}
-.fig>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-@media (max-width:699px){.fig{height:480px}}
-#net text{font-family:var(--sans);paint-order:stroke;stroke:var(--navy);stroke-width:5px;stroke-linejoin:round}
-#net .stn{cursor:pointer}
-#net .stn circle{transition:r .15s}
-#net .stn:hover circle,#net .stn.on circle{r:11}
-#net .stn.on text.n{fill:var(--white)}
-#net .stn:focus{outline:none}
-#net .stn:focus-visible circle{stroke:var(--white)}
-.cv{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:clamp(24px,5vw,72px)}
-.jobs{list-style:none;margin:0;padding:0}
-.jobs>li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:16px;padding:16px 12px;border-top:1px solid var(--navy-3);border-radius:8px;transition:background .3s}
-.jobs>li.on{background:var(--navy-2)}
-.jobs .when{color:var(--sky);font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
-.jobs h3{margin:0;font-size:19px}
-.jobs .role{margin:2px 0 6px;color:var(--soft);font-weight:600}
-.jobs ul{margin:0;padding-left:18px;color:var(--soft)}
-.jobs ul li{margin-bottom:4px}
-.cv-side h3:first-child{margin-top:0}
-.skills{margin:0;display:grid;gap:8px}
-.skills div{display:grid;grid-template-columns:7em minmax(0,1fr);gap:10px;border-top:1px solid var(--navy-3);padding-top:8px}
-.skills dt{color:var(--dim);font-size:15px}
-.skills dd{margin:0}
-.edu{list-style:none;margin:0 0 24px;padding:0}
-.edu li{border-top:1px solid var(--navy-3);padding:8px 0}
-.edu small{display:block;color:var(--dim);font-size:14px}
-@media (max-width:860px){.cv{grid-template-columns:minmax(0,1fr)}}
-@media (max-width:480px){.jobs>li{grid-template-columns:minmax(0,1fr);gap:2px}}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;border-radius:999px;border:0;background:var(--pink);color:var(--navy);font:700 16px var(--sans);text-decoration:none;cursor:pointer}

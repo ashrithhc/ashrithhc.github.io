@@ -1,7 +1,7 @@
 /* Portfolio app: renders data/*.json into index.html.
    No build step. Serve the folder over HTTP (GitHub Pages, or `python3 -m http.server`). */
 {
-  const S = { site: null, active: [], sel: 'c:nyaya' };
+  const S = { site: null, active: [] };
   const $ = (id) => document.getElementById(id);
   const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const getJSON = async (u) => { const r = await fetch(u, { cache: 'no-cache' }); if (!r.ok) throw new Error(u + ' ' + r.status); return r.json(); };
@@ -61,82 +61,6 @@
     </li>`).join('');
   }
 
-  /* ---------- résumé ---------- */
-  function renderResume() {
-    const s = S.site;
-    $('jobs').innerHTML = s.career.slice().reverse().map((c) => `<li id="job-${esc(c.id)}">
-      <span class="when">${esc(c.when)}</span>
-      <div><h3>${esc(c.org)}</h3><p class="role">${esc(c.role)} · ${esc(c.place)}</p>
-      <ul>${c.bullets.map((b) => `<li>${esc(b)}</li>`).join('')}</ul></div></li>`).join('');
-    $('skills').innerHTML = s.skills.map((k) => `<div><dt>${esc(k.group)}</dt><dd>${esc(k.items)}</dd></div>`).join('');
-    $('edu').innerHTML = s.education.map((e) => `<li>${esc(e.what)}<small>${esc(e.where)}, ${esc(e.when)}</small></li>`).join('');
-  }
-
-  /* ---------- transit map (career only) ---------- */
-  function layout(W, H) {
-    const car = S.site.career;
-    const st = [], lines = [];
-    const last = car.length - 1;
-    if (W >= 700) {
-      const mx = 36, ux = (W - 2 * mx) / last, y0 = 104;
-      const cx = (i) => mx + i * ux, x0 = cx(0), xn = cx(last);
-      lines.push({ c: 'var(--sky)', pts: [[x0, y0], [xn, y0]] });
-      car.forEach((c, i) => st.push({ k: 'c:' + c.id, x: cx(i), y: y0, c: 'var(--sky)', label: c.short, sub: c.when, lab: i === last ? 'aboveSub' : 'below', big: i === last }));
-    } else {
-      const cx = 30, top = 26, uy = (H - 2 * top) / last;
-      const y = (i) => top + i * uy;
-      lines.push({ c: 'var(--sky)', pts: [[cx, y(0)], [cx, y(last)]] });
-      car.forEach((c, i) => st.push({ k: 'c:' + c.id, x: cx, y: y(i), c: 'var(--sky)', label: c.short, sub: c.when, lab: 'right', big: i === last }));
-    }
-    return { st, lines };
-  }
-
-  function label(s) {
-    const n = (x, y, t, extra = '') => `<text class="n" x="${x}" y="${y}" fill="var(--soft)" font-size="15" font-weight="600" ${extra}>${esc(t)}</text>`;
-    const sub = (x, y, t, extra = '') => t ? `<text x="${x}" y="${y}" fill="var(--dim)" font-size="13" ${extra}>${esc(t)}</text>` : '';
-    const mid = 'text-anchor="middle"';
-    switch (s.lab) {
-      case 'below': return n(s.x, s.y + 32, s.label, mid) + sub(s.x, s.y + 50, s.sub, mid);
-      case 'aboveSub': return n(s.x, s.y - 40, s.label, mid) + sub(s.x, s.y - 22, s.sub, mid);
-      case 'above': return n(s.x, s.y - 20, s.label, mid);
-      case 'right': return n(s.x + 24, s.y + 1, s.label) + sub(s.x + 24, s.y + 18, s.sub);
-      default: return '';
-    }
-  }
-
-  function drawMap() {
-    const svg = $('net'), W = svg.clientWidth, H = svg.clientHeight;
-    if (!W || !H || !S.site) return;
-    const { st, lines } = layout(W, H);
-    const path = (pts) => pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' ');
-    svg.innerHTML =
-      lines.map((l) => `<path d="${path(l.pts)}" stroke="${l.c}" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`).join('') +
-      st.map((s) => `<g class="stn${s.k === S.sel ? ' on' : ''}" data-k="${esc(s.k)}" tabindex="0" role="button" aria-label="${esc(s.label + (s.sub ? ', ' + s.sub : ''))}">` +
-        `<title>${esc(s.label)}</title><circle cx="${s.x}" cy="${s.y}" r="${s.big ? 10 : 8}" fill="${s.big ? 'var(--white)' : 'var(--navy)'}" stroke="${s.c}" stroke-width="4"/>${label(s)}</g>`).join('');
-  }
-
-  function select(k, jump) {
-    S.sel = k;
-    document.querySelectorAll('#net .stn').forEach((g) => g.classList.toggle('on', g.dataset.k === k));
-    document.querySelectorAll('.jobs>li.on').forEach((el) => el.classList.remove('on'));
-    const el = $('job-' + k.slice(2));
-    if (!el) return;
-    el.classList.add('on');
-    if (jump) {
-      el.scrollIntoView({ block: 'nearest', behavior: smooth() });
-      tell('station', { id: k.slice(2) });
-    }
-  }
-
-  function wireMap() {
-    const svg = $('net');
-    const pick = (e) => { const g = e.target.closest('.stn'); if (g) select(g.dataset.k, true); };
-    svg.addEventListener('click', pick);
-    svg.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(e); } });
-    const ro = new ResizeObserver(drawMap);
-    ro.observe(svg);
-  }
-
   /* ---------- contact ---------- */
   function setTopic(id) {
     const t = S.site.topics.find((x) => x.id === id) || S.site.topics[0];
@@ -147,8 +71,6 @@
 
   function renderContact() {
     const L = S.site.links, items = [];
-    const resumeLi = $('resume-linkedin');
-    if (resumeLi) resumeLi.href = L.linkedin;
     items.push(`<li style="--c:var(--pink)"><button type="button" id="reveal">Email me directly<small>Select to show the address</small></button></li>`);
     items.push(`<li><a href="${esc(L.linkedin)}" rel="me">Connect on LinkedIn<small>${esc(L.linkedin.replace(/^https?:\/\/(www\.)?/, ''))}</small></a></li>`);
     const d = L.discord || {};
@@ -227,8 +149,7 @@
       $('intro').textContent = 'This page could not load its data. If you opened it as a file, serve the folder over HTTP instead.';
       return;
     }
-    renderIntro(); renderWork(); renderResume(); wireMap(); renderContact();
-    select(S.sel, false);
+    renderIntro(); renderWork(); renderContact();
     /* Desk rail is in the static form markup; companion mounts after the page data is ready. */
     document.documentElement.dataset.siteReady = '1';
     tell('ready');

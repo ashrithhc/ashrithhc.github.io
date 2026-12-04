@@ -1,6 +1,6 @@
 # ashrithhc.github.io
 
-Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, a 30-second résumé with a transit-map career line, and contact. One [companion-kit](https://github.com/ashrithhc/companion-kit) avatar — **Bob** in the **ash** look — runs the contact desk.
+Personal portfolio: a one-page site on GitHub Pages. Sections: welcome and engagement options, services, how a project runs, recent work, about, and contact. One [companion-kit](https://github.com/ashrithhc/companion-kit) avatar — **Bob** in the **ash** look — runs the contact desk.
 
 Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Day-to-day copy edits need no build step.
 
@@ -21,11 +21,11 @@ As of this note the companion-kit repo is private and Pages is not enabled yet (
 |---|---|
 | `index.html` | Page shell and section markup |
 | `assets/css/site.css` | Site styles (+ companion host theme tokens) |
-| `assets/js/app.js` | Renders every section from the JSON, plus the map and the contact form |
+| `assets/js/app.js` | Renders every section from the JSON, plus the contact form |
 | `assets/vendor/companion/` | Vendored companion CSS + IIFE bundle |
 | `scripts/companion-mount.jsx` | Source entry for the companion bundle: Ash-look Bob at the contact desk |
 | `scripts/rebuild-companion.sh` | Rebuilds the vendor bundle from `~/workspace/companion-kit` |
-| `data/site.json` | Page copy: hero, engagements, services, process, about, interests, topics, career, skills, education, links, Formspree id |
+| `data/site.json` | Page copy: hero, engagements, services, process, about, interests, topics, links, Formspree id |
 | `data/projects.json` | `now`: projects shown in Recent work |
 
 ## Preview locally
@@ -58,14 +58,12 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
 
 Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 
-**Change a career stop.** Edit `data/site.json` → `career`. Stations are drawn in array order, and the résumé list shows them newest first. The map shows career stops only (no project branch).
-
 ## The companion (Bob)
 
 Ash-look Bob sits on the contact desk (`#rail-desk`, with a visit to `#rail-links`). He types while you type, nods at topic changes, shrugs at errors, works the send, and thumbs-up when it lands. Footer copy links to companion-kit and its `site/` demo; a button hides or shows him.
 
 How it fits together:
-- `app.js` knows nothing about the companion. It fires DOM events: `site:ready`, `site:station`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
+- `app.js` knows nothing about the companion. It fires DOM events: `site:ready`, `site:topic`, `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It also listens for `site:draft` (`{ topic, message }`).
 - The companion mounts after `site:ready`. Only visibility is persisted; motion stays lively (kit still forces `still` under reduced motion).
 
 **Rebuild the companion** (when companion-kit or `scripts/companion-mount.jsx` changes):

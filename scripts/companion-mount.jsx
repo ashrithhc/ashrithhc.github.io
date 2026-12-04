@@ -195,7 +195,7 @@ function Bob() {
         : []),
       { href: '#services', label: 'What I can build' },
       { href: '#work', label: 'Recent work' },
-      { href: '#resume', label: 'Résumé' },
+      { href: '#about', label: 'About me' },
     ];
   }, []);
 
