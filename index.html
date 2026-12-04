@@ -3,121 +3,88 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Ashrith Chinivar · Software products</title>
-  <meta name="description" content="Ashrith Chinivar builds software products and helps with modern workflows.">
+  <title>Ashrith Chinivar · Programmer</title>
+  <meta name="description" content="Ashrith Chinivar, a programmer who builds software with modern AI tools. Available for freelance work.">
   <meta property="og:title" content="Ashrith Chinivar">
-  <meta property="og:description" content="I build software products — and I'm happy to talk if that sounds useful.">
-  <meta name="theme-color" content="#0a2540">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='%230a2540' stroke='%238fd3ff' stroke-width='5'/%3E%3C/svg%3E">
+  <meta property="og:description" content="Programmer. I build software with modern AI tools, freelance.">
+  <meta name="theme-color" content="#efe9dd">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='3' y='3' width='26' height='26' rx='3' fill='%23efe9dd' stroke='%232b2620' stroke-width='3'/%3E%3Cpath d='M10 12l5 4-5 4M17 21h6' stroke='%23b4532a' stroke-width='3' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Newsreader:opsz,wght@6..72,400;6..72,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="assets/css/site.css">
   <link rel="stylesheet" href="assets/vendor/companion/styles.css">
 </head>
 <body>
   <header class="top">
-    <a class="brand" href="#top"><span class="roundel" aria-hidden="true"></span>Ashrith Chinivar</a>
+    <a class="brand" href="#top">~/ashrith</a>
     <nav aria-label="Sections">
-      <a href="#services">Services</a><a href="#work">Work</a><a href="#about">About</a>
-      <a class="nav-cta" href="#contact" data-topic="freelance">Work with me</a>
+      <a href="#about">About</a><a href="#services">Freelance</a><a href="#work">Workbench</a><a href="#contact">Contact</a>
     </nav>
   </header>
 
-  <main>
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="pitch">
-          <p class="welcome" id="welcome"></p>
-          <p class="overview" id="overview"></p>
-          <h1 id="headline"></h1>
-          <p class="intro" id="intro"></p>
-          <div class="ctas">
-            <a class="btn" href="#contact" data-topic="freelance">Get in touch</a>
-            <a class="btn ghost" href="#about">About me</a>
-          </div>
-          <p class="prev"><span>Previously at</span> <span id="previously"></span></p>
-        </div>
-        <ul class="aud" id="engagements" aria-label="Ways we can work together"></ul>
-      </div>
-      <div class="wrap process-wrap">
-        <h2 class="route-title">How a project runs</h2>
-        <ol class="route" id="process"></ol>
+  <main class="wrap">
+    <section class="intro" id="top">
+      <p class="label">Ashrith Chinivar</p>
+      <h1 id="headline"></h1>
+      <p class="lead" id="intro"></p>
+      <p><a class="btn" href="#contact">Get in touch</a></p>
+    </section>
+
+    <section id="about" class="shelf">
+      <h2><span class="label">01</span>About</h2>
+      <div class="cols">
+        <div class="prose" id="about-text"></div>
+        <aside>
+          <h3 class="label">On the shelf</h3>
+          <ul class="plain" id="interests"></ul>
+        </aside>
       </div>
     </section>
 
-    <section id="services" class="band alt">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>What I can build for you</h2>
-          <p>Each one comes from work I've already shipped.</p>
-        </div>
-        <ul class="services" id="service-list"></ul>
-      </div>
+    <section id="services" class="shelf">
+      <h2><span class="label">02</span>Freelance</h2>
+      <p class="note" id="freelance-intro"></p>
+      <ul class="cards" id="options"></ul>
+      <p class="tools"><span class="label">In the toolbox</span> <span id="tools"></span></p>
     </section>
 
-    <section id="work" class="band">
-      <div class="wrap">
-        <div class="sec-head">
-          <h2>Recent work</h2>
-          <p id="now-count"></p>
-        </div>
-        <ol class="strip" id="now"></ol>
-      </div>
+    <section id="work" class="shelf">
+      <h2><span class="label">03</span>On the workbench</h2>
+      <ol class="catalog" id="now"></ol>
     </section>
 
-    <section id="about" class="band alt">
-      <div class="wrap about">
+    <section id="contact" class="shelf">
+      <h2><span class="label">04</span>Contact</h2>
+      <div class="cols">
         <div>
-          <h2>About me</h2>
-          <div class="about-text" id="about-text"></div>
-        </div>
-        <div>
-          <h3>What I'm into</h3>
-          <ul class="interests" id="interests"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="contact" class="band end">
-      <div class="wrap contact">
-        <div>
-          <h2>Let's talk</h2>
-          <p class="warm">Freelance help, a fixed-price build, hourly work, or something else entirely — pick a topic and write. I read every message myself and reply personally.</p>
+          <p class="note">Write about a project, a question, or just to say hello. I read every message and reply myself.</p>
           <ul class="links" id="links"></ul>
           <span class="cp-rail" id="rail-links" aria-hidden="true"></span>
         </div>
         <form id="form" class="form" novalidate>
           <span class="cp-rail" id="rail-desk" aria-hidden="true"></span>
           <fieldset class="topics">
-            <legend>What's on your mind?</legend>
+            <legend class="label">Topic</legend>
             <div id="topics"></div>
           </fieldset>
           <div class="pair">
-            <div><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+            <div><label for="f-name">Name</label><input id="f-name" name="name" autocomplete="name" required></div>
             <div><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
           </div>
-          <label for="f-org">Company or project <span class="opt">(optional)</span></label>
-          <input id="f-org" name="org" autocomplete="organization">
           <label for="f-msg">Message</label>
           <textarea id="f-msg" name="message" rows="5" required></textarea>
           <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-          <button class="btn" type="submit" id="f-send">Send message</button>
+          <button class="btn" type="submit" id="f-send">Send</button>
           <p class="form-note" id="f-note" role="status"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="foot">
-    <div class="wrap companion-wrap" id="companion-note" hidden>
-      <div class="companion-head">
-        <h2>Page companion</h2>
-        <p>Ash-look <b>Bob</b> from <a href="https://github.com/ashrithhc/companion-kit">companion-kit</a> runs the contact desk. Demo and docs live under the kit’s <a href="https://github.com/ashrithhc/companion-kit/tree/main/site"><code>site/</code></a> app (intended GitHub Pages URL: <a href="https://ashrithhc.github.io/companion-kit/">ashrithhc.github.io/companion-kit</a>).</p>
-      </div>
-      <button type="button" class="btn ghost small" id="companion-toggle" data-companion-toggle>Hide Bob</button>
-    </div>
-    <div class="wrap foot-row"><p>© <span id="year"></span> Ashrith Chinivar</p><p><a href="#contact" data-topic="freelance">Available for freelance, contract, or hourly work</a></p></div>
+  <footer class="foot wrap">
+    <p>© <span id="year"></span> Ashrith Chinivar</p>
+    <p id="companion-note" hidden>Bob, the desk helper, is from <a href="https://github.com/ashrithhc/companion-kit">companion-kit</a>. <button type="button" class="linkish" id="companion-toggle" data-companion-toggle>Hide Bob</button></p>
   </footer>
 
   <div id="companion-root"></div>

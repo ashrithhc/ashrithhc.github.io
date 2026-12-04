@@ -193,8 +193,8 @@ function Bob() {
       ...(mail
         ? [{ id: 'mail', label: 'Email me', href: `mailto:${mail}?subject=${encodeURIComponent('Hello')}` }]
         : []),
-      { href: '#services', label: 'What I can build' },
-      { href: '#work', label: 'Recent work' },
+      { href: '#services', label: 'Freelance' },
+      { href: '#work', label: 'Workbench' },
       { href: '#about', label: 'About me' },
     ];
   }, []);

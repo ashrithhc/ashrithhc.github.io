@@ -2,55 +2,32 @@
   "name": "Ashrith Chinivar",
   "github": "ashrithhc",
   "hero": {
-    "welcome": "Hi — I'm Ashrith Chinivar.",
-    "overview": "A bit about my work, some recent projects, and how to reach me. Bob (the ash-look companion at the contact desk) types along while you write.",
-    "headline": "I build software products.",
-    "lead": "I also work well with modern workflows and can help you streamline yours. If something here looks useful, I'd like to hear from you.",
-    "previously": ["Google", "LinkedIn", "Volley Games", "Revic.AI", "Fidelity"]
+    "headline": "Programmer. I build software, mostly with AI tools at the bench.",
+    "lead": "Backend systems, small products and the odd useful tool. I work freelance and use modern AI coding tools to ship faster without skipping the careful parts."
   },
-  "engagements": [
-    { "title": "Freelance", "what": "A software problem you want help with — product, backend, agents, or an MVP.", "cta": "Email me", "channel": "email", "topic": "freelance", "c": "var(--pink)" },
-    { "title": "Contract build", "what": "A tool built for an agreed price, scoped and handed over.", "cta": "Email a brief", "channel": "email", "topic": "contract", "c": "var(--sky)" },
-    { "title": "Hourly or anything else", "what": "Hourly help, a quick question, or just say hello.", "cta": "Open contact", "channel": "contact", "topic": "hello", "href": "#contact", "c": "var(--green)" }
-  ],
-  "services": [
-    { "title": "AI-assisted tools and agents", "c": "var(--pink)",
-      "body": "Assistants and internal tools grounded in your own documents, with retrieval, citations you can check, and multi-agent workflows that hand each task to the right specialist.",
-      "proof": "Built the multi-agent legal system at Nyaya." },
-    { "title": "APIs and backends", "c": "var(--sky)",
-      "body": "GraphQL, gRPC and REST services in Go, Java or TypeScript, including auth, payments, and versioning that doesn't break the people calling you.",
-      "proof": "Identity and payment APIs at Volley, API versioning at LinkedIn." },
-    { "title": "Data pipelines", "c": "var(--green)",
-      "body": "Ingestion that turns messy sources into clean, query-ready tables your product and ML teams can rely on.",
-      "proof": "Medallion data platform on AWS and Databricks at Revic.AI." },
-    { "title": "MVPs, web and mobile", "c": "var(--pink)",
-      "body": "From idea to a working product: web app, Flutter mobile app, backend and deployment, built to be handed over.",
-      "proof": "Marketplaces for parking, local produce and creator sponsorships." },
-    { "title": "Self-hosted and local AI", "c": "var(--sky)",
-      "body": "Private dashboards, Docker stacks and local LLMs on your own hardware, so your data stays with you.",
-      "proof": "My own ops console runs my home server and its agents." },
-    { "title": "Architecture and scaling reviews", "c": "var(--green)",
-      "body": "A second pair of eyes on system design, data stores, on-call and alerting before small problems get expensive.",
-      "proof": "Three years on Google Ads crawl and indexing infrastructure." }
-  ],
-  "process": [
-    { "step": "Intro call", "body": "Thirty minutes on what you need and whether I'm the right fit." },
-    { "step": "Scope", "body": "A short written plan: what we build, in what order, and how we'll know it's done." },
-    { "step": "Build", "body": "Short cycles with a demo every week, in your repo from day one." },
-    { "step": "Handover", "body": "Documentation and a walkthrough so your team can run it without me." }
-  ],
   "about": [
-    "I'm a backend engineer who likes systems that quietly do their job. I've built crawl and indexing pipelines, versioned APIs at scale, and early-stage products from zero — data platforms for AI agents, payments backends, and a legal assistant that backs every citation with retrieved text.",
-    "Outside work I build my own tools. Most of them run on a server at home, talk to local models, and do one job well. I care about AI that shows its sources, APIs that don't break their users, and software small enough to understand."
+    "I'm a backend engineer who likes systems that quietly do their job. Over the years I've built crawl and indexing pipelines, versioned APIs, data platforms, payments backends, and products from a blank repo to their first users.",
+    "These days I work with AI coding agents the way a carpenter works with power tools: they do the heavy cutting, and I measure, check and finish. The result is a working build in days rather than weeks, with tests and docs you can keep.",
+    "Outside client work I build my own tools. Most of them run on a server at home, talk to local models, and do one job well."
   ],
   "interests": [
     "Agentic and retrieval-grounded AI",
     "Self-hosting and local-first software",
-    "Products for India's local markets",
-    "Reading programs and learning tools",
-    "Travel writing and photography",
-    "Vedic astrology as a subject of study"
+    "Small tools that do one job",
+    "Reading, travel writing and photography"
   ],
+  "freelance": {
+    "intro": "Three ways to work together. Each starts with a short call and a written plan.",
+    "options": [
+      { "tag": "01", "title": "Build something new", "topic": "build",
+        "body": "An MVP, internal tool or web app, taken from idea to deployed and handed over with its code and docs." },
+      { "tag": "02", "title": "Add AI to what you have", "topic": "ai",
+        "body": "Assistants grounded in your own documents, agents that automate a workflow, or a review of an AI feature that isn't behaving." },
+      { "tag": "03", "title": "Hourly help", "topic": "hourly",
+        "body": "Pairing, code review, architecture advice, or setting up AI coding tools so your team gets real value from them." }
+    ],
+    "tools": ["Claude Code", "Codex", "Go", "TypeScript", "Python", "Docker", "Local LLMs"]
+  },
   "links": {
     "linkedin": "https://www.linkedin.com/in/ashrithhc",
     "github": "https://github.com/ashrithhc",
@@ -59,9 +36,9 @@
   },
   "formspreeId": "",
   "topics": [
-    { "id": "freelance", "label": "Freelance help", "hint": "What software use case should we solve, roughly when do you need it, and any constraints I should know?" },
-    { "id": "contract", "label": "A fixed-price build", "hint": "What tool do you want built, what's in scope, and what budget or deadline are you working with?" },
-    { "id": "hourly", "label": "Hourly work", "hint": "What do you need help with, and roughly how many hours or how open-ended is it?" },
-    { "id": "hello", "label": "Something else", "hint": "Questions, ideas, or just saying hello." }
+    { "id": "build", "label": "Build something", "hint": "What would you like built, roughly when do you need it, and any constraints I should know?" },
+    { "id": "ai", "label": "AI features", "hint": "What product or workflow is this for, and what should the AI do?" },
+    { "id": "hourly", "label": "Hourly help", "hint": "What do you need help with, and roughly how many hours?" },
+    { "id": "hello", "label": "Just saying hi", "hint": "Questions, ideas, or just hello." }
   ]
 }
