@@ -34,7 +34,7 @@
     "discord": { "username": "", "userId": "" },
     "emailReversed": "moc.liamg@schhtihsa"
   },
-  "formspreeId": "",
+  "formspreeId": "maejwzjo",
   "topics": [
     { "id": "build", "label": "Build something", "hint": "What would you like built, roughly when do you need it, and any constraints I should know?" },
     { "id": "ai", "label": "AI features", "hint": "What product or workflow is this for, and what should the AI do?" },
