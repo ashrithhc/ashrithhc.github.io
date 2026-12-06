@@ -2,10 +2,11 @@
    Rebuild: ./scripts/rebuild-companion.sh
 
    What Bob offers a visitor:
-   - A short guided tour: he walks shelf to shelf and says what each one holds.
+   - Stage director: shelf tour + signature parade (controllers: goTo / play).
+   - Show-me stops: portalTo a shelf, point, and bubble one line.
+   - Ask bar as command palette: type keywords to jump, draft, copy, tour, kit links.
    - Starter messages: pick a freelance option and he drafts the opening lines.
-   - Ask bar: type a question in his menu and he puts it in the contact form.
-   - Contact shortcuts: copy the email, show it, LinkedIn, GitHub.
+   - Contact shortcuts: copy the email, LinkedIn, GitHub.
    - Desk work: types while you type, nods at topics, shrugs at errors, works the send.
    - Memory: points back to where you were, and notices an unsent draft.
    - ⌘/Ctrl+Shift+M opens his menu.
@@ -113,13 +114,65 @@ function topicFor(q) {
   return 'hello';
 }
 
-const TOUR = [
-  { target: '#rail-about', section: '#about', text: 'About: who Ashrith is and how he works with AI tools.' },
-  { target: '#rail-services', section: '#services', text: 'Freelance: three ways to work together. Each card can start a message.' },
-  { target: '#rail-work', section: '#work', text: 'The workbench: what is being built right now. Each one links to its code.' },
-  { target: '#rail-desk', section: '#contact', text: 'And this is my desk. Write here and I will help you send it.' },
+/* Shelf stops: tour lines, parade beats, and show-me bubbles share this cast. */
+const STOPS = [
+  {
+    id: 'about',
+    portalId: 'about',
+    target: '#rail-about',
+    section: '#about',
+    href: '#about',
+    label: 'About',
+    hint: 'Who Ashrith is',
+    text: 'About: who Ashrith is and how he works with AI tools.',
+    keywords: ['about', 'bio', 'who', 'shelf', 'jump', 'show'],
+  },
+  {
+    id: 'services',
+    portalId: 'freelance',
+    target: '#rail-services',
+    section: '#services',
+    href: '#services',
+    label: 'Freelance',
+    hint: 'Ways to work together',
+    text: 'Freelance: three ways to work together. Each card can start a message.',
+    keywords: ['freelance', 'services', 'hire', 'work together', 'shelf', 'jump', 'show'],
+  },
+  {
+    id: 'work',
+    portalId: 'work',
+    target: '#rail-work',
+    section: '#work',
+    href: '#work',
+    label: 'Workbench',
+    hint: 'What is being built',
+    text: 'The workbench: what is being built right now. Each one links to its code.',
+    keywords: ['work', 'workbench', 'projects', 'now', 'shelf', 'jump', 'show'],
+  },
+  {
+    id: 'contact',
+    portalId: 'desk',
+    target: '#rail-desk',
+    section: '#contact',
+    href: '#contact',
+    label: 'Contact',
+    hint: 'The desk where messages land',
+    text: 'And this is my desk. Write here and I will help you send it.',
+    keywords: ['contact', 'desk', 'message', 'write', 'shelf', 'jump', 'show'],
+  },
 ];
+
 const TOUR_STEP_MS = 5200;
+const PARADE_STEP_MS = 4200;
+
+const PORTALS = STOPS.map((s) => ({ id: s.portalId, target: s.target }));
+
+const MENU_LABELS = {
+  askPlaceholder: 'Jump, tour, draft, copy…',
+  askItem: 'Draft a message: “{q}”',
+  page: 'On this page',
+  places: 'Elsewhere',
+};
 
 function useDocEvent(name, handler) {
   const ref = useRef(handler);
@@ -152,38 +205,71 @@ function useShown() {
   return shown;
 }
 
-/* Walks the shelves one by one. Picking a topic, drafting or sending cancels it. */
-function useTour(say) {
+/**
+ * Stage director: sequences that use the companion controller already in the kit
+ * (goTo + play). Cancelled when the visitor picks a topic, drafts, or sends.
+ */
+function useStageDirector(say) {
   const timers = useRef([]);
   const stop = useCallback(() => {
     timers.current.forEach(clearTimeout);
     timers.current = [];
   }, []);
-  const start = useCallback(() => {
-    stop();
-    TOUR.forEach((step, i) => {
-      timers.current.push(
-        setTimeout(() => {
-          if (!document.querySelector(step.target)) return;
-          showShelf(step.section);
-          // Let the scroll settle before walking over.
-          timers.current.push(
-            setTimeout(() => {
-              ctl.goTo(step.target, { then: i === TOUR.length - 1 ? 'thumbsUp' : 'point', dwellMs: TOUR_STEP_MS - 600 });
-              say(step.text, TOUR_STEP_MS - 400);
-            }, reduced() ? 0 : 500),
-          );
-        }, i * TOUR_STEP_MS),
-      );
-    });
-  }, [say, stop]);
+
+  const runSteps = useCallback(
+    (steps, stepMs) => {
+      stop();
+      steps.forEach((step, i) => {
+        timers.current.push(
+          setTimeout(() => {
+            if (!document.querySelector(step.target)) return;
+            showShelf(step.section);
+            timers.current.push(
+              setTimeout(() => {
+                const last = i === steps.length - 1;
+                ctl.goTo(step.target, {
+                  then: step.then ?? (last ? 'signature' : 'point'),
+                  dwellMs: stepMs - 600,
+                });
+                if (step.text) say(step.text, stepMs - 400);
+              }, reduced() ? 0 : 500),
+            );
+          }, i * stepMs),
+        );
+      });
+    },
+    [say, stop],
+  );
+
+  const startTour = useCallback(() => {
+    runSteps(
+      STOPS.map((s, i) => ({
+        ...s,
+        then: i === STOPS.length - 1 ? 'thumbsUp' : 'point',
+      })),
+      TOUR_STEP_MS,
+    );
+  }, [runSteps]);
+
+  /* Signature parade: walk each plank and play Bob's signature (thumbs up). */
+  const startParade = useCallback(() => {
+    runSteps(
+      STOPS.map((s) => ({
+        ...s,
+        then: 'signature',
+        text: `${s.label}: thumbs up from this shelf.`,
+      })),
+      PARADE_STEP_MS,
+    );
+  }, [runSteps]);
+
   useEffect(() => stop, [stop]);
-  return [start, stop];
+  return { startTour, startParade, stop };
 }
 
 function Bob() {
   const [cue, say] = useCue(8000);
-  const [startTour, stopTour] = useTour(say);
+  const director = useStageDirector(say);
   const typing = useRef({ on: false, timer: 0 });
   const perches = useMemo(
     () => [
@@ -197,7 +283,7 @@ function Bob() {
   );
   // Kit defaults for bob: busy → work (types), success → thumbsUp, error → shrug.
   // cue: 'none' — the bubble must not replace the thumbs-up / shrug it accompanies.
-  const acts = useMemo(() => ({ click: 'menu+react', select: 'nod', idle: 'none', cue: 'none'}), []);
+  const acts = useMemo(() => ({ click: 'menu+react', select: 'nod', idle: 'none', cue: 'none' }), []);
 
   const stopTyping = useCallback(() => {
     clearTimeout(typing.current.timer);
@@ -231,13 +317,13 @@ function Bob() {
   useDocEvent('site:topic', (e) => {
     const d = e.detail || {};
     if (d.from === 'link') {
-      stopTour();
+      director.stop();
       ctl.goTo('#rail-desk', { then: 'nod', dwellMs: 9000 });
       say(TOPIC_TIPS[d.id] || null);
     } else if (!typing.current.on) ctl.play('nod');
   });
   useDocEvent('site:draft', (e) => {
-    stopTour();
+    director.stop();
     setTimeout(() => {
       if (!typing.current.on && !ctl.isBusy()) ctl.goTo('#rail-desk', { then: 'nod', dwellMs: 9000 });
     }, 700);
@@ -246,7 +332,7 @@ function Bob() {
   useDocEvent('site:contact', (e) => {
     const d = e.detail || {};
     stopTyping();
-    stopTour();
+    director.stop();
     switch (d.state) {
       case 'invalid':
         ctl.emit('error');
@@ -282,43 +368,115 @@ function Bob() {
     }
   }, [say]);
 
+  /* Show-me: kit portalTo + point (via portalId), host scrolls and bubbles. */
+  const showMe = useCallback(
+    (stop) => {
+      director.stop();
+      showShelf(stop.section);
+      history.replaceState(null, '', stop.href);
+      say(stop.text, 6500);
+    },
+    [director, say],
+  );
+
   const getMenuItems = useCallback(() => {
     const s = site();
     const mail = emailAddress();
     const options = s.freelance?.options || [];
     return [
-      { id: 'tour', label: 'Show me around', hint: 'A quick walk past each shelf', icon: '→', section: 'page', act: 'none', keywords: ['tour', 'help', 'guide'], onSelect: startTour },
+      {
+        id: 'tour',
+        label: 'Show me around',
+        hint: 'Shelf tour — walk each plank',
+        icon: '→',
+        section: 'page',
+        act: 'none',
+        keywords: ['tour', 'around', 'guide', 'walk', 'shelves', 'help'],
+        onSelect: director.startTour,
+      },
+      {
+        id: 'parade',
+        label: 'Signature parade',
+        hint: 'Thumbs up on every shelf',
+        icon: '★',
+        section: 'page',
+        act: 'none',
+        keywords: ['parade', 'signature', 'thumbs', 'show', 'cast'],
+        onSelect: director.startParade,
+      },
+      ...STOPS.map((stop) => ({
+        id: 'show-' + stop.id,
+        label: `Show me ${stop.label}`,
+        hint: stop.hint,
+        icon: '◎',
+        section: 'page',
+        act: 'none',
+        portalId: stop.portalId,
+        keywords: stop.keywords,
+        onSelect: () => showMe(stop),
+      })),
       ...options.map((o) => ({
         id: 'start-' + o.topic,
         label: o.title,
         hint: 'Start a message about this',
         icon: o.tag,
         section: 'page',
-        keywords: ['freelance', 'hire', 'project', o.topic],
+        keywords: ['freelance', 'hire', 'project', 'draft', 'start', o.topic],
         // Only draft opening lines into an empty box; never pile them onto what the visitor wrote.
         onSelect: () => draft(o.topic, document.getElementById('f-msg')?.value.trim() ? '' : STARTERS[o.topic] || ''),
       })),
-      { id: 'hello', label: 'Just say hi', hint: 'Open a blank message', icon: '✎', section: 'page', keywords: ['hello', 'contact', 'message'], onSelect: () => draft('hello') },
-      ...(mail ? [{ id: 'copy-mail', label: 'Copy email address', icon: '@', section: 'page', act: 'none', keywords: ['email', 'mail', 'contact'], onSelect: copyEmail }] : []),
-      { id: 'about', label: 'About', href: '#about', target: '#rail-about' },
-      { id: 'services', label: 'Freelance', href: '#services', target: '#rail-services' },
-      { id: 'work', label: 'Workbench', href: '#work', target: '#rail-work' },
-      { id: 'contact', label: 'Contact', href: '#contact', target: '#rail-desk' },
-      { id: 'li', label: 'LinkedIn', href: s.links?.linkedin, keywords: ['social'] },
-      { id: 'gh', label: 'GitHub', href: s.links?.github, keywords: ['code', 'repos'] },
-      { id: 'kit-demo', label: 'Meet the other companions', hint: 'companion-kit live demo', href: KIT_DEMO, keywords: ['bob', 'companion', 'demo'] },
-      { id: 'kit-docs', label: 'How I am built', hint: 'companion-kit on GitHub', href: KIT_DOCS, keywords: ['bob', 'companion', 'docs'] },
+      {
+        id: 'hello',
+        label: 'Just say hi',
+        hint: 'Open a blank message',
+        icon: '✎',
+        section: 'page',
+        keywords: ['hello', 'contact', 'message', 'draft', 'hi'],
+        onSelect: () => draft('hello'),
+      },
+      ...(mail
+        ? [
+            {
+              id: 'copy-mail',
+              label: 'Copy email address',
+              icon: '@',
+              section: 'page',
+              act: 'none',
+              keywords: ['email', 'mail', 'copy', 'contact', 'address'],
+              onSelect: copyEmail,
+            },
+          ]
+        : []),
+      {
+        id: 'kit-demo',
+        label: 'Meet the other companions',
+        hint: 'companion-kit live demo',
+        section: 'page',
+        act: 'none',
+        keywords: ['kit', 'demo', 'cast', 'companions', 'bob', 'parade', 'stage'],
+        onSelect: () => {
+          say('That is the full Pages cast on companion-kit.');
+          navigate(KIT_DEMO);
+        },
+      },
+      {
+        id: 'kit-docs',
+        label: 'How I am built',
+        hint: 'companion-kit on GitHub',
+        href: KIT_DOCS,
+        keywords: ['kit', 'docs', 'github', 'built', 'companion', 'readme'],
+      },
+      { id: 'li', label: 'LinkedIn', href: s.links?.linkedin, keywords: ['social', 'linkedin'] },
+      { id: 'gh', label: 'GitHub', href: s.links?.github, keywords: ['code', 'repos', 'github'] },
     ];
-  }, [copyEmail, startTour]);
+  }, [copyEmail, director.startParade, director.startTour, showMe, say]);
 
-  const onAsk = useCallback(
-    (q) => {
-      const text = q.trim();
-      if (!text) return;
-      draft(topicFor(text), text);
-    },
-    [],
-  );
+  /* Unmatched ask-bar text becomes a contact draft — no model required. */
+  const onAsk = useCallback((q) => {
+    const text = q.trim();
+    if (!text) return;
+    draft(topicFor(text), text);
+  }, []);
 
   return (
     <CompanionHost
@@ -331,11 +489,13 @@ function Bob() {
       size={0.82}
       className="cp-cast-desk"
       greeting="Hi, I'm Bob. I keep the shelves here."
-      menuOverview="Ask me something and I will put it in a message to Ashrith, or pick one below."
+      menuOverview="Type to jump, tour, draft, or copy — or pick a row below."
       menuLayout="ask"
+      menuLabels={MENU_LABELS}
       onAsk={onAsk}
       getMenuItems={getMenuItems}
       onNavigate={navigate}
+      portals={PORTALS}
       kitItems={['quiet', 'home', 'hide']}
       menuLabel="Bob, the shelf keeper"
       acts={acts}

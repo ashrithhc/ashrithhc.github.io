@@ -58,12 +58,14 @@ Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
 
 ## The companion (Bob)
 
-Bob is the shelf keeper. His home is the About plank (`#rail-about`); he visits the Freelance and Workbench planks and the contact desk (`#rail-desk`). Click him or press ⌘/Ctrl+Shift+M for his menu:
+Bob is the shelf keeper and primary guided navigator (the top header keeps only quiet section links for no-JS / a11y). His home is the About plank (`#rail-about`); he visits the Freelance and Workbench planks and the contact desk (`#rail-desk`). Click him or press ⌘/Ctrl+Shift+M for his menu:
 
-- **Ask bar**: type a question and he puts it in the contact form, with a topic guessed from the words.
-- **Show me around**: he walks each shelf in turn and says what it holds.
+- **Ask bar (command palette)**: type keywords to filter jumps, tour, parade, draft, copy email, or kit links. Unmatched text becomes a contact draft (no model).
+- **Show me around**: stage-director shelf tour — he walks each plank and says what it holds.
+- **Signature parade**: he visits every shelf and plays his signature (thumbs up).
+- **Show-me stops**: About / Freelance / Workbench / Contact portal to the plank, point, and bubble one line.
 - **Freelance options**: each one picks the topic and drafts opening lines (only into an empty message box).
-- **Contact**: copy the email address, LinkedIn, GitHub, and the companion-kit demo and docs.
+- **Elsewhere**: LinkedIn, GitHub, companion-kit demo and docs.
 
 He also types while you type, nods at topics, shrugs at errors, works the send and gives a thumbs-up when it lands. "Ask about this" on a card walks him to the desk with a tip. Kit memory recalls the last place picked from his menu, and he points out an unsent draft on return.
 

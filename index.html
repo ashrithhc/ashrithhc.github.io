@@ -18,7 +18,8 @@
 <body>
   <header class="top">
     <a class="brand" href="#top">~/ashrith</a>
-    <nav aria-label="Sections">
+    <!-- Minimal section jumps for no-JS / a11y; Bob's ask bar is the guided path. -->
+    <nav class="top-fallback" aria-label="Sections">
       <a href="#about">About</a><a href="#services">Freelance</a><a href="#work">Workbench</a><a href="#contact">Contact</a>
     </nav>
   </header>
@@ -86,7 +87,7 @@
 
   <footer class="foot wrap">
     <p>© <span id="year"></span> Ashrith Chinivar</p>
-    <p id="companion-note" hidden>Bob keeps the shelves. Click him or press <kbd>⌘/Ctrl ⇧ M</kbd>. He comes from companion-kit: <a href="https://ashrithhc.github.io/companion-kit/demo/">live demo</a> · <a href="https://github.com/ashrithhc/companion-kit#readme">docs on GitHub</a>. <button type="button" class="linkish" id="companion-toggle" data-companion-toggle>Hide Bob</button></p>
+    <p id="companion-note" hidden>Bob keeps the shelves — ask bar jumps, show-me stops, and tours. Click him or press <kbd>⌘/Ctrl ⇧ M</kbd>. From companion-kit: <a href="https://ashrithhc.github.io/companion-kit/demo/">live demo</a> · <a href="https://github.com/ashrithhc/companion-kit#readme">docs on GitHub</a>. <button type="button" class="linkish" id="companion-toggle" data-companion-toggle>Hide Bob</button></p>
   </footer>
 
   <div id="companion-root"></div>
