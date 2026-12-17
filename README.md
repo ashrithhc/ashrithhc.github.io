@@ -1,31 +1,21 @@
 # ashrithhc.github.io
 
-Personal site: a one-page site on GitHub Pages with a library/garage look (paper, pegboard, shelf planks, index cards). Four shelves: About, Freelance, Workbench (current projects) and Contact. One [companion-kit](https://github.com/ashrithhc/companion-kit) avatar, **Bob** in the **ash** look, keeps the shelves.
+Personal site: one page on GitHub Pages. An illustrated wooden shelf holds six things; pick one up to read about it. A lamp cord switches to evening light, and a fill-in-the-blanks letter at the bottom is the contact form.
 
-Plain HTML, CSS and JavaScript for the site shell. The companion is a vendored browser bundle of `@ashrithhc/companion-react` (React + kit). Copy edits need no build step.
-
-## companion-kit links
-
-| Link | What it is |
-|---|---|
-| [ashrithhc.github.io/companion-kit/demo/](https://ashrithhc.github.io/companion-kit/demo/) | Live demo of the companion cast (linked from the footer, the Workbench entry and Bob's menu) |
-| [github.com/ashrithhc/companion-kit](https://github.com/ashrithhc/companion-kit#readme) | Repo README and docs |
-| [ashrithhc.github.io/companion-kit](https://ashrithhc.github.io/companion-kit/) | Docs site root |
-
-The `/demo/` path comes from the kit's dual Pages layout (docs at the root, cast at `/demo`). It 404s until that change is merged to the kit's `main` and Pages redeploys.
+Plain HTML, CSS and JavaScript, no build step. **Bob**, from [companion-kit](https://github.com/ashrithhc/companion-kit), stands in the bottom-right corner and gives a short overview of the page when clicked.
 
 ## Layout
 
 | Path | What it holds |
 |---|---|
-| `index.html` | Page shell and section markup |
-| `assets/css/site.css` | Site styles (+ companion host theme tokens) |
-| `assets/js/app.js` | Renders every section from the JSON, plus the contact form |
-| `assets/vendor/companion/` | Vendored companion CSS + IIFE bundle |
-| `scripts/companion-mount.jsx` | Source entry for the companion bundle: Bob, the shelf keeper |
-| `scripts/rebuild-companion.sh` | Rebuilds the vendor bundle from `~/workspace/companion-kit` |
-| `data/site.json` | Page copy: hero, about, interests, freelance options and toolbox, topics, links, Formspree id |
-| `data/projects.json` | `now`: projects shown on the Workbench |
+| `index.html` | Page shell and the letter |
+| `data/site.json` | The words: opening line, shelf, letter topics, links, Formspree id |
+| `assets/js/app.js` | Renders the shelf and notes, lamp, letter |
+| `assets/js/art.js` | SVG drawings for the things on the shelf |
+| `assets/css/site.css` | Styles, including `.night` |
+| `assets/img/bob.svg` | Still of Bob: favicon and the letter's stamp |
+| `scripts/companion-mount.jsx` | Source for Bob, including his overview text |
+| `scripts/rebuild-companion.sh` | Rebuilds `assets/vendor/companion/` from `~/workspace/companion-kit` |
 
 ## Preview locally
 
@@ -33,56 +23,36 @@ The `/demo/` path comes from the kit's dual Pages layout (docs at the root, cast
 python3 -m http.server 8000   # then open http://localhost:8000
 ```
 
-The page loads its JSON with `fetch`, so opening `index.html` directly as a file won't work. Serve the folder over HTTP.
+The page loads its JSON with `fetch`, so opening `index.html` directly as a file won't work.
 
 ## Updating
 
-**Add or change a project.** Edit `data/projects.json` → `now`:
+**Change the words.** Edit `data/site.json`. `hello` is the opening line.
+
+**Change the shelf.** Each entry in `shelf` is one thing:
 
 ```json
-{ "id": "newthing", "name": "NewThing", "repo": "NewThing",
-  "status": "Active", "started": "2026-12", "stack": ["Go"],
-  "blurb": "One or two sentences." }
+{ "id": "newthing", "art": "box", "label": "NewThing",
+  "title": "What the note says in large type.",
+  "body": ["One string per paragraph."],
+  "links": [{ "label": "Read the code", "href": "https://…" },
+            { "label": "Ask me about it", "topic": "hello", "message": "Opening words of the letter." }] }
 ```
 
-- Only projects with `"status": "Active"` appear. Each links to its GitHub repo; add `"demo": "<url>"` for a live-demo link too.
-- Change the status to anything else (`Paused`, `Shipped`…) to hide a project without deleting it.
+- `art` names a drawing in `art.js` (an unknown name falls back to the box).
+- A link has either an `href` or a `topic`, which must match an id in `topics`. `message` is optional. It can replace another link's `message`, never a visitor's own words.
+- `/#<id>` opens the page with that thing picked up.
+- The shelf is laid out for six things. With a different number, change the column count in `.shelf`.
+- Link only to public repos: Nyaya, ParrotMail and BobsConsole are private, so visitors get a 404.
 
-**Change the copy.** Every sentence on the page lives in `data/site.json`:
-- `hero`: `headline` and `lead`.
-- `about` (one string per paragraph) and `interests` ("On the shelf").
-- `freelance`: `intro`, the three `options` (each `topic` must match a `topics` id) and the `tools` chips.
-- `topics`: the contact form's topic chips, and the message placeholder shown for each.
+**Change Bob.** Edit `scripts/companion-mount.jsx`, then run `./scripts/rebuild-companion.sh` (`COMPANION_KIT=/path` if the kit lives elsewhere).
 
-Any link with `data-topic="<id>"` in `index.html` also pre-selects a topic.
+**Contact settings** (`data/site.json`):
+- `formspreeId`: create a free form at formspree.io and paste the id (the part after `/f/`). While it's empty, the letter opens in the visitor's email app instead.
+- `links.discord`: a numeric `userId` links to your profile, `username` alone shows as text. Leave both empty to hide it.
+- The email address is stored reversed and shown only after a click, which keeps simple scrapers away.
 
-## The companion (Bob)
-
-Bob is the shelf keeper. His home is the About plank (`#rail-about`); he visits the Freelance and Workbench planks and the contact desk (`#rail-desk`). Click him or press ⌘/Ctrl+Shift+M for his menu:
-
-- **Ask bar**: type a question and he puts it in the contact form, with a topic guessed from the words.
-- **Show me around**: he walks each shelf in turn and says what it holds.
-- **Freelance options**: each one picks the topic and drafts opening lines (only into an empty message box).
-- **Contact**: copy the email address, LinkedIn, GitHub, and the companion-kit demo and docs.
-
-He also types while you type, nods at topics, shrugs at errors, works the send and gives a thumbs-up when it lands. "Ask about this" on a card walks him to the desk with a tip. Kit memory recalls the last place picked from his menu, and he points out an unsent draft on return.
-
-How it fits together:
-- `app.js` knows nothing about the companion. It fires DOM events: `site:ready`, `site:topic` (`{ id, from }`), `site:contact` (`invalid` / `sending` with a promise / `sent` / `failed` / `mailto`). It listens for `site:draft` (`{ topic, message }`).
-- `app.js` keeps an unsent draft in localStorage (`ashrithhc.github.io.draft`) and clears it after sending.
-- Only Bob's visibility is persisted; motion stays lively (the kit still forces `still` under reduced motion).
-
-**Rebuild the companion** (when companion-kit or `scripts/companion-mount.jsx` changes):
-
-```bash
-./scripts/rebuild-companion.sh
-# or: COMPANION_KIT=/path/to/companion-kit ./scripts/rebuild-companion.sh
-```
-
-**Contact settings** (`data/site.json` → `links` / `formspreeId`):
-- `formspreeId`: create a free form at formspree.io and paste the id (the part after `/f/`). While it's empty, the form opens the visitor's email app instead.
-- `discord.userId` (a numeric id: in Discord, turn on Developer Mode, then right-click yourself and choose Copy User ID) links to your profile. `discord.username` alone shows a copy button. Leave both empty to hide Discord.
-- The email address is stored reversed and only shown after a click, which keeps simple scrapers away.
+An unsent letter is kept in the visitor's own browser (`localStorage`) and cleared once Formspree confirms it was sent.
 
 ## Deploy
 

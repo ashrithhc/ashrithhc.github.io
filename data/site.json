@@ -1,44 +1,75 @@
 {
-  "name": "Ashrith Chinivar",
-  "github": "ashrithhc",
-  "hero": {
-    "headline": "Programmer. I build software, mostly with AI tools at the bench.",
-    "lead": "Backend systems, small products and the odd useful tool. I work freelance and use modern AI coding tools to ship faster without skipping the careful parts."
-  },
-  "about": [
-    "I'm a backend engineer who likes systems that quietly do their job. Over the years I've built crawl and indexing pipelines, versioned APIs, data platforms, payments backends, and products from a blank repo to their first users.",
-    "These days I work with AI coding agents the way a carpenter works with power tools: they do the heavy cutting, and I measure, check and finish. The result is a working build in days rather than weeks, with tests and docs you can keep.",
-    "Outside client work I build my own tools. Most of them run on a server at home, talk to local models, and do one job well."
+  "hello": "Hi, I’m Ashrith. I build backends, and odd little tools for fun. This is my shelf. Pick something up.",
+  "shelf": [
+    {
+      "id": "hire", "art": "toolbox", "label": "Hire me",
+      "title": "Need something built?",
+      "body": [
+        "I freelance. I can build the whole thing, add AI to a thing you already have, or find out why the AI you added keeps making things up. Or borrow me by the hour.",
+        "AI agents do the heavy cutting. I measure, check and finish. You keep the code, the tests and the docs."
+      ],
+      "links": [{ "label": "Write me a letter", "topic": "build" }]
+    },
+    {
+      "id": "nyaya", "art": "lawbooks", "label": "Nyaya",
+      "title": "It looks up the law before it answers.",
+      "body": [
+        "Ask Nyaya a legal question and it replies the way a lawyer would: the issue, the rule, how it applies, and the best argument against you.",
+        "Every citation is checked against the actual statute. No quoting from memory."
+      ],
+      "links": [{ "label": "Ask me for a walkthrough", "topic": "hello", "message": "I’d like a walkthrough of Nyaya." }]
+    },
+    {
+      "id": "parrotmail", "art": "fax", "label": "ParrotMail",
+      "title": "Yes, fax. People still need to send one.",
+      "body": [
+        "ParrotMail is for sending and receiving faxes without owning a fax machine, and for getting a PDF signed without making anyone open an account.",
+        "The parrot was not strictly necessary."
+      ],
+      "links": [{ "label": "Ask me for a walkthrough", "topic": "hello", "message": "I’d like a walkthrough of ParrotMail." }]
+    },
+    {
+      "id": "bobsconsole", "art": "monitor", "label": "BobsConsole",
+      "title": "I keep a server at home. This keeps an eye on it.",
+      "body": [
+        "It watches the machine, the containers and the AI models running on it. It also holds my to-do list, which my coding agents read and tick off.",
+        "It is the most reliable colleague I have."
+      ],
+      "links": [{ "label": "Ask me for a walkthrough", "topic": "hello", "message": "I’d like a walkthrough of BobsConsole." }]
+    },
+    {
+      "id": "companion-kit", "art": "box", "label": "companion-kit",
+      "title": "The box Bob came in.",
+      "body": [
+        "Bob is the small man in the corner of this page. He comes from companion-kit, a library for putting a little animated guide in your web app.",
+        "He has colleagues, including a wizard and a butterfly. You can take them home."
+      ],
+      "links": [
+        { "label": "Meet the others", "href": "https://ashrithhc.github.io/companion-kit/demo/" },
+        { "label": "Read the code", "href": "https://github.com/ashrithhc/companion-kit#readme" }
+      ]
+    },
+    {
+      "id": "off-hours", "art": "camera", "label": "Off hours",
+      "title": "Then I shut the laptop.",
+      "body": [
+        "I read, I travel and write about it, and I take photographs along the way.",
+        "If you have a book to recommend, that counts as a good reason to write."
+      ],
+      "links": [{ "label": "Recommend a book", "topic": "hello", "message": "You should read " }]
+    }
   ],
-  "interests": [
-    "Agentic and retrieval-grounded AI",
-    "Self-hosting and local-first software",
-    "Small tools that do one job",
-    "Reading, travel writing and photography"
+  "topics": [
+    { "id": "build", "label": "I’d like something built.", "subject": "Build something", "hint": "What it is, and roughly when you need it." },
+    { "id": "ai", "label": "I’d like AI in something I have.", "subject": "AI features", "hint": "What you have now, and what the AI should do." },
+    { "id": "hourly", "label": "I could use a few hours of help.", "subject": "Hourly help", "hint": "What you’re stuck on, and roughly how many hours." },
+    { "id": "hello", "label": "I just wanted to say hi.", "subject": "Hello", "hint": "Questions, ideas, books." }
   ],
-  "freelance": {
-    "intro": "Three ways to work together. Each starts with a short call and a written plan.",
-    "options": [
-      { "tag": "01", "title": "Build something new", "topic": "build",
-        "body": "An MVP, internal tool or web app, taken from idea to deployed and handed over with its code and docs." },
-      { "tag": "02", "title": "Add AI to what you have", "topic": "ai",
-        "body": "Assistants grounded in your own documents, agents that automate a workflow, or a review of an AI feature that isn't behaving." },
-      { "tag": "03", "title": "Hourly help", "topic": "hourly",
-        "body": "Pairing, code review, architecture advice, or setting up AI coding tools so your team gets real value from them." }
-    ],
-    "tools": ["Claude Code", "Codex", "Go", "TypeScript", "Python", "Docker", "Local LLMs"]
-  },
   "links": {
     "linkedin": "https://www.linkedin.com/in/ashrithhc",
     "github": "https://github.com/ashrithhc",
     "discord": { "username": "", "userId": "" },
-    "emailReversed": "moc.liamg@schhtihsa"
+    "emailReversed": "moc.liamg@schhtirhsa"
   },
-  "formspreeId": "maejwzjo",
-  "topics": [
-    { "id": "build", "label": "Build something", "hint": "What would you like built, roughly when do you need it, and any constraints I should know?" },
-    { "id": "ai", "label": "AI features", "hint": "What product or workflow is this for, and what should the AI do?" },
-    { "id": "hourly", "label": "Hourly help", "hint": "What do you need help with, and roughly how many hours?" },
-    { "id": "hello", "label": "Just saying hi", "hint": "Questions, ideas, or just hello." }
-  ]
+  "formspreeId": "maejwzjo"
 }
