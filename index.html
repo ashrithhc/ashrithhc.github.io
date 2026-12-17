@@ -24,11 +24,12 @@
     <header class="wrap top"><b>Ashrith Chinivar</b><a href="#contact">Write to me</a></header>
     <main class="wrap">
       <h1 id="hello"></h1>
-      <noscript><p>The shelf needs JavaScript. Without it, find me on <a href="https://github.com/ashrithhc">GitHub</a> or <a href="https://www.linkedin.com/in/ashrithhc">LinkedIn</a>.</p></noscript>
+      <noscript><p>The shelf and the letter need JavaScript. Without it, find me on <a href="https://github.com/ashrithhc">GitHub</a> or <a href="https://www.linkedin.com/in/ashrithhc">LinkedIn</a>.</p></noscript>
       <div class="shelf" id="shelf"></div>
+      <p class="sr-only" id="picked" role="status"></p>
       <div id="note-home">
         <div class="stringline" aria-hidden="true"><i id="string"></i></div>
-        <section class="note" id="note" aria-live="polite" hidden></section>
+        <section class="note" id="note" aria-label="About this thing" hidden></section>
       </div>
     </main>
   </div>
@@ -43,7 +44,7 @@
       <textarea id="f-msg" name="message" rows="3" required></textarea>
       <p><label for="f-email">Write back to me at</label> <input id="f-email" name="email" type="email" autocomplete="email" placeholder="you@example.com" required><span class="pt">.</span></p>
       <input type="text" name="_gotcha" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
-      <button class="send" type="submit" id="f-send">Send the letter</button>
+      <button class="send" type="submit" id="f-send" disabled>Send the letter</button>
       <p class="form-note" id="f-note" role="status"></p>
     </form>
     <footer class="foot">

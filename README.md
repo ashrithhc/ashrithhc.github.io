@@ -40,7 +40,7 @@ The page loads its JSON with `fetch`, so opening `index.html` directly as a file
 ```
 
 - `art` names a drawing in `art.js` (an unknown name falls back to the box).
-- A link has either an `href` or a `topic`, which must match an id in `topics`. `message` is optional and never overwrites what a visitor has written.
+- A link has either an `href` or a `topic`, which must match an id in `topics`. `message` is optional. It can replace another link's `message`, never a visitor's own words.
 - `/#<id>` opens the page with that thing picked up.
 - The shelf is laid out for six things. With a different number, change the column count in `.shelf`.
 - Link only to public repos: Nyaya, ParrotMail and BobsConsole are private, so visitors get a 404.

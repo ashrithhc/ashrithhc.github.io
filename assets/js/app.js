@@ -57,6 +57,7 @@
         ? `<a href="${esc(l.href)}">${esc(l.label)}</a>`
         : `<a href="#contact" data-topic="${esc(l.topic)}" data-message="${esc(l.message)}">${esc(l.label)}</a>`)).join('')}</p></div>`;
     placeNote();
+    if (!quiet) $('picked').textContent = t.title;
     // The note may have moved out from above this row; keep what was tapped under the finger.
     const shift = el.getBoundingClientRect().top - before;
     if (!quiet && Math.abs(shift) > 1) window.scrollBy({ top: shift, behavior: 'instant' });
@@ -112,22 +113,32 @@
     } catch { /* ignore a bad draft */ }
     form.addEventListener('input', saveDraft);
 
-    /* A note's link starts a letter about it. Never touches what the visitor already wrote. */
+    /* A note's link starts a letter about it. It may replace another note's opening words, never the visitor's own. */
+    const openers = new Set(site.shelf.flatMap((t) => t.links.map((l) => l.message)).filter(Boolean));
     document.addEventListener('click', (e) => {
       const a = e.target.closest('[data-topic]');
-      if (!a || msg.value.trim()) return;
+      if (!a || (msg.value.trim() && !openers.has(msg.value))) return;
       setTopic(a.dataset.topic);
-      if (a.dataset.message) { msg.value = a.dataset.message; saveDraft(); }
+      msg.value = a.dataset.message;
     });
 
+    const clearErrors = () => form.querySelectorAll('[aria-invalid]').forEach((f) => { f.removeAttribute('aria-invalid'); f.removeAttribute('aria-describedby'); });
+    form.addEventListener('input', clearErrors);
     form.addEventListener('submit', async (e) => {
       e.preventDefault();
+      clearErrors();
       const data = Object.fromEntries(new FormData(form));
       if (data._gotcha) { form.reset(); say('Thanks!'); return; }
       const bad = !data.name.trim() ? ['f-name', 'Add your name so I know who’s writing.']
         : !data.message.trim() ? ['f-msg', 'Add a line about what’s on your mind.']
         : !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email) ? ['f-email', 'Add an email address I can reply to.'] : null;
-      if (bad) { say(bad[1], true); $(bad[0]).focus(); return; }
+      if (bad) {
+        const field = $(bad[0]);
+        say(bad[1], true);
+        field.setAttribute('aria-invalid', 'true'); field.setAttribute('aria-describedby', 'f-note');
+        field.focus();
+        return;
+      }
       const topic = topicOf(data.topic).subject, subject = `${topic}: ${data.name}`;
       if (!site.formspreeId) {
         const body = `${data.message}\n\n${data.name} <${data.email}>`;
@@ -150,6 +161,7 @@
         say('That didn’t send. Try again, or use the email link below.', true);
       } finally { btn.disabled = false; }
     });
+    btn.disabled = false; // off in the HTML, so a letter can't be submitted before this handler exists
   }
 
   async function boot() {
@@ -157,9 +169,9 @@
     try {
       const r = await fetch('data/site.json', { cache: 'no-cache' });
       if (!r.ok) throw new Error(String(r.status));
-      site = window.__SITE__ = await r.json();
+      site = await r.json();
     } catch {
-      $('hello').textContent = 'The shelf didn’t load. Refresh the page to try again.';
+      $('hello').textContent = 'The shelf and the letter didn’t load. Refresh the page to try again.';
       return;
     }
     renderShelf(); initLetter(); renderLinks();

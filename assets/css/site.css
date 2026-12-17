@@ -23,7 +23,10 @@ h1,h2,p{margin:0}
 a{color:inherit;text-underline-offset:4px;text-decoration-thickness:1px}
 button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:0}
 :focus-visible{outline:3px solid var(--rust);outline-offset:4px;border-radius:4px}
+.night .room :focus-visible{outline-color:#f0cf8d}
+.night .note :focus-visible{outline-color:var(--rust)}
 [hidden]{display:none!important}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .wrap{width:min(1180px,100% - 40px);margin-inline:auto}
 
 /* ---------- the room ---------- */
@@ -92,14 +95,14 @@ h1{font-size:clamp(27px,3.5vw,44px);line-height:1.18;letter-spacing:-.015em;font
   background:var(--card);color:var(--ink);border-radius:4px;font-size:clamp(20px,2.3vw,26px);line-height:1.9}
 .stamp{position:absolute;right:26px;top:22px;width:74px;padding:6px 10px 0;transform:rotate(4deg);background:#fff;border:5px dotted var(--card);outline:1px solid var(--rule)}
 .stamp img{display:block;width:100%;height:auto}
-.letter :is(input,select,textarea){max-width:100%;padding:0 4px;font:inherit;font-style:italic;line-height:1.35;color:#8d3c19;background:none;border:0;border-bottom:2px solid #c9b99c;border-radius:0}
+.letter :is(input,select,textarea){max-width:100%;padding:0 4px;font:inherit;font-style:italic;line-height:1.35;color:#8d3c19;background:none;border:0;border-bottom:2px solid #8a7a60;border-radius:0}
 .letter input{width:9.5em}
 .letter input[type=email]{width:13em}
 .letter select{cursor:pointer}
 .letter option{background:var(--card)}
 .letter textarea{display:block;width:100%;margin:10px 0 14px;resize:vertical;min-height:4.5em;line-height:1.5;border:0;
-  background:repeating-linear-gradient(transparent 0 calc(1.5em - 2px),#d9cdb6 calc(1.5em - 2px) 1.5em) local}
-.letter ::placeholder{color:#7d6f5b;opacity:1}
+  background:repeating-linear-gradient(transparent 0 calc(1.5em - 2px),#8a7a60 calc(1.5em - 2px) 1.5em) local}
+.letter ::placeholder{color:#675d50;opacity:1}
 .send{min-height:50px;margin-top:14px;padding:0 26px;border-radius:4px;background:var(--rust);color:#fff;font-size:20px;font-weight:600;line-height:1}
 .send:hover{background:var(--rust-dark)}
 .send[disabled]{opacity:.6;cursor:progress}
@@ -119,6 +122,8 @@ h1{font-size:clamp(27px,3.5vw,44px);line-height:1.18;letter-spacing:-.015em;font
 .cp-companion{z-index:25}
 .cp-menu-hint{color:var(--muted)}
 
+/* Room for Bob under the footer links, until the page is wide enough for him to stand beside them. */
+@media(max-width:1000px){.band{padding-bottom:90px}}
 @media(max-width:860px){
   .shelf{grid-template-columns:repeat(3,minmax(0,1fr))}
   .thing{padding-top:34px}
@@ -137,10 +142,10 @@ h1{font-size:clamp(27px,3.5vw,44px);line-height:1.18;letter-spacing:-.015em;font
   .top a{font-size:17px}
   .letter input,.letter input[type=email]{width:100%}
   .pt{display:none}
-  .band{padding-bottom:90px}
   #bob-spot{right:8px}
   .stamp{width:58px;right:16px;top:14px}
 }
+@media(max-width:360px){.lamp{width:52px;right:8px}h1{padding-right:40px}}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   body,.glow,.band,.cord,.thing *,.stringline i{transition:none!important;animation:none!important}
